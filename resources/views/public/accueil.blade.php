@@ -1,0 +1,98 @@
+<x-layouts.public titre="Accueil">
+    <section class="hero">
+        <div class="container hero-in">
+            <div class="hero-text">
+                <span class="surtitre">Mutuelle de solidarité</span>
+                <h1>{{ config('mcsd.nom') }}</h1>
+                <p class="lead">{{ $accroche }}</p>
+                <div class="actions">
+                    <a href="{{ route('adhesion.create') }}" class="btn">Demander mon adhésion</a>
+                    <a href="{{ Route::has('connexion') ? route('connexion') : '#' }}" class="btn btn--secondaire">Accéder à mon espace</a>
+                </div>
+            </div>
+            <div class="hero-side">
+                <section class="card">
+                    <h2>Comment fonctionne la mutuelle</h2>
+                    <div class="section-titre"><span class="numero">1</span><h3>Adhésion</h3></div>
+                    <p class="muted">L'adhérent principal remplit la demande en ligne ou auprès d'un gestionnaire : il se déclare, puis les personnes de son choix et un ayant droit. Le gestionnaire valide l'adhésion. Frais initial : {{ fcfa($frais) }} par personne, {{ fcfa($forfait) }} pour toute la famille nucléaire.</p>
+                    <div class="section-titre"><span class="numero">2</span><h3>Carence</h3></div>
+                    <p class="muted">Une fois le frais initial payé en totalité, une période de carence de {{ $carence }} mois s'applique. Ensuite, l'adhérent devient membre actif.</p>
+                    <div class="section-titre"><span class="numero">3</span><h3>Solidarité</h3></div>
+                    <p class="muted">En cas de décès d'une personne déclarée, la mutuelle verse un appui de {{ fcfa($appui) }}. Chaque adhérent contribue selon le nombre de personnes qu'il a déclarées.</p>
+                </section>
+            </div>
+        </div>
+    </section>
+
+    <section class="pubsection" aria-labelledby="chiffres">
+        <div class="container">
+            <h2 id="chiffres">Nos actions en chiffres</h2>
+            <p class="muted small">Calculés automatiquement à partir de la base de données.</p>
+            <div class="stats">
+                <x-stat lib="Personnes déclarées" :val="nombre($chiffres['personnes'])" />
+                <x-stat lib="Adhérents principaux" :val="nombre($chiffres['adherents'])" />
+                <x-stat lib="Cas de deuil assistés" :val="nombre($chiffres['cas_assistes'])" />
+                <x-stat lib="Montant total décaissé" :val="fcfa($chiffres['montant_decaisse'])" />
+            </div>
+        </div>
+    </section>
+
+    <section class="pubsection" id="histoire" aria-labelledby="t-histoire">
+        <div class="container">
+            <h2 id="t-histoire">Notre histoire</h2>
+            <ol class="timeline">
+                @foreach($histoire as $etape)
+                    <li><span class="annee">{{ $etape[0] }}</span><h3>{{ $etape[1] ?? '' }}</h3><p class="muted">{{ $etape[2] ?? '' }}</p></li>
+                @endforeach
+            </ol>
+        </div>
+    </section>
+
+    <section class="pubsection" id="objectifs" aria-labelledby="t-objectifs">
+        <div class="container">
+            <h2 id="t-objectifs">Nos objectifs</h2>
+            <div class="steps">
+                @foreach($objectifs as $objectif)
+                    <section class="card card--serre"><h3>{{ $objectif[0] }}</h3><p class="muted">{{ $objectif[1] ?? '' }}</p></section>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    @if($bureau->isNotEmpty())
+        <section class="pubsection" id="bureau" aria-labelledby="t-bureau">
+            <div class="container">
+                <h2 id="t-bureau">Les membres du bureau</h2>
+                <div class="steps">
+                    @foreach($bureau as $membre)
+                        <section class="card card--serre"><h3>{{ $membre->name }}</h3><p class="muted">{{ $membre->role_title }}</p></section>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    <section class="pubsection" id="contact" aria-labelledby="t-contact">
+        <div class="container">
+            <h2 id="t-contact">Nous contacter</h2>
+            <div class="steps">
+                @foreach($contact as $libelle => $valeur)
+                    <section class="card card--serre"><span class="muted small strong">{{ $libelle }}</span><span>{{ $valeur }}</span></section>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <section class="pubsection" aria-labelledby="t-adherer">
+        <div class="container">
+            <section class="card">
+                <h2 id="t-adherer">Vous souhaitez adhérer ?</h2>
+                <p class="muted">Remplissez la demande en ligne, ou passez voir un gestionnaire. Le gestionnaire vous appelle, vérifie les informations et le frais initial, puis valide votre adhésion. Vous recevez alors votre matricule, qui sert d'identifiant de connexion.</p>
+                <div class="actions">
+                    <a href="{{ route('adhesion.create') }}" class="btn">Demander mon adhésion</a>
+                    <a href="#contact" class="btn btn--secondaire">Voir les coordonnées</a>
+                </div>
+            </section>
+        </div>
+    </section>
+</x-layouts.public>
