@@ -108,11 +108,11 @@ class DecesService
         return $deces;
     }
 
-    /** P5 : seul l'administrateur décide d'un appui hors règle, avec un motif. */
+    /** P5 : seul le gestionnaire décide d'un appui hors règle, avec un motif inscrit au journal. */
     public function decider(Death $deces, bool $accorder, string $motif, User $admin): void
     {
-        if (! $admin->estAdmin()) {
-            throw ValidationException::withMessages(['reason' => "Seul l'administrateur principal peut décider d'un appui hors règle."]);
+        if (! $admin->estGestionnaire()) {
+            throw ValidationException::withMessages(['reason' => "Seul le gestionnaire décide d'un appui hors règle."]);
         }
         if ($deces->decision !== DecisionAppui::EnAttente) {
             throw ValidationException::withMessages(['reason' => 'Ce décès a déjà une décision.']);

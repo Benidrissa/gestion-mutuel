@@ -43,16 +43,17 @@ class Lot4PaiementsTest extends TestCase
         $this->assertMatchesRegularExpression('/^R-2025-\d{5}$/', $p->receipt_number);
     }
 
-    public function test_paiement_annule_par_l_administrateur_reste_visible_barre_avec_son_motif(): void
+    public function test_paiement_annule_par_le_gestionnaire_reste_visible_barre_avec_son_motif(): void
     {
         $a = $this->adhesion('2025-01-10');
         $this->payer($a, 15000, '2025-01-15', \App\Enums\ObjetPaiement::FraisInitial);
         $p = Payment::firstOrFail();
 
-        $this->enGestion();
-        $this->post(route('gestion.paiements.annuler', $p), ['cancel_reason' => 'Erreur'])->assertForbidden();
-
         $this->enGestion($this->admin());
+        $this->post(route('gestion.paiements.annuler', $p), ['cancel_reason' => 'Erreur'])->assertForbidden();
+        $this->get(route('gestion.paiements.recu', $p))->assertForbidden();
+
+        $this->enGestion();
         $this->post(route('gestion.paiements.annuler', $p), ['cancel_reason' => ''])->assertSessionHasErrors('cancel_reason');
         $this->post(route('gestion.paiements.annuler', $p), ['cancel_reason' => 'Saisi deux fois'])->assertRedirect(route('gestion.paiements.recu', $p));
 
@@ -79,7 +80,7 @@ class Lot4PaiementsTest extends TestCase
     public function test_cas_h_par_l_ecran_paiements(): void
     {
         $a = $this->adherentActif('2025-01-10', 1, false, []);
-        $admin = $this->admin();
+        $admin = $this->gestionnaire();
         app(\App\Services\AppelService::class)->lancer($this->decesFictif('2026-09-01'), 1500, $admin);
         $courant = app(\App\Services\AppelService::class)->lancer($this->decesFictif('2026-12-02'), 3000, $admin);
         $this->le('2026-12-05');

@@ -69,7 +69,7 @@ class EmailLotsTest extends TestCase
     {
         $a = $this->adherentActif('2025-01-10');
         $this->payer($a, 2000, '2026-11-01', \App\Enums\ObjetPaiement::Avance);
-        app(\App\Services\AppelService::class)->lancer($this->decesFictif('2026-12-02'), 1000, $this->admin());
+        app(\App\Services\AppelService::class)->lancer($this->decesFictif('2026-12-02'), 1000, $this->gestionnaire());
 
         $texte = app(MessageService::class)->apercu('Bonjour {nom}, reste {reste_a_payer} avant le {date_limite}. Solde {solde}, avance {avance}, arriérés {arrieres}. {inconnu}', $a);
 

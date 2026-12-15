@@ -46,7 +46,7 @@ class R08R09DecesTest extends TestCase
     public function test_cas_m_arrieres_au_moment_du_deces(): void
     {
         $a = $this->adherentActif('2025-01-10', 3, false, []); // 4 positions
-        app(AppelService::class)->lancer($this->decesFictif('2026-09-01'), 750, $this->admin()); // 3 000 F, échéance passée
+        app(AppelService::class)->lancer($this->decesFictif('2026-09-01'), 750, $this->gestionnaire()); // 3 000 F, échéance passée
         $this->le('2026-12-12');
 
         $deces = app(DecesService::class)->declarer($this->personne($a, 'Enfant fictif 2'), CarbonImmutable::parse('2026-12-12'), null, null);
@@ -55,19 +55,19 @@ class R08R09DecesTest extends TestCase
         $this->assertFalse(collect($deces->eligibility)->firstWhere('cle', 'arrieres')['ok']);
     }
 
-    public function test_p5_seul_l_administrateur_accorde_avec_motif(): void
+    public function test_p5_seul_le_gestionnaire_accorde_avec_motif(): void
     {
         $a = $this->adherentActif('2025-01-10', 3, false, []);
-        app(AppelService::class)->lancer($this->decesFictif('2026-09-01'), 750, $this->admin());
+        app(AppelService::class)->lancer($this->decesFictif('2026-09-01'), 750, $this->gestionnaire());
         $this->le('2026-12-12');
         $deces = app(DecesService::class)->declarer($this->personne($a, 'Enfant fictif 2'), CarbonImmutable::parse('2026-12-12'), null, null);
 
         try {
-            app(DecesService::class)->decider($deces, true, 'Situation particulière', $this->compteGestion());
-            $this->fail('Un gestionnaire ne doit pas pouvoir décider.');
+            app(DecesService::class)->decider($deces, true, 'Situation particulière', $this->admin());
+            $this->fail("L'administrateur ne doit pas pouvoir décider.");
         } catch (ValidationException) {
         }
-        app(DecesService::class)->decider($deces, true, 'Arriérés réglés le lendemain', $admin = $this->admin());
+        app(DecesService::class)->decider($deces, true, 'Arriérés réglés le lendemain', $admin = $this->gestionnaire());
 
         $this->assertSame(DecisionAppui::AccordeParAdmin, $deces->fresh()->decision);
         $this->assertDatabaseHas('audit_log', ['action' => 'deces.decision', 'reason' => 'Arriérés réglés le lendemain', 'user_id' => $admin->id]);

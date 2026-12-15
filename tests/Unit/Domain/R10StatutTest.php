@@ -17,7 +17,7 @@ class R10StatutTest extends TestCase
     public function test_parti_arrieres_toujours_dus_personnes_retirees_historique_et_journal(): void
     {
         $a = $this->adherentActif('2025-01-10');
-        app(AppelService::class)->lancer($this->decesFictif('2026-09-01'), 1000, $this->admin());
+        app(AppelService::class)->lancer($this->decesFictif('2026-09-01'), 1000, $this->gestionnaire());
         $this->le('2026-12-12');
         $gestionnaire = $this->compteGestion();
         $this->actingAs($gestionnaire);

@@ -34,9 +34,16 @@ class AppServiceProvider extends ServiceProvider
         Paginator::defaultView('partials.pagination');
         Paginator::defaultSimpleView('partials.pagination');
 
-        // Droits par rôle, vérifiés côté serveur (voir aussi app/Policies).
+        // Droits par rôle, vérifiés côté serveur (voir aussi app/Policies et docs/01, 1.3) :
+        // - opérations (tableau de bord, demandes, adhésions, paiements, décès et appels, messages) :
+        //   le gestionnaire seul saisit, la consultation lit, l'administrateur n'y a pas accès ;
+        // - fiche adhérent (téléphones, personnes, statut, ayant droit, code provisoire, déblocage) :
+        //   gestionnaire et administrateur ;
+        // - paramètres, comptes de gestion, journal, export, sauvegardes : administrateur seul.
         Gate::define('gestion.lire', fn (User $user) => $user->estGestion());
-        Gate::define('gestion.saisir', fn (User $user) => $user->peutSaisir());
+        Gate::define('operations.lire', fn (User $user) => $user->estGestion() && ! $user->estAdmin());
+        Gate::define('operations.saisir', fn (User $user) => $user->estGestionnaire());
+        Gate::define('fiche.saisir', fn (User $user) => $user->peutSaisir());
         Gate::define('admin', fn (User $user) => $user->estAdmin());
 
         // Limites de débit, en plus des règles métier (06-securite.md, 6.1 et 6.5). Les opérateurs

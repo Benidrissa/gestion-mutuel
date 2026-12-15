@@ -53,7 +53,7 @@ Ce qui suit croise plusieurs documents ; le détail est dans `docs/02-regles-de-
 **Argent : un registre, jamais de solde saisi.**
 - `ledger_entries` porte les débits (frais initial, contributions) et les crédits (paiements). Solde = total des crédits − total des débits (R5). Montants en entiers (F CFA), jamais de flottant.
 - `allocations` relie chaque crédit aux débits qu'il règle : les plus anciens d'abord (par date limite, puis par date de création) ; le surplus devient une avance, imputée à la prochaine somme due (R6). Arriérés, contribution en cours et frais initial dû se déduisent de ces affectations (R7).
-- Un paiement ne se supprime jamais : l'administrateur l'annule avec un motif (mouvement `annulation_paiement`), et il reste visible, barré.
+- Un paiement ne se supprime jamais : le gestionnaire l'annule avec un motif (mouvement `annulation_paiement`), et il reste visible, barré.
 
 **Paramètres datés.** `settings` garde plusieurs lignes par clé avec `effective_from` ; `Setting::valueAt(clé, date)` renvoie la plus récente sans dépasser la date. La date de référence dépend de la règle :
 
@@ -61,7 +61,7 @@ Ce qui suit croise plusieurs documents ; le détail est dans `docs/02-regles-de-
 |---|---|
 | Frais par personne, forfait famille | Date de déclaration de la personne |
 | Durée de carence | Jour du paiement complet du frais initial |
-| Montant par position (modifiable par l'administrateur au lancement), délai de paiement | Jour du lancement de l'appel |
+| Montant par position (modifiable par le gestionnaire au lancement), délai de paiement | Jour du lancement de l'appel |
 | Montant de l'appui | Date du décès |
 
 Une modification de paramètre ne change jamais une somme déjà due.
@@ -71,11 +71,11 @@ Une modification de paramètre ne change jamais une somme déjà due.
 - Personne déclarée : `active`, `decedee` ou `retiree`, avec sa propre carence si elle est ajoutée plus tard (P10). Positions d'un adhérent = ses personnes `active`, lui compris.
 - Demande en ligne : `nouvelle` ⇄ `a_completer` → `validee` ou `refusee`, archivée après 30 jours sans action. Seule la validation crée l'adhésion et le matricule `MCSD-NNNN`.
 - Appel de contribution (R4) : un par décès ; seuls les adhérents `actif` le jour du lancement paient (positions ce jour-là × montant par position). Un même appel ne peut pas être lancé deux fois (double clic).
-- Décès (R8) : quatre conditions d'éligibilité ; s'il en manque une, l'appui est « en attente de décision » et seul l'administrateur peut l'accorder, avec un motif au journal.
+- Décès (R8) : quatre conditions d'éligibilité ; s'il en manque une, l'appui est « en attente de décision » et seul le gestionnaire peut l'accorder, avec un motif au journal.
 
 **Historique plutôt qu'écrasement**, sans suppression physique : téléphones (la recherche trouve un ancien numéro), ayants droit, statuts, paramètres.
 
-**Rôles et accès.** `adherent` en lecture seule (sauf son propre code PIN) ; `gestionnaire` ; `admin` ; `consultation` en lecture seule (hypothèse P1). Droits vérifiés côté serveur par des politiques Laravel. Double vérification TOTP obligatoire pour les trois rôles de gestion avant toute page de gestion. Identifiant de connexion : matricule ou e-mail, jamais le téléphone. Toute écriture d'un compte de gestion va dans `audit_log` (avant et après en JSON, sans code PIN ni secret).
+**Rôles et accès** (`docs/01`, 1.3 ; abilities dans `AppServiceProvider`). `adherent` en lecture seule (sauf son propre code PIN). `gestionnaire` : seul à faire les opérations (`operations.saisir` : demandes, adhésions, paiements et annulations, décès et appui hors règle, appels, messages). `admin` : aucun accès aux opérations, arrive sur la liste des adhérents ; seul pour paramètres, comptes, journal, export, sauvegardes. Les deux : fiche adhérent, code provisoire, déblocage (`fiche.saisir`). `consultation` : opérations et fiches en lecture (P1). Droits vérifiés côté serveur par des politiques Laravel. Double vérification TOTP obligatoire pour les trois rôles de gestion avant toute page de gestion. Identifiant de connexion : matricule ou e-mail, jamais le téléphone. Toute écriture d'un compte de gestion va dans `audit_log` (avant et après en JSON, sans code PIN ni secret).
 
 **E-mails** : jamais envoyés directement. Ils passent par la file `database` et partent par lots sous la limite horaire de l'hébergement (paramètre, 100 par heure par défaut, P12).
 

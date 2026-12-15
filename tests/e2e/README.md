@@ -5,10 +5,11 @@ Parcours réels dans Chromium, contre un site en marche (par défaut la démonst
 | Fichier | Parcours |
 |---|---|
 | `01-visiteur` | Accueil, demande d'adhésion (lignes ajoutées en JavaScript, estimation, anti-robot), refus d'une mauvaise réponse |
-| `02-gestion` | Administrateur : code provisoire changé, double vérification activée ; tableau de bord ; demande examinée et validée en adhésion ; paiement, reçu, annulation ; décès, justificatif, appel lancé ; appui accordé hors règle et versé ; message avec aperçu ; fiche (téléphone et recherche par ancien numéro, personne ajoutée, statut) ; code provisoire d'un adhérent ; paramètre futur, texte de l'accueil, compte de gestion ; export, journal, sauvegarde |
-| `03-roles` | Gestionnaire (pas de paramètres) et consultation (lecture seule), double vérification comprise |
-| `04-adherent` | Espace adhérent sur ordinateur (toutes les pages, reçu, code PIN refusé puis changé) et sur téléphone (barre d'onglets) |
-| `05-ecrans` | Tous les écrans à 360, 768 et 1280 px : réponse 200, pas de défilement horizontal, captures dans `test-results/` |
+| `02-gestionnaire` | Gestionnaire (seul pour les opérations) : double vérification ; tableau de bord ; demande validée en adhésion ; paiement, reçu, annulation ; décès, justificatif, appel au montant ajusté ; appui hors règle accordé et versé ; message ; fiche ; code provisoire ; paramètres et journal refusés |
+| `03-administrateur` | Administrateur : arrive sur les adhérents, opérations refusées ; fiche (téléphone, personne, suspension) ; code provisoire ; paramètre futur, texte de l'accueil, compte de gestion ; export, journal (auteurs), sauvegarde |
+| `04-consultation` | Consultation (trésorier) : lecture seule |
+| `05-adherent` | Espace adhérent sur ordinateur (toutes les pages, reçu, code PIN refusé puis changé) et sur téléphone (barre d'onglets) |
+| `06-ecrans` | Les écrans de chaque rôle à 360, 768 et 1280 px : réponse 200, pas de défilement horizontal, captures dans `test-results/` |
 
 ## Lancer
 

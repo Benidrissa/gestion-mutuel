@@ -13,7 +13,7 @@
                 @if(session('avec_email'))
                     <p class="note note--ok">Un e-mail de confirmation vous a été envoyé.</p>
                 @else
-                    <p class="note">Sans e-mail, votre code PIN provisoire vous sera remis par l’administrateur.</p>
+                    <p class="note">Sans e-mail, votre code PIN provisoire vous sera remis par le gestionnaire.</p>
                 @endif
                 <a href="{{ route('accueil') }}" class="btn btn--secondaire">Retour à l’accueil</a>
             </section>

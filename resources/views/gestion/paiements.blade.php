@@ -25,7 +25,7 @@
                     <span class="muted small">{{ $adherent->status->libelle() }} · solde {{ fcfa($situation->solde) }}@if($situation->arrieres) · arriérés {{ fcfa($situation->arrieres) }}@endif @if($situation->fraisInitialDu) · frais initial dû {{ fcfa($situation->fraisInitialDu) }}@endif</span>
                     <a href="{{ route('gestion.paiements.index') }}" class="small">Choisir un autre adhérent</a>
                 </div>
-                @can('gestion.saisir')
+                @can('operations.saisir')
                     <form method="post" action="{{ route('gestion.paiements.store') }}" class="form" data-confirmer="Enregistrer ce paiement ?">
                         @csrf
                         <input type="hidden" name="adherent_id" value="{{ $adherent->id }}">

@@ -13,6 +13,6 @@
             <button type="submit" class="btn btn--plein">Se connecter</button>
             <a href="{{ route('pin.oublie') }}">Code PIN oublié ?</a>
         </form>
-        <p class="note">Première connexion ? Ouvrez l’e-mail d’activation et choisissez votre code PIN. Sans adresse e-mail, utilisez le code provisoire remis par l’administrateur : il vous sera demandé de le changer.</p>
+        <p class="note">Première connexion ? Ouvrez l’e-mail d’activation et choisissez votre code PIN. Sans adresse e-mail, utilisez le code provisoire remis par le gestionnaire : il vous sera demandé de le changer.</p>
     </section>
 </x-layouts.simple>

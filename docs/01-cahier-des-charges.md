@@ -20,7 +20,7 @@ Le projet est un site internet adossé à une base de données qui :
 3. **Ayant droit** : sur la fiche d'adhésion, l'adhérent principal désigne une personne qui recevra l'appui si lui-même décède.
 4. **Carence** : après paiement complet du frais initial, une période de carence (2 mois aujourd'hui, paramétrable) s'écoule avant que l'adhérent principal devienne **membre actif**.
 5. **Appui** : 500 000 F (paramétrable) versés à l'adhérent principal actif qui enregistre le décès d'une personne qu'il a déclarée ; à son ayant droit si c'est lui qui décède.
-6. **Appel de contribution** : à chaque décès, chaque adhérent principal doit payer **nombre de positions déclarées × montant par position**, montant fixé par l'administrateur principal.
+6. **Appel de contribution** : à chaque décès, chaque adhérent principal doit payer **nombre de positions déclarées × montant par position**, montant fixé par l'administrateur principal (paramètre), que le gestionnaire peut ajuster au lancement de l'appel.
 7. **Délai de paiement** : 18 jours (paramétrable) après le lancement de l'appel.
 8. **Communication personnelle** : chaque adhérent est informé de la contribution attendue, de ses arriérés ou de son avance, avec les montants.
 9. **Solde** : une fois un paiement enregistré, l'adhérent voit le résultat sur son solde.
@@ -31,9 +31,11 @@ Le projet est un site internet adossé à une base de données qui :
 |---|---|---|
 | Visiteur public | Site public, demande d'adhésion en ligne | Rien (il envoie seulement une demande) |
 | Adhérent principal | Son espace : personnes déclarées, cotisations, solde, notifications, compte | Son propre code PIN uniquement |
-| Gestionnaire | Espace de gestion | Demandes, adhésions, personnes, ayants droit, statuts, téléphones, décès, appels, paiements, messages |
-| Administrateur principal | Espace de gestion complet | Tout ce que fait le gestionnaire, plus les paramètres, les comptes de gestion, la réinitialisation des codes PIN et de la double vérification, le contenu du site public |
+| Gestionnaire | Espace de gestion : tableau de bord, demandes, adhésions, paiements, décès et appels, communications, fiches des adhérents | **Seul** : examen et validation des demandes, nouvelles adhésions, paiements, reçus et annulations, déclaration des décès, appui hors règle et versement, lancement des appels (montant par position modifiable au lancement), messages. **Avec l'administrateur** : fiche adhérent (téléphones, personnes, statut, ayant droit), code PIN provisoire et déblocage d'un adhérent |
+| Administrateur principal | Liste et fiches des adhérents, paramètres, comptes de gestion, journal, export, sauvegardes, contenu du site public ; **aucun accès** au tableau de bord, aux demandes, aux adhésions, aux paiements, aux décès et appels ni aux communications | Fiche adhérent, code PIN provisoire et déblocage d'un adhérent (avec le gestionnaire) ; seul : paramètres, comptes de gestion (codes PIN et double vérification de ces comptes), contenu du site public |
 | Consultation (proposé) | Espace de gestion en lecture | Rien (trésorier, commissaire aux comptes) — à confirmer |
+
+*Répartition décidée par le porteur du projet le 15/12/2026 : les opérations relèvent du gestionnaire seul ; la fiche adhérent et le code provisoire relèvent du gestionnaire et de l'administrateur.*
 
 ## 1.4 Périmètre fonctionnel
 

@@ -58,7 +58,7 @@ class Lot8TableauxParametresTest extends TestCase
     public function test_tableau_de_bord_indicateurs_appel_en_cours_et_dernieres_operations(): void
     {
         $this->adherentActif('2025-01-10');
-        $admin = $this->admin();
+        $admin = $this->gestionnaire();
         $this->actingAs($admin);
         $appel = app(AppelService::class)->lancer($this->decesFictif('2026-12-02'), 1000, $admin);
         $this->le('2026-12-14');

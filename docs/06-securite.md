@@ -6,7 +6,7 @@
 - Mot de passe : **code PIN** de [4] chiffres au moins (paramètre ; 6 recommandé pour la gestion, voir point ouvert 16).
 - Codes refusés : `0000`, `1234`, `4321`, chiffres tous identiques, suites croissantes ou décroissantes, date de naissance (jjmm, mmaa, aaaa), ancien code.
 - Stockage : hachage Argon2id (ou bcrypt), jamais en clair, jamais dans un journal.
-- **Blocage** : après [5] essais erronés, accès bloqué [15] minutes ; après [3] blocages successifs, déblocage par l'administrateur seulement. Le compteur est remis à zéro après une connexion réussie.
+- **Blocage** : après [5] essais erronés, accès bloqué [15] minutes ; après [3] blocages successifs, déblocage par le gestionnaire ou l'administrateur seulement. Le compteur est remis à zéro après une connexion réussie.
 - Limite de débit supplémentaire par adresse IP sur la page de connexion et sur « code PIN oublié ».
 - Messages d'erreur neutres : ne pas dire si le matricule existe.
 - Session : cookie sécurisé (`Secure`, `HttpOnly`, `SameSite=Lax`), régénéré à la connexion ; déconnexion après 30 minutes d'inactivité pour la gestion, 7 jours avec « rester connecté » pour l'adhérent.
@@ -22,16 +22,17 @@
 ## 6.3 Code PIN oublié
 
 - Avec e-mail : lien à usage unique valable [30] minutes, jeton stocké haché ; la page demande le nouveau code et sa confirmation. Réponse identique que le compte existe ou non.
-- Sans e-mail : l'administrateur vérifie l'identité (en personne, ou en rappelant un numéro de la fiche, avec la date de naissance et le nom de l'ayant droit) puis génère un **code provisoire** valable [48] heures, à changer à la première connexion.
+- Sans e-mail : le gestionnaire ou l'administrateur vérifie l'identité (en personne, ou en rappelant un numéro de la fiche, avec la date de naissance et le nom de l'ayant droit) puis génère un **code provisoire** valable [48] heures, à changer à la première connexion.
 - Chaque changement de code PIN déclenche un e-mail de confirmation (si une adresse existe) et une notification dans l'espace membre.
-- Le gestionnaire ne voit ni ne choisit jamais un code PIN.
+- Personne d'autre que l'adhérent ne choisit son code PIN. Le code provisoire est tiré au hasard, affiché une seule fois à celui qui le génère pour être remis en main propre, et doit être changé à la première connexion.
 
 ## 6.4 Droits
 
 - Contrôle côté serveur pour chaque action (politiques Laravel par rôle), pas seulement dans l'interface.
 - Un adhérent ne voit que ses propres données ; tester qu'il ne peut pas lire celles d'un autre en changeant un identifiant dans l'adresse.
 - Le rôle `consultation` ne peut rien modifier.
-- Les actions sensibles (paramètres, comptes de gestion, réinitialisation, décision d'appui hors règle, annulation de paiement) sont réservées à l'administrateur principal.
+- Opérations (demandes, adhésions, paiements et annulations, décès, décision d'appui hors règle, appels, messages) : gestionnaire seul ; l'administrateur n'y a pas accès. Fiche adhérent, code provisoire et déblocage d'un adhérent : gestionnaire et administrateur. Paramètres, comptes de gestion, journal, export et sauvegardes : administrateur principal seul (décision du porteur du projet, 15/12/2026).
+- Une annulation de paiement et une décision d'appui hors règle exigent un motif et sont inscrites au journal, que l'administrateur peut relire.
 
 ## 6.5 Formulaires publics
 

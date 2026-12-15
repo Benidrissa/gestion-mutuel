@@ -48,6 +48,6 @@ class AdhesionController extends Controller
         $adherent = $adhesions->creer($request->donnees(), $request->user(), $demande);
 
         return redirect()->route('gestion.adherents.show', $adherent)
-            ->with('ok', "Adhésion enregistrée : matricule {$adherent->matricule}.".($adherent->email ? '' : " Sans e-mail : l'administrateur doit remettre un code PIN provisoire."));
+            ->with('ok', "Adhésion enregistrée : matricule {$adherent->matricule}.".($adherent->email ? '' : " Sans e-mail : générez un code PIN provisoire depuis la fiche (Accès en ligne)."));
     }
 }

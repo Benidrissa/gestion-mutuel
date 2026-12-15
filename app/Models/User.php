@@ -71,7 +71,12 @@ class User extends Authenticatable
         return $this->role === Role::Admin;
     }
 
-    /** Admin ou gestionnaire : peut saisir. Le rôle consultation ne fait que lire. */
+    public function estGestionnaire(): bool
+    {
+        return $this->role === Role::Gestionnaire;
+    }
+
+    /** Admin ou gestionnaire : fiche adhérent, code provisoire, déblocage. Le rôle consultation ne fait que lire. */
     public function peutSaisir(): bool
     {
         return $this->role === Role::Admin || $this->role === Role::Gestionnaire;

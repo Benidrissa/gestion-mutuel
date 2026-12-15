@@ -57,31 +57,31 @@ class Lot5DecesAppelsTest extends TestCase
         $this->assertSame(1, MessageRecipient::where('adherent_id', $b->id)->count() - MessageRecipient::where('adherent_id', $b->id)->where('rendered_subject', 'not like', 'Appel%')->count());
     }
 
-    public function test_seul_l_administrateur_change_le_montant_par_position(): void
+    public function test_le_gestionnaire_lance_l_appel_et_change_le_montant_l_administrateur_non(): void
     {
         $this->adherentActif('2025-01-10');
         $deces = $this->decesFictif('2026-12-02');
 
-        $this->enGestion();
-        $this->post('/gestion/appels', ['death_id' => $deces->id, 'amount_per_position' => '1 500'])->assertSessionHasErrors('amount_per_position');
-
         $this->enGestion($this->admin());
+        $this->post('/gestion/appels', ['death_id' => $deces->id, 'amount_per_position' => '1 500'])->assertForbidden();
+
+        $this->enGestion();
         $this->post('/gestion/appels', ['death_id' => $deces->id, 'amount_per_position' => '1 500'])->assertSessionHasNoErrors();
         $this->assertSame(1500, Call::first()->amount_per_position);
     }
 
-    public function test_decision_hors_regle_reservee_a_l_administrateur_puis_versement_et_chiffres_publics(): void
+    public function test_decision_hors_regle_reservee_au_gestionnaire_puis_versement_et_chiffres_publics(): void
     {
         $a = $this->adherentActif('2025-01-10', 3, false, []);
-        app(\App\Services\AppelService::class)->lancer($this->decesFictif('2026-09-01'), 750, $this->admin());
+        app(\App\Services\AppelService::class)->lancer($this->decesFictif('2026-09-01'), 750, $this->gestionnaire());
         $this->le('2026-12-12');
         $deces = app(\App\Services\DecesService::class)->declarer($this->personne($a, 'Enfant fictif 1'), \Carbon\CarbonImmutable::parse('2026-12-12'), null, null);
         $this->assertSame(DecisionAppui::EnAttente, $deces->decision);
 
-        $this->enGestion();
+        $this->enGestion($this->admin());
         $this->post(route('gestion.deces.decision', $deces), ['accorder' => '1', 'reason' => 'x'])->assertForbidden();
 
-        $this->enGestion($this->admin());
+        $this->enGestion();
         $this->post(route('gestion.deces.decision', $deces), ['accorder' => '1', 'reason' => 'Arriérés réglés le lendemain'])->assertSessionHasNoErrors();
         $this->post(route('gestion.deces.versement', $deces), ['paid_on' => '2026-12-13', 'payment_method' => 'mobile_money'])
             ->assertSessionHasErrors(['paid_on' => "Date ne peut pas être après aujourd'hui."]);
@@ -95,7 +95,7 @@ class Lot5DecesAppelsTest extends TestCase
     public function test_historique_taux_de_collecte_et_cloture(): void
     {
         $a = $this->adherentActif('2025-01-10');
-        $appel = app(\App\Services\AppelService::class)->lancer($this->decesFictif('2026-12-02'), 1000, $this->admin());
+        $appel = app(\App\Services\AppelService::class)->lancer($this->decesFictif('2026-12-02'), 1000, $this->gestionnaire());
         $this->payer($a, 6000, '2026-12-05');
         $this->enGestion();
 

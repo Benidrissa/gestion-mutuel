@@ -14,7 +14,7 @@
     </section>
     <section class="card card--doux">
         <h2>Pas d’adresse e-mail ?</h2>
-        <p class="muted">Passez voir l’administrateur, ou appelez-le. Il vérifie votre identité (en personne, ou en vous rappelant à un numéro enregistré dans votre fiche, avec votre date de naissance et le nom de votre ayant droit), puis vous remet un code PIN provisoire, valable 48 heures, que vous changez à votre première connexion.</p>
+        <p class="muted">Passez voir le gestionnaire, ou appelez-le. Il vérifie votre identité (en personne, ou en vous rappelant à un numéro enregistré dans votre fiche, avec votre date de naissance et le nom de votre ayant droit), puis vous remet un code PIN provisoire, valable 48 heures, que vous changez à votre première connexion.</p>
         <p class="muted small">Comptes de gestion : même lien par e-mail ; la double vérification reste demandée ensuite.</p>
     </section>
 </x-layouts.simple>

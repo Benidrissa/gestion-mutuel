@@ -18,7 +18,7 @@ class R04AppelTest extends TestCase
         $a = $this->adherentActif('2025-01-10');
         $deces = $this->decesFictif('2026-12-02');
 
-        $appel = app(AppelService::class)->lancer($deces, 1000, $this->admin());
+        $appel = app(AppelService::class)->lancer($deces, 1000, $this->gestionnaire());
 
         $this->assertSame('2026-12-20', $appel->due_on->toDateString());
         $entree = LedgerEntry::where('call_id', $appel->id)->where('adherent_id', $a->id)->firstOrFail();
@@ -33,7 +33,7 @@ class R04AppelTest extends TestCase
         $this->payer($enCarence, 15000, '2026-11-20', \App\Enums\ObjetPaiement::FraisInitial);
         $deces = $this->decesFictif('2026-12-02');
 
-        $appel = app(AppelService::class)->lancer($deces, null, $this->admin());
+        $appel = app(AppelService::class)->lancer($deces, null, $this->gestionnaire());
 
         $this->assertTrue(CallLine::where('call_id', $appel->id)->where('adherent_id', $actif->id)->exists());
         $this->assertFalse(CallLine::where('call_id', $appel->id)->where('adherent_id', $enCarence->id)->exists());
@@ -46,7 +46,7 @@ class R04AppelTest extends TestCase
         app(Parametres::class)->definir(Parametre::AppelInclutEnCarence, true, '2026-01-01');
         $deces = $this->decesFictif('2026-12-02');
 
-        $appel = app(AppelService::class)->lancer($deces, null, $this->admin());
+        $appel = app(AppelService::class)->lancer($deces, null, $this->gestionnaire());
 
         $this->assertTrue(CallLine::where('call_id', $appel->id)->where('adherent_id', $enCarence->id)->exists());
     }
@@ -58,7 +58,7 @@ class R04AppelTest extends TestCase
         $deces = app(\App\Services\DecesService::class)->declarer($this->personne($a, 'Personne fictive 0'), \Carbon\CarbonImmutable::parse('2026-12-01'), null, null);
         $this->le('2026-12-02');
 
-        $appel = app(AppelService::class)->lancer($deces, null, $this->admin());
+        $appel = app(AppelService::class)->lancer($deces, null, $this->gestionnaire());
         $this->assertSame(5000, CallLine::where('call_id', $appel->id)->where('adherent_id', $a->id)->value('amount_due'), 'la mère décédée ne compte plus');
     }
 
@@ -69,7 +69,7 @@ class R04AppelTest extends TestCase
         $this->le('2026-12-01');
         $deces = app(\App\Services\DecesService::class)->declarer($this->personne($a, 'Personne fictive 0'), \Carbon\CarbonImmutable::parse('2026-12-01'), null, null);
 
-        $appel = app(AppelService::class)->lancer($deces, null, $this->admin());
+        $appel = app(AppelService::class)->lancer($deces, null, $this->gestionnaire());
         $this->assertFalse(CallLine::where('call_id', $appel->id)->where('adherent_id', $a->id)->exists());
     }
 
@@ -78,19 +78,24 @@ class R04AppelTest extends TestCase
         $this->adherentActif('2025-01-10');
         $deces = $this->decesFictif('2026-12-02');
         $service = app(AppelService::class);
-        $service->lancer($deces, null, $this->admin());
+        $service->lancer($deces, null, $this->gestionnaire());
 
         $this->expectException(ValidationException::class);
-        $service->lancer($deces, null, $this->admin());
+        $service->lancer($deces, null, $this->gestionnaire());
     }
 
-    public function test_seul_l_administrateur_change_le_montant(): void
+    public function test_seul_le_gestionnaire_lance_l_appel_et_peut_changer_le_montant(): void
     {
         $this->adherentActif('2025-01-10');
         $deces = $this->decesFictif('2026-12-02');
 
-        $this->expectException(ValidationException::class);
-        app(AppelService::class)->lancer($deces, 1500, $this->compteGestion());
+        try {
+            app(AppelService::class)->lancer($deces, 1500, $this->admin());
+            $this->fail("L'administrateur ne lance pas d'appel.");
+        } catch (ValidationException) {
+        }
+        $appel = app(AppelService::class)->lancer($deces, 1500, $this->gestionnaire());
+        $this->assertSame(1500, $appel->amount_per_position);
     }
 
     public function test_suspendus_partis_decedes_ne_contribuent_pas(): void
@@ -100,7 +105,7 @@ class R04AppelTest extends TestCase
         app(\App\Services\StatutService::class)->changer($suspendu, \App\Enums\StatutAdherent::Suspendu, \Carbon\CarbonImmutable::parse('2026-11-01'), 'Test', null);
         $deces = $this->decesFictif('2026-12-02');
 
-        $appel = app(AppelService::class)->lancer($deces, null, $this->admin());
+        $appel = app(AppelService::class)->lancer($deces, null, $this->gestionnaire());
 
         $this->assertFalse(CallLine::where('call_id', $appel->id)->where('adherent_id', $suspendu->id)->exists());
     }

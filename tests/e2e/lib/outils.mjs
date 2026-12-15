@@ -73,8 +73,11 @@ export async function changerCodeProvisoire(page, nouveau) {
   await page.getByRole('button', { name: 'Enregistrer' }).click();
 }
 
-/** Compte de gestion : active la double vérification en lisant la clé affichée. Retourne le secret. */
-export async function activerDoubleVerification(page) {
+/**
+ * Compte de gestion : active la double vérification en lisant la clé affichée. Retourne le secret.
+ * Le gestionnaire arrive ensuite sur le tableau de bord, l'administrateur sur la liste des adhérents.
+ */
+export async function activerDoubleVerification(page, accueil = 'Tableau de bord') {
   await expect(page.getByRole('heading', { name: /activer la double vérification/ })).toBeVisible();
   await expect(page.locator('img.qr')).toBeVisible();
   const secret = (await page.locator('.cle').innerText()).replace(/\s/g, '');
@@ -84,7 +87,7 @@ export async function activerDoubleVerification(page) {
   await expect(page.locator('.codes-secours span')).toHaveCount(8);
   const codes = await page.locator('.codes-secours span').allInnerTexts();
   await page.getByRole('link', { name: /J.ai noté mes codes, continuer/ }).click();
-  await expect(page.getByRole('heading', { name: 'Tableau de bord' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: accueil })).toBeVisible();
   return { secret, codes };
 }
 

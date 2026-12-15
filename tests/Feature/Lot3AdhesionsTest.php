@@ -153,9 +153,11 @@ class Lot3AdhesionsTest extends TestCase
         $this->post(route('gestion.adherents.statut', $a), ['status' => 'suspendu', 'effective_on' => '2026-12-14', 'reason' => 'x'])->assertForbidden();
 
         $this->enGestion();
-        $this->post(route('gestion.adherents.acces.provisoire', $a), ['identite_verifiee' => '1'])->assertForbidden();
         $this->get(route('gestion.adherents.export'))->assertForbidden();
         $this->assertSame(StatutAdherent::FraisInitialDu, $a->fresh()->status);
+
+        $this->enGestion($this->admin());
+        $this->get('/gestion/adhesions/nouvelle')->assertForbidden();
     }
 
     public function test_export_et_consultation_de_la_fiche_journalises(): void

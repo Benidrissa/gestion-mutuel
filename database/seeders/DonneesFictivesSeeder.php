@@ -46,7 +46,7 @@ class DonneesFictivesSeeder extends Seeder
 
         Journal::sansJournal(function () {
             $this->comptesDeGestion();
-            $admin = User::where('login', 'admin')->first();
+            $gestionnaire = User::where('login', 'gestionnaire')->first(); // les opérations relèvent du gestionnaire
 
             $adhesions = app(AdhesionService::class);
             $paiements = app(PaiementService::class);
@@ -62,7 +62,7 @@ class DonneesFictivesSeeder extends Seeder
                 $a = $this->adherent($date, $enfants, $conjoint, $autres, $i % 3 === 0);
                 $this->le($date->addDays(3));
                 $paiements->enregistrer($a, $comptes->situation($a)->fraisInitialDu, ObjetPaiement::FraisInitial,
-                    $i % 2 ? ModePaiement::MobileMoney : ModePaiement::Especes, $date->addDays(3), $admin, notifier: false);
+                    $i % 2 ? ModePaiement::MobileMoney : ModePaiement::Especes, $date->addDays(3), $gestionnaire, notifier: false);
                 $actifs[] = $a;
             }
             $this->le('2025-12-31');
@@ -77,11 +77,11 @@ class DonneesFictivesSeeder extends Seeder
                 $this->le($jour);
                 $famille = $actifs[3 + $k * 5];
                 $personne = $famille->persons()->where('relation', '!=', 'principal')->where('status', 'active')->first();
-                $mort = $deces->declarer($personne, $d->subDay(), null, $admin);
+                $mort = $deces->declarer($personne, $d->subDay(), null, $gestionnaire);
                 if ($mort->decision->appuiDu()) {
-                    $deces->enregistrerVersement($mort, $d->addDays(2), ModePaiement::MobileMoney, $admin);
+                    $deces->enregistrerVersement($mort, $d->addDays(2), ModePaiement::MobileMoney, $gestionnaire);
                 }
-                $appel = $appels->lancer($mort, null, $admin, false);
+                $appel = $appels->lancer($mort, null, $gestionnaire, false);
 
                 foreach ($actifs as $j => $a) {
                     $a = $a->fresh();
@@ -97,32 +97,32 @@ class DonneesFictivesSeeder extends Seeder
                         $jourPaiement = min($d->addDays(4 + $j % 10), CarbonImmutable::parse('2026-12-14'));
                         $this->le($jourPaiement);
                         $paiements->enregistrer($a, $reste + ($j % 5 === 0 ? 2000 : 0), ObjetPaiement::Contribution,
-                            ModePaiement::cases()[$j % 3], $jourPaiement, $admin, appel: $appel);
+                            ModePaiement::cases()[$j % 3], $jourPaiement, $gestionnaire, appel: $appel);
                     }
                 }
                 if ($k < count($dates) - 1) {
                     $this->le($d->addDays(40));
-                    $appels->cloturer($appel, $admin);
+                    $appels->cloturer($appel, $gestionnaire);
                 }
             }
 
             // Changements de statut : 2 partis, 1 suspendu, 1 adhérent principal décédé.
             $this->le('2026-12-10');
             $statuts = app(StatutService::class);
-            $statuts->changer($actifs[10]->fresh(), StatutAdherent::Parti, CarbonImmutable::parse('2026-11-15'), 'Démission par courrier', $admin);
-            $statuts->changer($actifs[17]->fresh(), StatutAdherent::Parti, CarbonImmutable::parse('2026-12-01'), 'Départ de la ville', $admin);
-            $statuts->changer($actifs[12]->fresh(), StatutAdherent::Suspendu, CarbonImmutable::parse('2026-12-05'), 'Suspension décidée par le bureau', $admin);
-            $deces->declarer($actifs[19]->fresh()->principalPerson, CarbonImmutable::parse('2026-12-08'), null, $admin);
+            $statuts->changer($actifs[10]->fresh(), StatutAdherent::Parti, CarbonImmutable::parse('2026-11-15'), 'Démission par courrier', $gestionnaire);
+            $statuts->changer($actifs[17]->fresh(), StatutAdherent::Parti, CarbonImmutable::parse('2026-12-01'), 'Départ de la ville', $gestionnaire);
+            $statuts->changer($actifs[12]->fresh(), StatutAdherent::Suspendu, CarbonImmutable::parse('2026-12-05'), 'Suspension décidée par le bureau', $gestionnaire);
+            $deces->declarer($actifs[19]->fresh()->principalPerson, CarbonImmutable::parse('2026-12-08'), null, $gestionnaire);
 
             // 4 adhérents en carence, 4 au frais initial dû (dont un paiement partiel).
             foreach (['2026-10-25', '2026-11-02', '2026-11-20', '2026-12-01'] as $k => $jour) {
                 $a = $this->adherent(CarbonImmutable::parse($jour), $k, true, []);
-                $paiements->enregistrer($a, $comptes->situation($a)->fraisInitialDu, ObjetPaiement::FraisInitial, ModePaiement::Especes, CarbonImmutable::parse($jour), $admin, notifier: false);
+                $paiements->enregistrer($a, $comptes->situation($a)->fraisInitialDu, ObjetPaiement::FraisInitial, ModePaiement::Especes, CarbonImmutable::parse($jour), $gestionnaire, notifier: false);
             }
             foreach (['2026-12-08', '2026-12-10', '2026-12-12', '2026-12-13'] as $k => $jour) {
                 $a = $this->adherent(CarbonImmutable::parse($jour), $k + 1, $k % 2 === 0, $k === 3 ? ['Mère'] : []);
                 if ($k === 1) {
-                    $paiements->enregistrer($a, 5000, ObjetPaiement::FraisInitial, ModePaiement::Especes, CarbonImmutable::parse($jour), $admin, notifier: false);
+                    $paiements->enregistrer($a, 5000, ObjetPaiement::FraisInitial, ModePaiement::Especes, CarbonImmutable::parse($jour), $gestionnaire, notifier: false);
                 }
             }
 
@@ -147,12 +147,12 @@ class DonneesFictivesSeeder extends Seeder
                 'persons' => [['name' => 'Enfant fictif 1', 'relation' => 'enfant'], ['name' => 'Enfant fictif 2', 'relation' => 'enfant']],
                 'beneficiary' => ['name' => 'Personne fictive D', 'relation' => 'frère'],
             ], null);
-            $demandes->demanderComplement($aCompleter, "date de naissance de l'enfant 2", 'telephone', $admin);
+            $demandes->demanderComplement($aCompleter, "date de naissance de l'enfant 2", 'telephone', $gestionnaire);
 
             // Un message libre du bureau.
             app(MessageService::class)->envoyer('Convocation à l\'assemblée générale',
                 "Bonjour {nom}, l'assemblée générale se tiendra le [date] à [lieu]. Votre présence est importante. Votre solde actuel : {solde}.",
-                Audience::Actifs, Canal::Espace, null, $admin);
+                Audience::Actifs, Canal::Espace, null, $gestionnaire);
 
             // Membres du bureau (section masquée sur le site public tant que le paramètre est à « non », P21).
             foreach ([['Président fictif', 'Président'], ['Trésorière fictive', 'Trésorière'], ['Secrétaire fictif', 'Secrétaire'], ['Conseillère fictive', 'Conseillère']] as $k => [$nom, $role]) {

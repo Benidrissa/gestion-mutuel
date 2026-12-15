@@ -26,7 +26,7 @@ class R05R06R07CompteTest extends TestCase
         $this->assertSame(2000, $this->situation($a)->avance);
 
         $deces = $this->decesFictif('2026-12-02');
-        app(AppelService::class)->lancer($deces, 1000, $this->admin());
+        app(AppelService::class)->lancer($deces, 1000, $this->gestionnaire());
 
         $s = $this->situation($a);
         $this->assertSame(0, $s->avance, 'avance déduite');
@@ -37,7 +37,7 @@ class R05R06R07CompteTest extends TestCase
     public function test_cas_h_paiement_sur_l_ancien_appel_d_abord(): void
     {
         $a = $this->adherentActif('2025-01-10', 1, false, []); // 2 positions
-        $admin = $this->admin();
+        $admin = $this->gestionnaire();
         $ancien = app(AppelService::class)->lancer($this->decesFictif('2026-09-01'), 1500, $admin);   // 3 000 F, échéance 19/09
         $courant = app(AppelService::class)->lancer($this->decesFictif('2026-12-02'), 3000, $admin);  // 6 000 F, échéance 20/12
         $this->le('2026-12-05');
@@ -72,7 +72,7 @@ class R05R06R07CompteTest extends TestCase
         $this->payer($a, 10000, '2026-11-01', ObjetPaiement::Avance);
         $this->assertSame(10000, $this->situation($a)->avance);
 
-        app(AppelService::class)->lancer($this->decesFictif('2026-12-02'), 1000, $this->admin());
+        app(AppelService::class)->lancer($this->decesFictif('2026-12-02'), 1000, $this->gestionnaire());
 
         $s = $this->situation($a);
         $this->assertSame(4000, $s->avance);

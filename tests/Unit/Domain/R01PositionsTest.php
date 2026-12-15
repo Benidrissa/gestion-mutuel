@@ -27,7 +27,7 @@ class R01PositionsTest extends TestCase
         app(DecesService::class)->declarer($this->personne($a, 'Enfant fictif 2'), CarbonImmutable::parse('2026-12-05'), null, null);
 
         $deces = $this->decesFictif('2027-01-10');
-        $appel = app(AppelService::class)->lancer($deces, null, $this->admin());
+        $appel = app(AppelService::class)->lancer($deces, null, $this->gestionnaire());
 
         $ligne = CallLine::where('call_id', $appel->id)->where('adherent_id', $a->id)->firstOrFail();
         $this->assertSame(5, $ligne->positions);
@@ -40,7 +40,7 @@ class R01PositionsTest extends TestCase
         app(Parametres::class)->definir(Parametre::UnePositionParMembreFamille, false, '2025-01-01');
         $deces = $this->decesFictif('2026-12-02');
 
-        $appel = app(AppelService::class)->lancer($deces, null, $this->admin());
+        $appel = app(AppelService::class)->lancer($deces, null, $this->gestionnaire());
 
         // adhérent + famille (1) + mère = 3 positions
         $this->assertSame(3, CallLine::where('call_id', $appel->id)->where('adherent_id', $a->id)->value('positions'));
