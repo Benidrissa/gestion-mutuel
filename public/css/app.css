@@ -23,6 +23,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+/* L'attribut hidden l'emporte toujours (sinon .btn ou .bloc-personne le remplacent par leur display). */
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--fond); color: var(--texte); font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5; }
 a { color: var(--vert); }
