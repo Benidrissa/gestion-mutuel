@@ -55,7 +55,8 @@ fi
 # 2. Code et image.
 rm -rf "$APP_DIR/src.new"
 mkdir -p "$APP_DIR/src.new"
-tar -xzf "$ARCHIVE" -C "$APP_DIR/src.new" --strip-components=1
+# Le code n'est pas secret : droits ordinaires (le umask 077 ne vaut que pour les secrets).
+(umask 022 && tar -xzf "$ARCHIVE" -C "$APP_DIR/src.new" --strip-components=1)
 docker build -q -t "mcsd-app:$MCSD_IMAGE_TAG" -f "$APP_DIR/src.new/deploy/demo/Dockerfile" "$APP_DIR/src.new" >/dev/null
 rm -rf "$APP_DIR/src"
 mv "$APP_DIR/src.new" "$APP_DIR/src"
