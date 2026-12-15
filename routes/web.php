@@ -65,6 +65,8 @@ Route::middleware(['auth', 'role:gestion', 'pin.definitif', 'totp'])->prefix('ge
     Route::get('/demandes/{demande}', [Gestion\DemandeController::class, 'show'])->name('demandes.show');
     Route::get('/paiements', [Gestion\PaiementController::class, 'index'])->name('paiements.index');
     Route::get('/paiements/{paiement}/recu', [Gestion\PaiementController::class, 'recu'])->name('paiements.recu');
+    Route::get('/deces', [Gestion\DecesController::class, 'index'])->name('deces.index');
+    Route::get('/deces/{deces}/justificatif', [Gestion\DecesController::class, 'justificatif'])->name('deces.justificatif');
 
     // Saisie : admin et gestionnaire seulement (le rôle consultation ne modifie rien).
     Route::middleware('can:gestion.saisir')->group(function () {
@@ -83,6 +85,10 @@ Route::middleware(['auth', 'role:gestion', 'pin.definitif', 'totp'])->prefix('ge
         Route::post('/demandes/{demande}/completer', [Gestion\DemandeController::class, 'completer'])->name('demandes.completer');
         Route::post('/demandes/{demande}/refuser', [Gestion\DemandeController::class, 'refuser'])->name('demandes.refuser');
         Route::post('/paiements', [Gestion\PaiementController::class, 'store'])->name('paiements.store');
+        Route::post('/deces', [Gestion\DecesController::class, 'store'])->name('deces.store');
+        Route::post('/deces/{deces}/versement', [Gestion\DecesController::class, 'versement'])->name('deces.versement');
+        Route::post('/appels', [Gestion\DecesController::class, 'lancerAppel'])->name('appels.store');
+        Route::post('/appels/{appel}/cloturer', [Gestion\DecesController::class, 'cloturer'])->name('appels.cloturer');
     });
 
     // Administrateur principal seulement.
@@ -90,5 +96,6 @@ Route::middleware(['auth', 'role:gestion', 'pin.definitif', 'totp'])->prefix('ge
         Route::post('/adherents/{adherent}/acces/debloquer', [Gestion\AdherentController::class, 'debloquer'])->name('adherents.acces.debloquer');
         Route::post('/adherents/{adherent}/acces/code-provisoire', [Gestion\AdherentController::class, 'codeProvisoire'])->name('adherents.acces.provisoire');
         Route::post('/paiements/{paiement}/annuler', [Gestion\PaiementController::class, 'annuler'])->name('paiements.annuler');
+        Route::post('/deces/{deces}/decision', [Gestion\DecesController::class, 'decider'])->name('deces.decision');
     });
 });
