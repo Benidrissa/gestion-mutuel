@@ -24,10 +24,10 @@
                     <x-champ name="adherent[phone]" type="tel" label="Téléphone principal" required inputmode="tel" placeholder="07 00 00 00 00" hint="Obligatoire. Pour joindre l'adhérent ; aucun SMS n'est envoyé." :value="$v('adherent.phone')" />
                     <x-champ name="adherent[second_phone]" type="tel" label="Second numéro (facultatif)" inputmode="tel" placeholder="05 00 00 00 00" hint="Autre numéro ou celui d'un proche, utile si le premier change." :value="$v('adherent.second_phone')" />
                     <x-champ name="adherent[second_phone_owner]" label="Second numéro : à qui est-il ? (facultatif)" placeholder="ex. Personne fictive B (frère)" />
-                    <x-champ name="adherent[email]" type="email" label="E-mail (facultatif)" placeholder="nom@exemple.com" hint="Notifications et lien du code PIN. Sans e-mail : code provisoire remis par l'administrateur." :value="$v('adherent.email')" />
+                    <x-champ name="adherent[email]" type="email" label="E-mail (facultatif)" placeholder="nom@exemple.com" hint="Notifications et lien du code PIN. Sans e-mail : code provisoire remis par le gestionnaire." :value="$v('adherent.email')" />
                     <x-champ name="adherent[neighbourhood]" label="Adresse ou quartier" required :value="$v('adherent.neighbourhood')" />
                     <x-champ name="adherent[joined_on]" type="date" label="Date d'adhésion" required :value="now()->toDateString()" />
-                    @can('admin')
+                    @can('operations.saisir')
                         <x-champ name="adherent[matricule]" label="Matricule existant (reprise des registres, facultatif)" placeholder="MCSD-0042" hint="Laisser vide : le matricule est attribué automatiquement." />
                     @endcan
                 </div>
@@ -68,7 +68,7 @@
                 <div class="section-titre"><span class="numero">6</span><h2>Accès à l'espace membre</h2></div>
                 <p class="note">Identifiant de connexion : le matricule attribué à l'enregistrement. Il ne dépend ni du téléphone ni de l'e-mail.</p>
                 <x-case name="acces[activation]" label="Envoyer l'e-mail d'activation (si une adresse est saisie)" hint="L'adhérent choisit lui-même son code PIN ; le gestionnaire ne le connaît jamais." :checked="true" />
-                <x-case name="acces[provisoire]" label="Pas d'e-mail : faire générer un code PIN provisoire par l'administrateur" hint="Code remis en main propre, valable 48 heures, à changer à la première connexion." />
+                <x-case name="acces[provisoire]" label="Pas d'e-mail : code PIN provisoire à remettre" hint="Après l'enregistrement, générez-le depuis la fiche (Accès en ligne) et remettez-le en main propre ; valable 48 heures, à changer à la première connexion." />
                 <button type="submit" class="btn btn--plein">Enregistrer l’adhésion</button>
             </section>
         </div>

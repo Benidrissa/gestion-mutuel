@@ -61,7 +61,7 @@ class AccesService
             throw ValidationException::withMessages(['login' => self::MESSAGE_NEUTRE]);
         }
         if ($user->blocked_by_admin) {
-            throw ValidationException::withMessages(['login' => "Accès bloqué après plusieurs blocages successifs. Contactez l'administrateur pour le débloquer."]);
+            throw ValidationException::withMessages(['login' => "Accès bloqué après plusieurs blocages successifs. Contactez le gestionnaire pour le débloquer."]);
         }
         if ($user->locked_until && $user->locked_until->isFuture()) {
             throw ValidationException::withMessages(['login' => 'Trop d\'essais erronés. Réessayez dans '.$this->minutesRestantes($user->locked_until).' minutes.']);
@@ -71,7 +71,7 @@ class AccesService
             $this->enregistrerEchec($user);
             $user->refresh();
             if ($user->blocked_by_admin) {
-                throw ValidationException::withMessages(['login' => "Accès bloqué après plusieurs blocages successifs. Contactez l'administrateur pour le débloquer."]);
+                throw ValidationException::withMessages(['login' => "Accès bloqué après plusieurs blocages successifs. Contactez le gestionnaire pour le débloquer."]);
             }
             if ($user->locked_until && $user->locked_until->isFuture()) {
                 throw ValidationException::withMessages(['login' => 'Trop d\'essais erronés : accès bloqué '.$this->parametres->entier(Parametre::DureeBlocageMinutes).' minutes.']);
@@ -80,7 +80,7 @@ class AccesService
         }
 
         if ($user->pin_temporary && $user->pin_expires_at && $user->pin_expires_at->isPast()) {
-            throw ValidationException::withMessages(['login' => "Votre code provisoire a expiré. Demandez-en un nouveau à l'administrateur."]);
+            throw ValidationException::withMessages(['login' => "Votre code provisoire a expiré. Demandez-en un nouveau au gestionnaire."]);
         }
 
         $user->forceFill(['failed_attempts' => 0, 'lock_count' => 0, 'locked_until' => null, 'last_login_at' => now()])->save();
@@ -157,7 +157,7 @@ class AccesService
      */
     public function genererCodeProvisoire(User $cible, User $admin, bool $parEmail = false): string
     {
-        $this->exigerAdmin($admin);
+        $this->exigerDroitAcces($cible, $admin);
         do {
             $code = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
         } while (CodePin::verifier($code, 6) !== null);
@@ -181,7 +181,7 @@ class AccesService
 
     public function debloquer(User $cible, User $admin): void
     {
-        $this->exigerAdmin($admin);
+        $this->exigerDroitAcces($cible, $admin);
         $cible->forceFill(['failed_attempts' => 0, 'lock_count' => 0, 'locked_until' => null, 'blocked_by_admin' => false])->save();
         Journal::enregistrer('acces.debloque', $cible, null, null, null, $admin);
     }
@@ -191,7 +191,7 @@ class AccesService
     public function envoyerActivation(User $user, ?User $par): void
     {
         if (! $user->email) {
-            throw ValidationException::withMessages(['email' => "Cet adhérent n'a pas d'adresse e-mail : l'administrateur doit lui remettre un code provisoire."]);
+            throw ValidationException::withMessages(['email' => "Cet adhérent n'a pas d'adresse e-mail : générez-lui un code provisoire (Accès en ligne) et remettez-le en main propre."]);
         }
         $jeton = $this->creerJeton(ActivationToken::class, $user, now()->addDays(self::DUREE_ACTIVATION_JOURS));
         $this->emails->mettreEnFile($user->email, 'Activez votre espace membre MCSD',
@@ -335,6 +335,20 @@ class AccesService
             $cible->recoveryCodes()->delete();
             Journal::enregistrer('acces.totp_reinitialise', $cible, null, null, $admin ? null : 'Commande serveur de secours', $admin);
         });
+    }
+
+    /**
+     * Code provisoire et déblocage : pour un adhérent, gestionnaire ou administrateur ; pour un
+     * compte de gestion, administrateur seulement.
+     */
+    private function exigerDroitAcces(User $cible, User $par): void
+    {
+        $permis = $cible->estAdherent() ? $par->peutSaisir() : $par->estAdmin();
+        if (! $permis) {
+            throw ValidationException::withMessages(['acces' => $cible->estAdherent()
+                ? "Action réservée au gestionnaire et à l'administrateur principal."
+                : "Action réservée à l'administrateur principal."]);
+        }
     }
 
     private function exigerAdmin(User $admin): void

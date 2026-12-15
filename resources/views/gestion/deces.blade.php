@@ -1,4 +1,4 @@
-@php $peutSaisir = auth()->user()->peutSaisir(); $admin = auth()->user()->estAdmin(); @endphp
+@php $peutSaisir = auth()->user()->can('operations.saisir'); @endphp
 <x-layouts.gestion titre="Décès et appels">
     <div class="pagehead"><div><h1>Décès et appels de contribution</h1><p>Déclarez un décès, vérifiez le droit à l'appui, puis lancez l'appel à tous les adhérents.</p></div></div>
     <x-erreurs />
@@ -40,7 +40,7 @@
                         @if($evaluation['eligibilite']->eligible())
                             <p class="note note--ok">Appui dû : {{ fcfa($evaluation['montant']) }} (paramètre en vigueur à la date du décès), versé à {{ $evaluation['beneficiaire']['nom'] }}{{ $evaluation['beneficiaire']['type'] === 'ayant_droit' ? ', ayant droit de l’adhérent principal' : '' }}.</p>
                         @else
-                            <p class="note note--warn">Une condition manque : l'appui sera « en attente de décision ». Seul l'administrateur principal pourra l'accorder, avec un motif.</p>
+                            <p class="note note--warn">Une condition manque : l'appui sera « en attente de décision ». Le gestionnaire décidera ensuite de l'accorder ou non, avec un motif.</p>
                         @endif
                         <form method="post" action="{{ route('gestion.deces.store') }}" enctype="multipart/form-data" class="form" data-confirmer="Enregistrer le décès de {{ $personne->nom_complet }} le {{ date_fr($date) }} ?">
                             @csrf
@@ -62,12 +62,7 @@
                     <form method="post" action="{{ route('gestion.appels.store') }}" class="form" data-confirmer="Lancer l'appel ? Une somme sera due par chaque adhérent concerné.">
                         @csrf
                         <input type="hidden" name="death_id" value="{{ $choisi->id }}">
-                        @if($admin)
-                            <x-champ name="amount_per_position" id="montant-position" label="Montant par position (F)" inputmode="numeric" :value="$apercu['montant']" hint="Proposé à la valeur du paramètre en vigueur ; l'administrateur principal peut le changer." />
-                        @else
-                            <input type="hidden" id="montant-position" value="{{ $apercu['montant'] }}">
-                            <p>Montant par position : <strong>{{ fcfa($apercu['montant']) }}</strong> <span class="muted small">(fixé par l'administrateur principal)</span></p>
-                        @endif
+                        <x-champ name="amount_per_position" id="montant-position" label="Montant par position (F)" inputmode="numeric" :value="$apercu['montant']" hint="Proposé à la valeur du paramètre en vigueur ({{ fcfa($apercu['montant_parametre']) }}) ; vous pouvez le changer pour cet appel." />
                         <dl class="infos">
                             <dt>Adhérents concernés</dt><dd>{{ nombre($apercu['adherents']) }} (actifs le jour du lancement)</dd>
                             <dt>Positions</dt><dd>{{ nombre($apercu['positions']) }}</dd>
@@ -100,7 +95,7 @@
                         <div class="bloc-personne">
                             <strong>{{ $d->person->nom_complet }} — {{ $d->adherent->matricule }} · décès le {{ date_fr($d->died_on) }}</strong>
                             <ul class="check-list">@foreach($d->eligibility as $c)<li><span class="{{ $c['ok'] ? 'ok' : 'ko' }}" aria-hidden="true">{{ $c['ok'] ? '✓' : '✗' }}</span><span>{{ $c['libelle'] }}</span></li>@endforeach</ul>
-                            @if($admin)
+                            @if($peutSaisir)
                                 <form method="post" action="{{ route('gestion.deces.decision', $d) }}" class="form">
                                     @csrf
                                     <x-champ name="reason" :id="'motif-'.$d->id" label="Motif de la décision" required />
@@ -110,7 +105,7 @@
                                     </div>
                                 </form>
                             @else
-                                <p class="muted small">Seul l'administrateur principal peut décider.</p>
+                                <p class="muted small">Seul le gestionnaire décide.</p>
                             @endif
                         </div>
                     @endforeach

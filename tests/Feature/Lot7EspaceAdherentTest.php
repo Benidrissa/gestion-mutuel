@@ -16,7 +16,7 @@ class Lot7EspaceAdherentTest extends TestCase
     {
         $a = $this->adherentActif('2025-01-10');
         $this->payer($a, 2000, '2026-11-01', ObjetPaiement::Avance);
-        app(AppelService::class)->lancer($this->decesFictif('2026-12-02'), 1000, $this->admin());
+        app(AppelService::class)->lancer($this->decesFictif('2026-12-02'), 1000, $this->gestionnaire());
         $this->le('2026-12-14');
 
         return $a->fresh();

@@ -1,4 +1,4 @@
-@php $peutSaisir = auth()->user()->peutSaisir(); $apercu = session('apercu'); @endphp
+@php $peutSaisir = auth()->user()->can('operations.saisir'); $apercu = session('apercu'); @endphp
 <x-layouts.gestion titre="Communications">
     <div class="pagehead"><div><h1>Communications</h1><p>Messages personnels à un adhérent ou à un groupe d'adhérents.</p></div></div>
     <x-erreurs />

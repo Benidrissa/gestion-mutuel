@@ -1,7 +1,7 @@
 <x-layouts.gestion titre="Tableau de bord">
     <div class="pagehead">
         <div><h1>Tableau de bord</h1><p>Situation au {{ date_fr(now()) }}</p></div>
-        @can('gestion.saisir')
+        @can('operations.saisir')
             <div class="actions">
                 <a href="{{ route('gestion.adhesions.create') }}" class="btn">Nouvelle adhésion</a>
                 <a href="{{ route('gestion.paiements.index') }}" class="btn btn--secondaire">Enregistrer un paiement</a>

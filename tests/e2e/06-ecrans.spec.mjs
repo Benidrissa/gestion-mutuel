@@ -4,11 +4,12 @@ import { fichierEtat, sansDebordement } from './lib/outils.mjs';
 
 const ECRANS = {
   public: ['/', '/adhesion', '/connexion', '/code-pin-oublie', '/donnees-personnelles'],
-  gestion: ['/gestion', '/gestion/adherents', '/gestion/adherents/1', '/gestion/demandes', '/gestion/adhesions/nouvelle',
-    '/gestion/paiements?adherent=2', '/gestion/deces', '/gestion/communications', '/gestion/parametres', '/gestion/journal'],
+  gestionnaire: ['/gestion', '/gestion/adherents', '/gestion/adherents/1', '/gestion/demandes', '/gestion/adhesions/nouvelle',
+    '/gestion/paiements?adherent=2', '/gestion/deces', '/gestion/communications'],
+  administrateur: ['/gestion/adherents', '/gestion/adherents/1', '/gestion/parametres', '/gestion/journal'],
   adherent: ['/espace', '/espace/personnes', '/espace/cotisations', '/espace/notifications', '/espace/compte'],
 };
-const SESSIONS = { public: undefined, gestion: 'admin.json', adherent: 'adherent.json' };
+const SESSIONS = { public: undefined, gestionnaire: 'gestionnaire.json', administrateur: 'admin.json', adherent: 'adherent.json' };
 
 for (const largeur of [360, 768, 1280]) {
   for (const [espace, urls] of Object.entries(ECRANS)) {

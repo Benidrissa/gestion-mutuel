@@ -21,14 +21,21 @@ use App\Services\AppelService;
 use App\Services\CompteService;
 use App\Support\LibellesJournal;
 use Carbon\CarbonImmutable;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /** Tableau de bord de gestion : indicateurs, appel en cours, « À traiter », dernières opérations. */
 class AccueilController extends Controller
 {
-    public function index(Request $request, CompteService $comptes, AppelService $appels, Parametres $p): View
+    public function index(Request $request, CompteService $comptes, AppelService $appels, Parametres $p): View|RedirectResponse
     {
+        // Le tableau de bord relève du gestionnaire (et de la consultation, en lecture) :
+        // l'administrateur arrive sur la liste des adhérents.
+        if ($request->user()->estAdmin()) {
+            return redirect()->route('gestion.adherents.index');
+        }
+
         $aujourdhui = CarbonImmutable::today();
         $membres = Adherent::whereNotIn('status', [StatutAdherent::Parti->value, StatutAdherent::Decede->value]);
         $arrieres = $comptes->arrieresParAdherent()->filter(fn ($v, $id) => true);
@@ -58,11 +65,11 @@ class AccueilController extends Controller
                 'Date limite : '.date_fr($appel->due_on).', '.($aujourdhui->lte($appel->due_on) ? 'dans '.pluriel((int) $aujourdhui->diffInDays($appel->due_on), 'jour') : 'passée').'.',
                 route('gestion.communications.index')) : null,
             $this->ligne(Death::where('decision', DecisionAppui::EnAttente->value)->count(), 'appui en attente de décision', 'appuis en attente de décision',
-                "Une condition du droit à l'appui manque : l'administrateur principal décide.", route('gestion.deces.index')),
+                "Une condition du droit à l'appui manque : décidez de l'accorder ou non, avec un motif.", route('gestion.deces.index')),
             $this->ligne(Death::whereIn('decision', [DecisionAppui::Eligible->value, DecisionAppui::AccordeParAdmin->value])->whereNull('paid_on')->count(), 'appui à verser', 'appuis à verser',
                 'Enregistrez le versement une fois l’appui remis au bénéficiaire.', route('gestion.deces.index')),
             $this->ligne(User::whereNotNull('provisional_requested_at')->count(), 'code PIN provisoire à générer', 'codes PIN provisoires à générer',
-                "Adhérents sans e-mail : l'administrateur génère le code et le remet en main propre.", route('gestion.adherents.index')),
+                'Adhérents sans e-mail : générez le code depuis la fiche (Accès en ligne) et remettez-le en main propre.', route('gestion.adherents.index')),
             $this->ligne(Adherent::where('status', StatutAdherent::Parti->value)->whereIn('id', $comptes->soldes()->filter(fn ($s) => $s > 0)->keys())->count(),
                 'adhérent parti avec une avance', 'adhérents partis avec une avance', 'Avance à rembourser à la main.', route('gestion.adherents.index', ['filtre' => 'parti'])),
             $this->ligne(EmailQueueItem::where('status', 'echec')->count(), 'e-mail en échec', 'e-mails en échec',

@@ -8,7 +8,7 @@ Ces questions attendent une décision du bureau de la mutuelle (de préférence 
 | P2 | Frais initial de l'adhérent principal : en plus du forfait famille ou inclus ? | En plus (cas A : 15 000 F) | Oui (« adhérent inclus dans le forfait famille », non par défaut) |
 | P3 | Positions de la famille nucléaire : une par membre ou une pour la famille ? | Une par membre | Oui |
 | P4 | L'adhérent endeuillé paie-t-il l'appel lancé pour son propre deuil ? | Oui | Oui (« exempter l'adhérent endeuillé », non par défaut) |
-| P5 | Décès pendant la carence ou avec des arriérés | Appui « en attente de décision » ; l'administrateur peut l'accorder avec motif | — |
+| P5 | Décès pendant la carence ou avec des arriérés | Appui « en attente de décision » ; le gestionnaire peut l'accorder avec motif (décision du 15/12/2026) | — |
 | P6 | Retard après les 18 jours : pénalité, suspension ? | Aucune pénalité ; simple signalement et message de retard | Prévoir un paramètre « suspension après N appels impayés », désactivé |
 | P7 | Adhérent parti : arriérés, avance, personnes ? | Arriérés toujours dus ; avance signalée pour remboursement manuel ; ses personnes sortent toutes | — |
 | P8 | Décès d'une personne autre que l'adhérent : position retirée des appels suivants ? | Oui | — |
@@ -16,7 +16,7 @@ Ces questions attendent une décision du bureau de la mutuelle (de préférence 
 | P10 | Ajout de personnes après l'adhésion | Frais et carence propres à la personne ajoutée (détail en R2 et R3) | — |
 | P11 | Paiement en ligne par mobile money ? | Non pour la première version : paiements saisis par le gestionnaire (mode « mobile money » noté sur le reçu) | — |
 | P12 | Limite d'envoi de la messagerie de l'hébergement | Paramètres « e-mails par lot » et « lots par heure », 100 par heure par défaut | Oui |
-| P13 | Adhérents sans e-mail | Messages dans l'espace membre seulement ; code PIN oublié via l'administrateur | — |
+| P13 | Adhérents sans e-mail | Messages dans l'espace membre seulement ; code PIN oublié via le gestionnaire ou l'administrateur | — |
 | P14 | Informations à collecter (pièce d'identité, paroisse, photo) | Non collectées ; prévoir des champs facultatifs faciles à ajouter | — |
 | P15 | Textes du site public (histoire, objectifs, bureau, contact) | Textes fictifs entre crochets, modifiables par l'administrateur | — |
 | P16 | Code PIN de 6 chiffres pour la gestion ? | 4 chiffres minimum pour tous ; paramètre séparé pour la gestion, à 6 par défaut | Oui |

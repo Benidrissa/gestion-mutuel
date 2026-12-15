@@ -83,8 +83,8 @@ class AppelService
         $parametre = $this->parametres->entier(Parametre::MontantParPosition, $date);
         $montant ??= $parametre;
 
-        if ($montant !== $parametre && ! $par->estAdmin()) {
-            throw ValidationException::withMessages(['amount_per_position' => "Seul l'administrateur principal peut changer le montant par position (en vigueur : ".fcfa($parametre).').']);
+        if (! $par->estGestionnaire()) {
+            throw ValidationException::withMessages(['death_id' => 'Seul le gestionnaire lance un appel de contribution.']);
         }
         if ($montant <= 0) {
             throw ValidationException::withMessages(['amount_per_position' => 'Le montant par position doit être supérieur à 0 F.']);

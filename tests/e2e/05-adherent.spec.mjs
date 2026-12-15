@@ -40,7 +40,7 @@ test('ordinateur : MCSD-0001, toutes les pages, reçu, changement de code PIN', 
   expect((await page.goto('/gestion')).status()).toBe(403);
 });
 
-test('téléphone : MCSD-0002 avec le code de l’administrateur, barre d’onglets', async ({ browser }) => {
+test('téléphone : MCSD-0002 avec le code donné par l’administrateur, barre d’onglets', async ({ browser }) => {
   const page = await nouvellePage(browser, { viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
   await seConnecter(page, 'MCSD-0002', lireEtat().codeMcsd0002);
   await changerCodeProvisoire(page, '3917');

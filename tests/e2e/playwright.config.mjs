@@ -20,7 +20,7 @@ export default defineConfig({
     launchOptions: process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {},
   },
   projects: [
-    { name: 'parcours', testMatch: /0[1-4]-.*\.spec\.mjs$/, use: { viewport: { width: 1280, height: 900 } } },
-    { name: 'ecrans', testMatch: /05-.*\.spec\.mjs$/, dependencies: ['parcours'] },
+    { name: 'parcours', testMatch: /0[1-5]-.*\.spec\.mjs$/, use: { viewport: { width: 1280, height: 900 } } },
+    { name: 'ecrans', testMatch: /06-.*\.spec\.mjs$/, dependencies: ['parcours'] },
   ],
 });

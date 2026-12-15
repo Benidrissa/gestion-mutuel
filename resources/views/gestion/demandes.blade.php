@@ -67,7 +67,7 @@
                 </section>
 
                 @if($demande->status->estATraiter())
-                    @can('gestion.saisir')
+                    @can('operations.saisir')
                         <section class="card">
                             <h2>Vérifications avant validation</h2>
                             <form method="post" action="{{ route('gestion.demandes.verifications', $demande) }}" class="form">

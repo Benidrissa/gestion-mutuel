@@ -69,7 +69,7 @@ class Lot2AuthentificationTest extends TestCase
 
         $this->assertTrue($user->fresh()->blocked_by_admin);
         $this->travel(2)->hours();
-        $this->connecter($user->login, '2580')->assertSessionHasErrors(['login' => "Accès bloqué après plusieurs blocages successifs. Contactez l'administrateur pour le débloquer."]);
+        $this->connecter($user->login, '2580')->assertSessionHasErrors(['login' => "Accès bloqué après plusieurs blocages successifs. Contactez le gestionnaire pour le débloquer."]);
 
         app(AccesService::class)->debloquer($user->fresh(), $this->admin());
         $this->connecter($user->login, '2580')->assertRedirect(route('espace.accueil'));
@@ -201,11 +201,19 @@ class Lot2AuthentificationTest extends TestCase
         $this->connecter($autre->matricule, $code2)->assertSessionHasErrors('login');
     }
 
-    public function test_seul_l_administrateur_genere_un_code_provisoire(): void
+    public function test_code_provisoire_d_un_adherent_par_le_gestionnaire_ou_l_administrateur(): void
     {
         $a = $this->adhesion('2025-01-10');
-        $this->expectException(\Illuminate\Validation\ValidationException::class);
-        app(AccesService::class)->genererCodeProvisoire($a->user, $this->compteGestion());
+        $this->assertMatchesRegularExpression('/^\d{6}$/', app(AccesService::class)->genererCodeProvisoire($a->user, $this->gestionnaire()));
+        $this->assertMatchesRegularExpression('/^\d{6}$/', app(AccesService::class)->genererCodeProvisoire($a->user, $this->admin()));
+
+        foreach ([[$a->user, $this->compteGestion(Role::Consultation)], [$this->compteGestion(Role::Consultation), $this->gestionnaire()]] as [$cible, $par]) {
+            try {
+                app(AccesService::class)->genererCodeProvisoire($cible, $par);
+                $this->fail('Code provisoire refusé : consultation, ou compte de gestion visé par un gestionnaire.');
+            } catch (\Illuminate\Validation\ValidationException) {
+            }
+        }
     }
 
     public function test_espaces_separes_par_role(): void

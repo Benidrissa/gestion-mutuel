@@ -30,7 +30,7 @@ class Lot9MiseEnLigneTest extends TestCase
     {
         Storage::fake('local');
         $a = $this->adherentActif('2025-01-10');
-        app(\App\Services\AppelService::class)->lancer($this->decesFictif('2026-12-02'), 1000, $this->admin());
+        app(\App\Services\AppelService::class)->lancer($this->decesFictif('2026-12-02'), 1000, $this->gestionnaire());
         $this->payer($a, 2500, '2026-12-05');
         $avant = ['solde' => app(CompteService::class)->situation($a)->solde, 'lignes' => collect(SauvegardeService::TABLES)->mapWithKeys(fn ($t) => [$t => DB::table($t)->count()])->all()];
 

@@ -62,6 +62,11 @@ abstract class TestCase extends BaseTestCase
         return $user;
     }
 
+    protected function gestionnaire(): User
+    {
+        return $this->compteGestion(Role::Gestionnaire);
+    }
+
     protected function admin(): User
     {
         return $this->compteGestion(Role::Admin);

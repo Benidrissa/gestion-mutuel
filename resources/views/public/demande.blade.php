@@ -64,7 +64,7 @@
                             <li>2. Vous payez le frais initial auprès de lui.</li>
                             <li>3. Il valide votre adhésion : vous recevez votre matricule, qui sert d’identifiant de connexion.</li>
                         </ol>
-                        <p class="muted small">Sans e-mail, votre code PIN provisoire vous est remis par l’administrateur.</p>
+                        <p class="muted small">Sans e-mail, votre code PIN provisoire vous est remis par le gestionnaire.</p>
                     </section>
                 </div>
             </form>

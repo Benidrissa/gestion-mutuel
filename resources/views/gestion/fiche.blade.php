@@ -1,4 +1,4 @@
-@php $peutSaisir = auth()->user()->peutSaisir(); $user = $adherent->user; @endphp
+@php $peutSaisir = auth()->user()->can('fiche.saisir'); $operations = auth()->user()->can('operations.saisir'); $user = $adherent->user; @endphp
 <x-layouts.gestion :titre="$adherent->nom_complet">
     <a href="{{ route('gestion.adherents.index') }}" class="retour">← Retour à la liste</a>
     <div class="pagehead">
@@ -8,8 +8,8 @@
         </div>
         @if($peutSaisir)
             <div class="actions">
-                @if(Route::has('gestion.paiements.index'))<a href="{{ route('gestion.paiements.index', ['adherent' => $adherent->id]) }}" class="btn">Enregistrer un paiement</a>@endif
-                @if(Route::has('gestion.communications.index'))<a href="{{ route('gestion.communications.index', ['adherent' => $adherent->id]) }}" class="btn btn--secondaire">Envoyer un message</a>@endif
+                @if($operations)<a href="{{ route('gestion.paiements.index', ['adherent' => $adherent->id]) }}" class="btn">Enregistrer un paiement</a>@endif
+                @if($operations)<a href="{{ route('gestion.communications.index', ['adherent' => $adherent->id]) }}" class="btn btn--secondaire">Envoyer un message</a>@endif
                 <a href="{{ route('gestion.adherents.edit', $adherent) }}" class="btn btn--secondaire">Modifier la fiche</a>
             </div>
         @endif
@@ -46,7 +46,7 @@
                 <h2>Personnes déclarées</h2>
                 <div class="table-wrap">
                     <table class="t">
-                        <thead><tr><th scope="col">Nom et prénom</th><th scope="col">Lien</th><th scope="col">Déclaré le</th><th scope="col">Fin de carence</th><th scope="col">Statut</th>@if($peutSaisir)<th scope="col">Action</th>@endif</tr></thead>
+                        <thead><tr><th scope="col">Nom et prénom</th><th scope="col">Lien</th><th scope="col">Déclaré le</th><th scope="col">Fin de carence</th><th scope="col">Statut</th>@if($operations)<th scope="col">Action</th>@endif</tr></thead>
                         <tbody>
                             @foreach($adherent->persons as $p)
                                 <tr>
@@ -55,7 +55,7 @@
                                     <td data-label="Déclaré le">{{ date_fr($p->declared_on) }}</td>
                                     <td data-label="Fin de carence">{{ date_fr($p->waiting_ends_on) }}</td>
                                     <td data-label="Statut"><x-statut :valeur="$p->status" />@if($p->status_on) <span class="muted small">le {{ date_fr($p->status_on) }}</span>@endif</td>
-                                    @if($peutSaisir)
+                                    @if($operations)
                                         <td data-label="Action">
                                             @if($p->status === \App\Enums\StatutPersonne::Active && Route::has('gestion.deces.index'))
                                                 <a href="{{ route('gestion.deces.index', ['personne' => $p->id]) }}">Déclarer un décès</a>
@@ -149,7 +149,7 @@
                         <x-liste name="status" label="Nouveau statut" :options="$statuts" required />
                         <x-champ name="effective_on" type="date" label="Date d'effet" required :value="now()->toDateString()" />
                         <x-champ name="reason" label="Motif ou commentaire" required placeholder="ex. démission par courrier du …" />
-                        <p class="note">Si l'adhérent principal décède, l'appui revient à son ayant droit : {{ $adherent->currentBeneficiary?->name ?? 'aucun enregistré' }}@if($adherent->currentBeneficiary) ({{ $adherent->currentBeneficiary->relation }})@endif. Pour un décès, préférez « Déclarer un décès » : il vérifie le droit à l'appui.</p>
+                        <p class="note">Si l'adhérent principal décède, l'appui revient à son ayant droit : {{ $adherent->currentBeneficiary?->name ?? 'aucun enregistré' }}@if($adherent->currentBeneficiary) ({{ $adherent->currentBeneficiary->relation }})@endif. @if($operations) Pour un décès, préférez « Déclarer un décès » : il vérifie le droit à l'appui. @else Un décès se déclare par le gestionnaire, dans « Décès et appels » : il vérifie le droit à l'appui. @endif</p>
                         <button type="submit" class="btn">Appliquer le statut</button>
                     </form>
                 </section>
@@ -222,21 +222,21 @@
                     Le code PIN est choisi par l'adhérent.
                 </p>
                 @if($user?->estBloque())<p class="note note--alert">Accès bloqué{{ $user->blocked_by_admin ? " : seul l'administrateur peut le débloquer" : ' jusqu’à '.$user->locked_until->format('H:i') }}.</p>@endif
-                @if($user?->provisional_requested_at)<p class="note note--warn">Code provisoire demandé le {{ date_fr($user->provisional_requested_at) }} : à générer par l'administrateur.</p>@endif
+                @if($user?->provisional_requested_at)<p class="note note--warn">Code provisoire demandé le {{ date_fr($user->provisional_requested_at) }} : à générer ci-dessous et à remettre en main propre.</p>@endif
                 <div class="actions">
                     @if($peutSaisir && $adherent->email)
                         <form method="post" action="{{ route('gestion.adherents.acces.activation', $adherent) }}">@csrf<button type="submit" class="btn btn--secondaire btn--petit">{{ $user?->activated_at ? 'Envoyer un lien de code PIN' : 'Renvoyer l’e-mail d’activation' }}</button></form>
                     @endif
-                    @can('admin')
+                    @can('fiche.saisir')
                         @if($user?->estBloque())
                             <form method="post" action="{{ route('gestion.adherents.acces.debloquer', $adherent) }}">@csrf<button type="submit" class="btn btn--secondaire btn--petit">Débloquer l’accès</button></form>
                         @endif
                     @endcan
                 </div>
-                @can('admin')
+                @can('fiche.saisir')
                     <section class="card card--doux card--serre">
                         <strong>Réinitialiser le code PIN</strong>
-                        <p class="muted small">Réservé à l’administrateur. Après vérification de l’identité (en personne, ou par rappel à un numéro de la fiche, avec la date de naissance et le nom de l’ayant droit), génère un code provisoire valable 48 heures, envoyé par e-mail ou remis en main propre ; l’adhérent le change à sa connexion suivante.</p>
+                        <p class="muted small">Gestionnaire ou administrateur, après vérification de l’identité (en personne, ou par rappel à un numéro de la fiche, avec la date de naissance et le nom de l’ayant droit), génère un code provisoire valable 48 heures, envoyé par e-mail ou remis en main propre ; l’adhérent le change à sa connexion suivante.</p>
                         <form method="post" action="{{ route('gestion.adherents.acces.provisoire', $adherent) }}" class="form" data-confirmer="Générer un code PIN provisoire ? L'ancien code ne marchera plus.">
                             @csrf
                             <x-case name="identite_verifiee" label="J'ai vérifié l'identité de l'adhérent" />

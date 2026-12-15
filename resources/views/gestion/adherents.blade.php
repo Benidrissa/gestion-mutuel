@@ -2,7 +2,7 @@
     <div class="pagehead">
         <div><h1>Adhérents</h1><p>{{ pluriel($total, 'adhérent principal', 'adhérents principaux') }} · {{ pluriel($personnes, 'personne déclarée', 'personnes déclarées') }}</p></div>
         <div class="actions">
-            @can('gestion.saisir')<a href="{{ route('gestion.adhesions.create') }}" class="btn">Nouvelle adhésion</a>@endcan
+            @can('operations.saisir')<a href="{{ route('gestion.adhesions.create') }}" class="btn">Nouvelle adhésion</a>@endcan
             @can('admin')<a href="{{ route('gestion.adherents.export') }}" class="btn btn--secondaire">Exporter (Excel)</a>@endcan
         </div>
     </div>
