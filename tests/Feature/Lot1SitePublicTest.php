@@ -1,0 +1,95 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\EmailQueueItem;
+use App\Models\MembershipRequest;
+use Tests\TestCase;
+
+/** Lot 1 — Site public et demande d'adhésion en ligne. */
+class Lot1SitePublicTest extends TestCase
+{
+    private function formulaire(array $surcharge = []): array
+    {
+        return array_replace_recursive([
+            'adherent' => ['last_name' => 'Demandeur', 'first_names' => 'fictif 31', 'birth_date' => '1985-02-02', 'sex' => 'M',
+                'phone' => '07 12 34 56 78', 'second_phone' => '', 'email' => '', 'neighbourhood' => '[Quartier]'],
+            'famille_cochee' => '1',
+            'famille' => [
+                ['name' => 'Conjointe fictive', 'relation' => 'conjoint', 'birth_date' => '1988-04-12', 'sex' => 'F'],
+                ['name' => 'Enfant fictif 1', 'relation' => 'enfant'], ['name' => 'Enfant fictif 2', 'relation' => 'enfant'],
+                ['name' => 'Enfant fictif 3', 'relation' => 'enfant'], ['name' => '', 'relation' => 'enfant'],
+            ],
+            'autres' => [['name' => 'Personne fictive A', 'relation_detail' => 'Mère'], ['name' => '']],
+            'beneficiary' => ['name' => 'Personne fictive B', 'relation' => 'frère', 'phone' => ''],
+            'robot' => '7',
+        ], $surcharge);
+    }
+
+    public function test_accueil_parametres_en_vigueur_et_chiffres_cles_calcules(): void
+    {
+        $this->adherentActif('2025-01-10');
+
+        $this->get('/')->assertOk()
+            ->assertSee("5\u{00A0}000\u{00A0}F", false)
+            ->assertSee("500\u{00A0}000\u{00A0}F", false)
+            ->assertSee('carence de 2 mois', false)
+            ->assertSee('Nos actions en chiffres')
+            ->assertDontSee('Adhérent fictif', false); // aucune donnée d'adhérent sur le site public
+    }
+
+    public function test_demande_envoyee_avec_reference(): void
+    {
+        $this->get('/adhesion')->assertOk()->assertSee('Question anti-robot');
+
+        $reponse = $this->withSession(['robot_reponse' => 7])->post('/adhesion', $this->formulaire());
+
+        $demande = MembershipRequest::firstOrFail();
+        $reponse->assertRedirect(route('adhesion.envoyee'));
+        $this->assertSame('+2250712345678', $demande->phone);
+        $this->assertSame(6, $demande->positions);
+        $this->assertCount(5, $demande->data['persons']);
+        $this->followRedirects($reponse)->assertSee($demande->reference)->assertSee('07 •• •• 56 78');
+    }
+
+    public function test_estimation_du_cas_a_15000(): void
+    {
+        // Mauvaise réponse anti-robot : le formulaire revient avec la saisie et l'estimation recalculée.
+        $this->withSession(['robot_reponse' => 9])->from('/adhesion')->post('/adhesion', $this->formulaire())->assertRedirect('/adhesion');
+
+        $this->get('/adhesion')->assertSee("15\u{00A0}000\u{00A0}F", false)->assertSee('Réponse incorrecte à la question anti-robot');
+        $this->assertSame(0, MembershipRequest::count());
+    }
+
+    public function test_cas_p_quatrieme_demande_le_meme_jour(): void
+    {
+        for ($i = 0; $i < 3; $i++) {
+            $this->withSession(['robot_reponse' => 7])->post('/adhesion', $this->formulaire())->assertRedirect(route('adhesion.envoyee'));
+        }
+
+        $this->withSession(['robot_reponse' => 7])->from('/adhesion')->post('/adhesion', $this->formulaire())->assertRedirect('/adhesion');
+        $this->get('/adhesion')->assertSee("Vous avez déjà envoyé 3 demandes aujourd'hui avec ce numéro. Le gestionnaire vous rappellera.");
+        $this->assertSame(3, MembershipRequest::count());
+    }
+
+    public function test_champ_piege_et_telephone_invalide(): void
+    {
+        $this->withSession(['robot_reponse' => 7])->post('/adhesion', $this->formulaire(['site_web' => 'http://spam']))->assertSessionHasErrors('site_web');
+        $this->withSession(['robot_reponse' => 7])->post('/adhesion', $this->formulaire(['adherent' => ['phone' => '12']]))->assertSessionHasErrors('adherent.phone');
+        $this->assertSame(0, MembershipRequest::count());
+    }
+
+    public function test_accuse_de_reception_par_e_mail_si_adresse(): void
+    {
+        $this->withSession(['robot_reponse' => 7])->post('/adhesion', $this->formulaire(['adherent' => ['email' => 'Demandeur@Exemple.com']]));
+
+        $this->assertSame(1, EmailQueueItem::where('to_address', 'demandeur@exemple.com')->count());
+    }
+
+    public function test_en_tetes_de_securite(): void
+    {
+        $this->get('/')->assertHeader('X-Frame-Options', 'DENY')
+            ->assertHeader('X-Content-Type-Options', 'nosniff')
+            ->assertHeader('Content-Security-Policy');
+    }
+}
