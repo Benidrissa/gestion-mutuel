@@ -105,5 +105,16 @@ Route::middleware(['auth', 'role:gestion', 'pin.definitif', 'totp'])->prefix('ge
         Route::post('/adherents/{adherent}/acces/code-provisoire', [Gestion\AdherentController::class, 'codeProvisoire'])->name('adherents.acces.provisoire');
         Route::post('/paiements/{paiement}/annuler', [Gestion\PaiementController::class, 'annuler'])->name('paiements.annuler');
         Route::post('/deces/{deces}/decision', [Gestion\DecesController::class, 'decider'])->name('deces.decision');
+        Route::get('/journal', [Gestion\JournalController::class, 'index'])->name('journal');
+        Route::get('/parametres', [Gestion\ParametreController::class, 'index'])->name('parametres.index');
+        Route::post('/parametres', [Gestion\ParametreController::class, 'modifier'])->name('parametres.modifier');
+        Route::post('/parametres/comptes', [Gestion\ParametreController::class, 'creerCompte'])->name('parametres.comptes.store');
+        Route::post('/parametres/comptes/{compte}/code-pin', [Gestion\ParametreController::class, 'reinitialiserPin'])->name('parametres.comptes.pin');
+        Route::post('/parametres/comptes/{compte}/double-verification', [Gestion\ParametreController::class, 'reinitialiserTotp'])->name('parametres.comptes.totp');
+        Route::post('/parametres/comptes/{compte}/debloquer', [Gestion\ParametreController::class, 'debloquer'])->name('parametres.comptes.debloquer');
+        Route::post('/parametres/comptes/{compte}/actif', [Gestion\ParametreController::class, 'basculerActif'])->name('parametres.comptes.actif');
+        Route::post('/parametres/textes/{texte}', [Gestion\ParametreController::class, 'contenu'])->name('parametres.textes');
+        Route::post('/parametres/bureau', [Gestion\ParametreController::class, 'ajouterMembreBureau'])->name('parametres.bureau.store');
+        Route::post('/parametres/bureau/{membre}', [Gestion\ParametreController::class, 'basculerMembreBureau'])->name('parametres.bureau.basculer');
     });
 });
