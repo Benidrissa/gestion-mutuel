@@ -1,0 +1,74 @@
+# Démonstration MCSD sur le serveur partagé : derrière le Traefik commun (réseau « proxy »),
+# données fictives uniquement. Variables posées par deploy.sh : MCSD_IMAGE_TAG, MCSD_STATE_DIR, MCSD_HOST.
+name: mcsd
+
+x-app: &app
+  image: mcsd-app:${MCSD_IMAGE_TAG:?}
+  env_file: ${MCSD_STATE_DIR:?}/app.env
+  restart: unless-stopped
+  volumes:
+    - storage:/var/www/html/storage
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  app:
+    <<: *app
+    mem_limit: 384m
+    networks:
+      internal:
+        aliases: [mcsd-app]
+      proxy: {}
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1:8080/up') === false ? 1 : 0);"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: proxy
+      traefik.http.routers.mcsd.rule: Host(`${MCSD_HOST:?}`)
+      traefik.http.routers.mcsd.entrypoints: websecure
+      traefik.http.routers.mcsd.tls.certresolver: letsencrypt
+      traefik.http.services.mcsd.loadbalancer.server.port: "8080"
+
+  # Équivalent de la tâche cron : e-mails par lots, messages programmés, tâche quotidienne, sauvegarde.
+  scheduler:
+    <<: *app
+    command: ["php", "artisan", "schedule:work"]
+    mem_limit: 256m
+    networks:
+      internal: {}
+
+  db:
+    image: mariadb:10.11
+    env_file: ${MCSD_STATE_DIR:?}/db.env
+    restart: unless-stopped
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - db-data:/var/lib/mysql
+    mem_limit: 512m
+    security_opt: ["no-new-privileges:true"]
+    networks:
+      internal:
+        aliases: [mcsd-db]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+networks:
+  # Base et planificateur sans accès à Internet ; seule l'application rejoint Traefik.
+  internal:
+    internal: true
+  proxy:
+    external: true
+
+volumes:
+  db-data:
+  storage:

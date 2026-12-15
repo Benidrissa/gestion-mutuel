@@ -125,3 +125,31 @@ Artisan::command('mcsd:importer {type : adherents ou personnes} {fichier} {--ess
 
     return 0;
 })->purpose('Reprise des données (P22) : importe des adhérents ou des personnes depuis un fichier CSV');
+
+Artisan::command('mcsd:acces-demo', function () {
+    if (app()->isProduction()) {
+        $this->error('Commande réservée à la démonstration : interdite en production.');
+
+        return 1;
+    }
+    // Codes provisoires aléatoires pour les comptes de démonstration (les codes des données fictives
+    // sont connus) : chacun doit être changé à la première connexion, puis la double vérification
+    // est activée par la personne qui se connecte.
+    $comptes = User::whereIn('login', ['admin', 'gestionnaire', 'tresorier', 'MCSD-0001'])->get();
+    foreach ($comptes as $user) {
+        $longueur = $user->estGestion() ? 8 : 6;
+        do {
+            $code = str_pad((string) random_int(0, 10 ** $longueur - 1), $longueur, '0', STR_PAD_LEFT);
+        } while (CodePin::verifier($code, $longueur) !== null);
+        Journal::avec('acces.code_provisoire', 'Accès de démonstration (mcsd:acces-demo)', fn () => $user->forceFill([
+            'pin_hash' => Hash::make($code), 'pin_temporary' => true, 'pin_expires_at' => now()->addDays(7),
+            'failed_attempts' => 0, 'lock_count' => 0, 'locked_until' => null, 'blocked_by_admin' => false,
+            'totp_secret' => null, 'totp_enabled_at' => null, 'totp_last_step' => null,
+        ])->save());
+        $user->recoveryCodes()->delete();
+        $this->line(str_pad($user->login, 14).' '.str_pad($user->role->libelle(), 26).' '.$code);
+    }
+    $this->info('Codes provisoires valables 7 jours, à changer à la première connexion.');
+
+    return 0;
+})->purpose('Démonstration seulement : donne un code provisoire aléatoire aux comptes de démonstration');

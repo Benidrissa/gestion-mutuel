@@ -17,6 +17,12 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Derrière un proxy qui termine HTTPS (Traefik, Cloudflare…), le site doit croire ses en-têtes
+        // X-Forwarded-* pour savoir que la requête est en HTTPS (sinon ForcerHttps redirige en boucle).
+        // TRUSTED_PROXIES : adresses ou sous-réseaux séparés par des virgules ; vide = aucun proxy.
+        if ($proxies = env('TRUSTED_PROXIES')) {
+            $middleware->trustProxies(at: $proxies === '*' ? '*' : array_map('trim', explode(',', $proxies)));
+        }
         $middleware->web(prepend: [ForcerHttps::class], append: [EntetesSecurite::class]);
         $middleware->alias([
             'role' => ExigerRole::class,
