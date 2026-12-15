@@ -22,23 +22,25 @@ class Navigation
         ]);
     }
 
-    public static function gestion(int $demandes = 0, bool $admin = false): array
+    public static function gestion(int $demandes = 0, bool $admin = false, bool $saisie = true): array
     {
         return self::filtrer([
             ['route' => 'gestion.accueil', 'libelle' => 'Tableau de bord', 'court' => 'Accueil', 'icone' => 'maison', 'actif' => 'gestion.accueil', 'onglet' => true],
             ['route' => 'gestion.adherents.index', 'libelle' => 'Adhérents', 'court' => 'Adhérents', 'icone' => 'personnes', 'actif' => 'gestion.adherents.*', 'onglet' => true],
             ['route' => 'gestion.demandes.index', 'libelle' => 'Demandes en ligne', 'court' => 'Demandes', 'icone' => 'boite', 'actif' => 'gestion.demandes.*', 'compteur' => $demandes, 'onglet' => true],
             ['route' => 'gestion.paiements.index', 'libelle' => 'Paiements', 'court' => 'Paiements', 'icone' => 'carte', 'actif' => 'gestion.paiements.*', 'onglet' => true],
-            ['route' => 'gestion.adhesions.create', 'libelle' => 'Nouvelle adhésion', 'court' => 'Nouvelle adhésion', 'icone' => '', 'actif' => 'gestion.adhesions.*', 'onglet' => false],
+            ['route' => 'gestion.adhesions.create', 'libelle' => 'Nouvelle adhésion', 'court' => 'Nouvelle adhésion', 'icone' => '', 'actif' => 'gestion.adhesions.*', 'onglet' => false, 'saisie' => true],
             ['route' => 'gestion.deces.index', 'libelle' => 'Décès et appels', 'court' => 'Décès et appels', 'icone' => '', 'actif' => 'gestion.deces.*', 'onglet' => false],
             ['route' => 'gestion.communications.index', 'libelle' => 'Communications', 'court' => 'Communications', 'icone' => '', 'actif' => 'gestion.communications.*', 'onglet' => false],
-            ['route' => 'gestion.parametres.index', 'libelle' => 'Paramètres', 'court' => 'Paramètres', 'icone' => '', 'actif' => 'gestion.parametres.*', 'onglet' => false],
-            ['route' => 'gestion.journal', 'libelle' => 'Journal des saisies', 'court' => 'Journal', 'icone' => '', 'actif' => 'gestion.journal', 'onglet' => false],
-        ]);
+            ['route' => 'gestion.parametres.index', 'libelle' => 'Paramètres', 'court' => 'Paramètres', 'icone' => '', 'actif' => 'gestion.parametres.*', 'onglet' => false, 'admin' => true],
+            ['route' => 'gestion.journal', 'libelle' => 'Journal des saisies', 'court' => 'Journal', 'icone' => '', 'actif' => 'gestion.journal', 'onglet' => false, 'admin' => true],
+        ], $admin, $saisie);
     }
 
-    private static function filtrer(array $entrees): array
+    /** Garde les entrées dont la route existe et que le compte peut ouvrir. */
+    private static function filtrer(array $entrees, bool $admin = true, bool $saisie = true): array
     {
-        return array_values(array_filter($entrees, fn (array $e) => Route::has($e['route'])));
+        return array_values(array_filter($entrees, fn (array $e) => Route::has($e['route'])
+            && ($admin || ! ($e['admin'] ?? false)) && ($saisie || ! ($e['saisie'] ?? false))));
     }
 }
