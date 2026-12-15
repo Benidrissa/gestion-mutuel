@@ -67,6 +67,7 @@ Route::middleware(['auth', 'role:gestion', 'pin.definitif', 'totp'])->prefix('ge
     Route::get('/paiements/{paiement}/recu', [Gestion\PaiementController::class, 'recu'])->name('paiements.recu');
     Route::get('/deces', [Gestion\DecesController::class, 'index'])->name('deces.index');
     Route::get('/deces/{deces}/justificatif', [Gestion\DecesController::class, 'justificatif'])->name('deces.justificatif');
+    Route::get('/communications', [Gestion\CommunicationController::class, 'index'])->name('communications.index');
 
     // Saisie : admin et gestionnaire seulement (le rôle consultation ne modifie rien).
     Route::middleware('can:gestion.saisir')->group(function () {
@@ -89,6 +90,8 @@ Route::middleware(['auth', 'role:gestion', 'pin.definitif', 'totp'])->prefix('ge
         Route::post('/deces/{deces}/versement', [Gestion\DecesController::class, 'versement'])->name('deces.versement');
         Route::post('/appels', [Gestion\DecesController::class, 'lancerAppel'])->name('appels.store');
         Route::post('/appels/{appel}/cloturer', [Gestion\DecesController::class, 'cloturer'])->name('appels.cloturer');
+        Route::post('/communications', [Gestion\CommunicationController::class, 'store'])->name('communications.store');
+        Route::post('/communications/automatiques', [Gestion\CommunicationController::class, 'automatiques'])->name('communications.automatiques');
     });
 
     // Administrateur principal seulement.
