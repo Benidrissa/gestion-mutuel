@@ -318,3 +318,6 @@ details.depliant > summary { cursor: pointer; font-weight: 600; color: var(--ver
   .shell-main { padding: 0; }
   .recu { border: 0; margin: 0; padding: 0; }
 }
+
+/* Titre d'une notification (h2 pour la structure, taille de texte courant) */
+.h-notif { font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600; }
