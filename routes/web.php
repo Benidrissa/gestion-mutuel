@@ -1,5 +1,10 @@
 <?php
 
+use App\Http\Controllers\Adherent;
+use App\Http\Controllers\Auth\CodePinController;
+use App\Http\Controllers\Auth\ConnexionController;
+use App\Http\Controllers\Auth\DoubleVerificationController;
+use App\Http\Controllers\Gestion;
 use App\Http\Controllers\Public\AccueilController;
 use App\Http\Controllers\Public\DemandeController;
 use Illuminate\Support\Facades\Route;
@@ -15,3 +20,40 @@ Route::get('/donnees-personnelles', [AccueilController::class, 'donnees'])->name
 Route::get('/adhesion', [DemandeController::class, 'create'])->name('adhesion.create');
 Route::post('/adhesion', [DemandeController::class, 'store'])->middleware('throttle:demandes')->name('adhesion.store');
 Route::get('/adhesion/envoyee', [DemandeController::class, 'envoyee'])->name('adhesion.envoyee');
+
+// ---------- Connexion ----------
+Route::middleware('guest')->group(function () {
+    Route::get('/connexion', [ConnexionController::class, 'create'])->name('connexion');
+    Route::post('/connexion', [ConnexionController::class, 'store'])->middleware('throttle:connexion')->name('connexion.post');
+    Route::get('/code-pin-oublie', [CodePinController::class, 'oublie'])->name('pin.oublie');
+    Route::post('/code-pin-oublie', [CodePinController::class, 'envoyerLien'])->middleware('throttle:lien-pin')->name('pin.oublie.post');
+});
+Route::get('/code-pin/nouveau/{jeton}', [CodePinController::class, 'formulaireJeton'])->name('pin.reinitialiser');
+Route::post('/code-pin/nouveau/{jeton}', [CodePinController::class, 'enregistrerJeton'])->middleware('throttle:lien-pin')->name('pin.reinitialiser.post');
+Route::get('/activation/{jeton}', [CodePinController::class, 'activation'])->name('activation');
+Route::post('/activation/{jeton}', [CodePinController::class, 'activer'])->middleware('throttle:lien-pin')->name('activation.post');
+
+Route::middleware('auth')->group(function () {
+    Route::post('/deconnexion', [ConnexionController::class, 'destroy'])->name('deconnexion');
+    Route::get('/code-pin/changer', [CodePinController::class, 'changer'])->name('pin.changer');
+    Route::post('/code-pin/changer', [CodePinController::class, 'enregistrerChangement'])->name('pin.changer.post');
+
+    Route::middleware(['role:gestion', 'pin.definitif'])->group(function () {
+        Route::get('/double-verification', [DoubleVerificationController::class, 'create'])->name('totp');
+        Route::post('/double-verification', [DoubleVerificationController::class, 'store'])->middleware('throttle:connexion')->name('totp.post');
+        Route::post('/double-verification/activation', [DoubleVerificationController::class, 'activer'])->middleware('throttle:connexion')->name('totp.activer');
+        Route::get('/double-verification/codes-de-secours', [DoubleVerificationController::class, 'codes'])->name('totp.codes');
+    });
+});
+
+// ---------- Espace adhérent (consultation seule) ----------
+Route::middleware(['auth', 'role:adherent', 'pin.definitif'])->prefix('espace')->name('espace.')->group(function () {
+    Route::get('/', [Adherent\AccueilController::class, 'index'])->name('accueil');
+    Route::get('/compte', [Adherent\CompteController::class, 'index'])->name('compte');
+    Route::post('/compte/code-pin', [Adherent\CompteController::class, 'changerPin'])->name('compte.pin');
+});
+
+// ---------- Espace de gestion : double vérification obligatoire ----------
+Route::middleware(['auth', 'role:gestion', 'pin.definitif', 'totp'])->prefix('gestion')->name('gestion.')->group(function () {
+    Route::get('/', [Gestion\AccueilController::class, 'index'])->name('accueil');
+});
