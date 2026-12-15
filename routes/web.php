@@ -56,4 +56,35 @@ Route::middleware(['auth', 'role:adherent', 'pin.definitif'])->prefix('espace')-
 // ---------- Espace de gestion : double vérification obligatoire ----------
 Route::middleware(['auth', 'role:gestion', 'pin.definitif', 'totp'])->prefix('gestion')->name('gestion.')->group(function () {
     Route::get('/', [Gestion\AccueilController::class, 'index'])->name('accueil');
+
+    // Lecture : admin, gestionnaire, consultation.
+    Route::get('/adherents', [Gestion\AdherentController::class, 'index'])->name('adherents.index');
+    Route::get('/adherents/export', [Gestion\AdherentController::class, 'export'])->name('adherents.export');
+    Route::get('/adherents/{adherent}', [Gestion\AdherentController::class, 'show'])->name('adherents.show');
+    Route::get('/demandes', [Gestion\DemandeController::class, 'index'])->name('demandes.index');
+    Route::get('/demandes/{demande}', [Gestion\DemandeController::class, 'show'])->name('demandes.show');
+
+    // Saisie : admin et gestionnaire seulement (le rôle consultation ne modifie rien).
+    Route::middleware('can:gestion.saisir')->group(function () {
+        Route::get('/adhesions/nouvelle', [Gestion\AdhesionController::class, 'create'])->name('adhesions.create');
+        Route::post('/adhesions', [Gestion\AdhesionController::class, 'store'])->name('adhesions.store');
+        Route::get('/adherents/{adherent}/modifier', [Gestion\AdherentController::class, 'edit'])->name('adherents.edit');
+        Route::put('/adherents/{adherent}', [Gestion\AdherentController::class, 'update'])->name('adherents.update');
+        Route::post('/adherents/{adherent}/statut', [Gestion\AdherentController::class, 'statut'])->name('adherents.statut');
+        Route::post('/adherents/{adherent}/telephone', [Gestion\AdherentController::class, 'telephone'])->name('adherents.telephone');
+        Route::post('/adherents/{adherent}/telephones/{telephone}/confirmer', [Gestion\AdherentController::class, 'confirmerTelephone'])->name('adherents.telephone.confirmer');
+        Route::post('/adherents/{adherent}/ayant-droit', [Gestion\AdherentController::class, 'ayantDroit'])->name('adherents.ayant-droit');
+        Route::post('/adherents/{adherent}/personnes', [Gestion\AdherentController::class, 'ajouterPersonne'])->name('adherents.personnes.store');
+        Route::post('/adherents/{adherent}/personnes/{personne}/retirer', [Gestion\AdherentController::class, 'retirerPersonne'])->name('adherents.personnes.retirer');
+        Route::post('/adherents/{adherent}/acces/activation', [Gestion\AdherentController::class, 'renvoyerActivation'])->name('adherents.acces.activation');
+        Route::post('/demandes/{demande}/verifications', [Gestion\DemandeController::class, 'verifications'])->name('demandes.verifications');
+        Route::post('/demandes/{demande}/completer', [Gestion\DemandeController::class, 'completer'])->name('demandes.completer');
+        Route::post('/demandes/{demande}/refuser', [Gestion\DemandeController::class, 'refuser'])->name('demandes.refuser');
+    });
+
+    // Administrateur principal seulement.
+    Route::middleware('can:admin')->group(function () {
+        Route::post('/adherents/{adherent}/acces/debloquer', [Gestion\AdherentController::class, 'debloquer'])->name('adherents.acces.debloquer');
+        Route::post('/adherents/{adherent}/acces/code-provisoire', [Gestion\AdherentController::class, 'codeProvisoire'])->name('adherents.acces.provisoire');
+    });
 });
