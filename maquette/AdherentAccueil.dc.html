@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Tableau de bord adhérent — MCSD</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F5D4C}a:hover{color:#143F34}
+.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.t,.t tbody,.t tfoot,.t tr{display:block}
+.t thead{display:none}
+.t tr{padding:8px 0;border-bottom:1px solid #ECEAE4}
+.t tbody tr:last-child{border-bottom:0}
+.t tfoot tr{border-top:1px solid #E2E0D8;font-weight:700}
+.t td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 14px;text-align:right;min-height:28px}
+.t td::before{content:attr(data-label);flex:none;max-width:48%;text-align:left;font-size:12px;font-weight:600;color:#5A625E}
+.t tbody td:first-child{justify-content:flex-start;text-align:left;font-weight:600;font-size:15px}
+.t tbody td:first-child::before{content:none}
+.shell-side{display:none}
+.shell-main{padding:16px 16px 96px}
+.who,.brand-sub{display:none}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:2px;background:#FFFFFF;border-top:1px solid #E2E0D8;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tab,.more>summary{flex:1 1 0;min-width:0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:#3D4341;text-decoration:none;border-radius:10px;position:relative;cursor:pointer;list-style:none}
+.more{flex:1 1 0;display:flex}
+.more>summary::-webkit-details-marker{display:none}
+.tab[aria-current]{color:#1F5D4C;background:#E5EFEA}
+.tab .n{position:absolute;top:4px;left:calc(50% + 6px);background:#9E3324;color:#FFFFFF;font-size:11px;font-weight:700;border-radius:999px;padding:0 6px;line-height:18px}
+.more-panel{position:absolute;right:8px;bottom:72px;width:min(300px, calc(100% - 16px));background:#FFFFFF;border:1px solid #E2E0D8;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:8px;display:flex;flex-direction:column}
+.more-panel a{display:flex;align-items:center;min-height:48px;padding:0 12px;border-radius:8px;color:#1B1F1D;text-decoration:none;font-size:15px;font-weight:500}
+.pubnav{display:none}
+.pubmenu{position:relative}
+.pubmenu>summary{list-style:none;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid #CFCCC2;border-radius:8px;cursor:pointer}
+.pubmenu>summary::-webkit-details-marker{display:none}
+.pubmenu-panel{position:absolute;right:0;top:56px;z-index:20;width:240px;background:#FFFFFF;border:1px solid #E2E0D8;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:8px;display:flex;flex-direction:column}
+.pubmenu-panel a{display:flex;align-items:center;min-height:48px;padding:0 12px;border-radius:8px;color:#1B1F1D;text-decoration:none;font-size:15px}
+@media (min-width:600px){.brand-sub{display:inline}}
+@media (min-width:760px){
+.t{display:table;min-width:640px}
+.t thead{display:table-header-group}.t tbody{display:table-row-group}.t tfoot{display:table-footer-group}
+.t tr{display:table-row;padding:0;border:0}
+.t th{text-align:left;font-weight:600;color:#5A625E;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:10px 14px;border-bottom:1px solid #E2E0D8;background:#FAF9F6}
+.t td,.t tbody td:first-child{display:table-cell;padding:12px 14px;border-bottom:1px solid #ECEAE4;vertical-align:middle;text-align:left;font-weight:inherit;font-size:14px;min-height:0}
+.t td::before{content:none}
+.t .r,.t tbody td.r:first-child{text-align:right}
+.t tbody tr:last-child td{border-bottom:0}
+.t tfoot td{border-top:1px solid #E2E0D8;border-bottom:0;font-weight:700}
+}
+@media (min-width:900px){.pubnav{display:flex}.pubmenu{display:none}}
+@media (min-width:1024px){
+.shell-side{display:flex}
+.shell-main{padding:32px}
+.who{display:flex}
+.tabbar{display:none}
+.span2{grid-column:span 2}
+}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F6F5F1; font-family: Inter, system-ui, sans-serif; color: #1B1F1D; display: flex; flex-direction: column">
+<div style="background: #2A2F2D; color: #F2F1EC; font-size: 12px; padding: 6px 24px; text-align: center">Maquette — toutes les données affichées sont fictives</div>
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px clamp(16px, 3vw, 24px); background: #FFFFFF; border-bottom: 1px solid #E2E0D8">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #1B1F1D"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#1F5D4C"></rect><path d="M18 8v20M11 15h14" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"></path></svg><span style="display: flex; flex-direction: column"><span style="font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 17px">MCSD</span><span class="brand-sub" style="font-size: 12px; color: #5A625E">Espace adhérent</span></span></a>
+<div style="display: flex; align-items: center; gap: 16px"><span class="who" style="flex-direction: column; align-items: flex-end"><span style="font-size: 14px; font-weight: 600">Adhérent fictif 01</span><span style="font-size: 12px; color: #5A625E">Adhérent principal</span></span><a href="Connexion.dc.html" style="font-size: 14px; font-weight: 600">Se déconnecter</a></div>
+</header>
+<div style="display: flex; flex: 1">
+<nav aria-label="Menu principal" class="shell-side" style="flex: 0 0 248px; box-sizing: border-box; padding: 20px 12px; background: #FFFFFF; border-right: 1px solid #E2E0D8; flex-direction: column; gap: 4px"><a href="AdherentAccueil.dc.html" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; text-decoration: none; font-size: 15px; background: #E5EFEA; color: #1F5D4C; font-weight: 700">Tableau de bord</a><a href="AdherentPersonnes.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; text-decoration: none; font-size: 15px; color: #1B1F1D; font-weight: 500">Mes personnes déclarées</a><a href="AdherentCotisations.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; text-decoration: none; font-size: 15px; color: #1B1F1D; font-weight: 500">Mes cotisations</a><a href="AdherentNotifications.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; text-decoration: none; font-size: 15px; color: #1B1F1D; font-weight: 500">Notifications<span style="margin-left: auto; background: #9E3324; color: #FFFFFF; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 8px">2</span></a><a href="AdherentCompte.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; text-decoration: none; font-size: 15px; color: #1B1F1D; font-weight: 500">Mon compte</a><p style="margin: 16px 14px 0; font-size: 12px; line-height: 1.5; color: #5A625E">Vous consultez vos informations. Pour toute modification, contactez le gestionnaire.</p></nav>
+<main class="shell-main" style="flex: 1 1 0; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(16px, 3vw, 24px)">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px"><div><h1 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-size: clamp(24px, 6vw, 30px); line-height: 1.2; font-weight: 800">Bonjour, Adhérent fictif 01</h1><p style="margin: 6px 0 0; font-size: 15px; color: #5A625E">Matricule MCSD-0042 · membre actif depuis le 15 mars 2025</p></div><div style="display: flex; flex-wrap: wrap; gap: 10px"></div></div><div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; background: #FBF1DE; border: 1px solid #EBD3A6; border-radius: 12px; padding: 18px 20px"><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 420px"><span style="font-size: 13px; font-weight: 700; color: #7A4A00; text-transform: uppercase; letter-spacing: .04em">Contribution attendue</span><span style="font-size: 17px; font-weight: 600; color: #1B1F1D">Il vous reste 4 000 F à payer avant le 20 décembre 2026, soit dans 6 jours.</span><span style="font-size: 14px; color: #5C4517">Appel AC-2026-07, lancé le 2 décembre 2026 après un décès : 6 positions × 1 000 F = 6 000 F, moins votre avance de 2 000 F.</span></div><a href="AdherentCotisations.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 18px; border-radius: 8px; font: inherit; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; box-sizing: border-box; background: #FFFFFF; color: #1F5D4C; border: 1px solid #1F5D4C">Voir le détail</a></div><div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(max(min(100%, 150px), calc((100% - 48px) / 4)), 1fr)); gap: 16px"><section style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 12px; padding: clamp(16px, 4vw, 20px); display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-size: 13px; font-weight: 600; color: #5A625E">Mon solde</span><span style="font-family: Manrope, Inter, sans-serif; font-size: 28px; font-weight: 800; color: #9E3324">−4 000 F</span><span style="font-size: 13px; color: #5A625E">Montant restant à payer</span></section><section style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 12px; padding: clamp(16px, 4vw, 20px); display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-size: 13px; font-weight: 600; color: #5A625E">Contribution en cours</span><span style="font-family: Manrope, Inter, sans-serif; font-size: 28px; font-weight: 800; color: #1B1F1D">6 000 F</span><span style="font-size: 13px; color: #5A625E">6 positions × 1 000 F</span></section><section style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 12px; padding: clamp(16px, 4vw, 20px); display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-size: 13px; font-weight: 600; color: #5A625E">Avance déduite</span><span style="font-family: Manrope, Inter, sans-serif; font-size: 28px; font-weight: 800; color: #1B1F1D">2 000 F</span><span style="font-size: 13px; color: #5A625E">Trop-perçu de l'appel AC-2026-06</span></section><section style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 12px; padding: clamp(16px, 4vw, 20px); display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-size: 13px; font-weight: 600; color: #5A625E">Arriérés</span><span style="font-family: Manrope, Inter, sans-serif; font-size: 28px; font-weight: 800; color: #1F5D4C">0 F</span><span style="font-size: 13px; color: #5A625E">Aucun appel antérieur impayé</span></section></div><div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 2 1 480px; min-width: 0"><section style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 12px; padding: clamp(16px, 4vw, 24px); display: flex; flex-direction: column; gap: 16px; min-width: 0"><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap"><div><h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-size: 20px; font-weight: 700">Dernières notifications</h2></div><a href="AdherentNotifications.dc.html" style="font-size: 14px; font-weight: 600">Tout voir</a></div><div><div style="display: flex; gap: 12px; padding: 14px 0; border-top: 1px solid #ECEAE4"><span style="display: flex"><span style="flex: none; width: 10px; height: 10px; border-radius: 999px; background: #1F5D4C; margin-top: 6px" aria-hidden="true"></span></span><div style="flex: 1; min-width: 0"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px"><span style="font-size: 15px; font-weight: 700"><span style="position: absolute; left: -9999px">Non lu : </span>Appel de contribution AC-2026-07</span><span style="font-size: 13px; color: #5A625E">2 déc. 2026</span></div></div></div><div style="display: flex; gap: 12px; padding: 14px 0; border-top: 1px solid #ECEAE4"><span style="display: flex"><span style="flex: none; width: 10px; height: 10px; border-radius: 999px; background: #1F5D4C; margin-top: 6px" aria-hidden="true"></span></span><div style="flex: 1; min-width: 0"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px"><span style="font-size: 15px; font-weight: 700"><span style="position: absolute; left: -9999px">Non lu : </span>Rappel : 6 jours pour payer</span><span style="font-size: 13px; color: #5A625E">14 déc. 2026</span></div></div></div><div style="display: flex; gap: 12px; padding: 14px 0; border-top: 1px solid #ECEAE4"><span style="display: flex"><span style="flex: none; width: 10px; height: 10px; border-radius: 999px; background: #C9C6BC; margin-top: 6px" aria-hidden="true"></span></span><div style="flex: 1; min-width: 0"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px"><span style="font-size: 15px; font-weight: 600">Paiement reçu</span><span style="font-size: 13px; color: #5A625E">15 oct. 2026</span></div></div></div></div></section></div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<section style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 12px; padding: clamp(16px, 4vw, 24px); display: flex; flex-direction: column; gap: 16px; min-width: 0"><div><h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-size: 20px; font-weight: 700">Mon adhésion</h2></div><dl style="margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; font-size: 14px"><dt style="color: #5A625E">Statut</dt><dd style="margin: 0"><span style="display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #1F5D4C; background: #E5EFEA; white-space: nowrap">Actif</span></dd><dt style="color: #5A625E">Personnes déclarées</dt><dd style="margin: 0; font-weight: 600">6 positions</dd><dt style="color: #5A625E">Fin de carence</dt><dd style="margin: 0; font-weight: 600">15 mars 2025</dd><dt style="color: #5A625E">Ayant droit</dt><dd style="margin: 0; font-weight: 600">Personne fictive B</dd></dl><a href="AdherentPersonnes.dc.html" style="font-size: 14px; font-weight: 600">Voir mes personnes déclarées</a></section>
+<section style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 12px; padding: clamp(16px, 4vw, 24px); display: flex; flex-direction: column; gap: 16px; min-width: 0"><div><h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-size: 20px; font-weight: 700">Comment payer ?</h2></div><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5A625E">Réglez votre contribution auprès du gestionnaire. Il enregistre votre paiement et votre solde se met à jour ici. [Modes de paiement à préciser]</p></section>
+</div>
+</div>
+</main>
+</div>
+<nav aria-label="Menu (téléphone)" class="tabbar"><a class="tab" href="AdherentAccueil.dc.html" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path></svg><span>Accueil</span></a><a class="tab" href="AdherentPersonnes.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14.7c1.9.8 3.1 2.6 3.5 5.3"></path></svg><span>Personnes</span></a><a class="tab" href="AdherentCotisations.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"></rect><path d="M3 10h18"></path><path d="M16 15h2"></path></svg><span>Cotisations</span></a><a class="tab" href="AdherentNotifications.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg><span class="n">2</span><span>Messages</span></a><a class="tab" href="AdherentCompte.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"></path></svg><span>Compte</span></a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1250}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
