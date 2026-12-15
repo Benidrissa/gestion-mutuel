@@ -63,6 +63,8 @@ Route::middleware(['auth', 'role:gestion', 'pin.definitif', 'totp'])->prefix('ge
     Route::get('/adherents/{adherent}', [Gestion\AdherentController::class, 'show'])->name('adherents.show');
     Route::get('/demandes', [Gestion\DemandeController::class, 'index'])->name('demandes.index');
     Route::get('/demandes/{demande}', [Gestion\DemandeController::class, 'show'])->name('demandes.show');
+    Route::get('/paiements', [Gestion\PaiementController::class, 'index'])->name('paiements.index');
+    Route::get('/paiements/{paiement}/recu', [Gestion\PaiementController::class, 'recu'])->name('paiements.recu');
 
     // Saisie : admin et gestionnaire seulement (le rôle consultation ne modifie rien).
     Route::middleware('can:gestion.saisir')->group(function () {
@@ -80,11 +82,13 @@ Route::middleware(['auth', 'role:gestion', 'pin.definitif', 'totp'])->prefix('ge
         Route::post('/demandes/{demande}/verifications', [Gestion\DemandeController::class, 'verifications'])->name('demandes.verifications');
         Route::post('/demandes/{demande}/completer', [Gestion\DemandeController::class, 'completer'])->name('demandes.completer');
         Route::post('/demandes/{demande}/refuser', [Gestion\DemandeController::class, 'refuser'])->name('demandes.refuser');
+        Route::post('/paiements', [Gestion\PaiementController::class, 'store'])->name('paiements.store');
     });
 
     // Administrateur principal seulement.
     Route::middleware('can:admin')->group(function () {
         Route::post('/adherents/{adherent}/acces/debloquer', [Gestion\AdherentController::class, 'debloquer'])->name('adherents.acces.debloquer');
         Route::post('/adherents/{adherent}/acces/code-provisoire', [Gestion\AdherentController::class, 'codeProvisoire'])->name('adherents.acces.provisoire');
+        Route::post('/paiements/{paiement}/annuler', [Gestion\PaiementController::class, 'annuler'])->name('paiements.annuler');
     });
 });
