@@ -12,9 +12,9 @@
         <thead><tr><th scope="col">Élément</th><th scope="col" class="r">Montant</th></tr></thead>
         <tbody>
             <tr><td>Adhérent principal</td><td data-label="Montant" class="r" data-e-adherent>{{ fcfa($montantAdherent) }}</td></tr>
-            <tr><td>Famille nucléaire (<span data-e-famille-nb>{{ $nbFamille }}</span> pers.)</td><td data-label="Montant" class="r" data-e-famille>{{ fcfa($nbFamille > 0 ? $forfait : 0) }}</td></tr>
-            <tr><td>Autres personnes (<span data-e-autres-nb>{{ $nbAutres }}</span>)</td><td data-label="Montant" class="r" data-e-autres>{{ fcfa($nbAutres * $frais) }}</td></tr>
+            <tr><td><span>Famille nucléaire (<span data-e-famille-nb>{{ $nbFamille }}</span> pers.)</span></td><td data-label="Montant" class="r" data-e-famille>{{ fcfa($nbFamille > 0 ? $forfait : 0) }}</td></tr>
+            <tr><td><span>Autres personnes (<span data-e-autres-nb>{{ $nbAutres }}</span>)</span></td><td data-label="Montant" class="r" data-e-autres>{{ fcfa($nbAutres * $frais) }}</td></tr>
         </tbody>
-        <tfoot><tr><td>Total (<span data-e-positions>{{ \App\Domain\Adhesion\FraisInitial::positions($lignes) }}</span> positions)</td><td data-label="Total" class="r" data-e-total>{{ fcfa(\App\Domain\Adhesion\FraisInitial::total($lignes)) }}</td></tr></tfoot>
+        <tfoot><tr><td><span>Total (<span data-e-positions>{{ \App\Domain\Adhesion\FraisInitial::positions($lignes) }}</span> positions)</span></td><td data-label="Total" class="r" data-e-total>{{ fcfa(\App\Domain\Adhesion\FraisInitial::total($lignes)) }}</td></tr></tfoot>
     </table>
 </div>
