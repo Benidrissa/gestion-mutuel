@@ -23,6 +23,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+/* L'attribut hidden l'emporte toujours (sinon .btn ou .bloc-personne le remplacent par leur display). */
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--fond); color: var(--texte); font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5; }
 a { color: var(--vert); }
@@ -105,7 +107,8 @@ p { margin: 0; }
 .surtitre { font-size: 14px; font-weight: 700; color: var(--vert); letter-spacing: .06em; text-transform: uppercase; }
 .hero h1 { font-size: clamp(30px, 8vw, 48px); line-height: 1.1; }
 .hero .lead { font-size: 19px; line-height: 1.6; color: var(--texte-2); }
-.pubsection { padding: clamp(32px, 6vw, 56px) 0; }
+/* Haut et bas seulement : sur un élément qui est aussi .container, la marge latérale reste. */
+.pubsection { padding-top: clamp(32px, 6vw, 56px); padding-bottom: clamp(32px, 6vw, 56px); }
 .pubsection + .pubsection { border-top: 1px solid var(--bord); }
 .pubsection h2 { font-size: clamp(22px, 5vw, 28px); font-weight: 800; margin-bottom: 20px; }
 .steps { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
