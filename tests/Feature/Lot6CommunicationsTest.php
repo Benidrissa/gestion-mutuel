@@ -69,7 +69,7 @@ class Lot6CommunicationsTest extends TestCase
         $auto = AutomaticMessageSetting::all()->mapWithKeys(fn ($r) => [$r->type->value => ['subject' => $r->subject, 'template' => $r->template, 'days_before' => $r->days_before]])->all();
         $actifs = collect($auto)->keys()->reject(fn ($t) => $t === 'paiement_recu')->mapWithKeys(fn ($t) => [$t => '1'])->all();
 
-        $this->post('/gestion/communications/automatiques', ['auto' => $auto, 'actif' => $actifs])->assertSessionHasNoErrors();
+        $this->post('/gestion/communications/automatiques', ['auto' => $auto, 'actif' => $actifs])->assertRedirect()->assertSessionHasNoErrors();
         $this->assertFalse(AutomaticMessageSetting::find('paiement_recu')->is_enabled);
         $this->assertTrue(AutomaticMessageSetting::find('code_pin_modifie')->is_enabled, 'toujours activé');
 

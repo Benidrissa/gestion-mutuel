@@ -7,7 +7,7 @@ Chaque règle porte un numéro (R1, R2…) à reprendre dans le nom des tests. L
 ### R1 — Positions
 - Chaque personne déclarée, **adhérent principal compris**, est une position.
 - Le nombre de positions d'un adhérent = nombre de ses personnes déclarées au statut « active ».
-- Une personne décédée ou retirée ne compte plus pour les appels lancés après la date de son décès ou de son retrait. **[hypothèse P3, P8]** : chaque membre de la famille nucléaire compte pour une position.
+- Une personne décédée ou retirée ne compte plus pour les appels lancés après la date de son décès ou de son retrait. *Précision de mise en œuvre : elle ne compte pas non plus pour un appel lancé le jour même de son décès ou de son retrait.* **[hypothèse P3, P8]** : chaque membre de la famille nucléaire compte pour une position.
 
 ### R2 — Frais initial
 - Adhérent principal : [frais par personne] = 5 000 F. **[hypothèse P2]** : il paie ses 5 000 F en plus du forfait famille.
