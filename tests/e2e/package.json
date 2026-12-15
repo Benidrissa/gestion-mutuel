@@ -1,0 +1,12 @@
+{
+  "name": "mcsd-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Tests de bout en bout (navigateur) du site MCSD. Outil de développement : jamais déployé.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0"
+  }
+}

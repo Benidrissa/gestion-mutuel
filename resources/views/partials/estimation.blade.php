@@ -15,6 +15,6 @@
             <tr><td><span>Famille nucléaire (<span data-e-famille-nb>{{ $nbFamille }}</span> pers.)</span></td><td data-label="Montant" class="r" data-e-famille>{{ fcfa($nbFamille > 0 ? $forfait : 0) }}</td></tr>
             <tr><td><span>Autres personnes (<span data-e-autres-nb>{{ $nbAutres }}</span>)</span></td><td data-label="Montant" class="r" data-e-autres>{{ fcfa($nbAutres * $frais) }}</td></tr>
         </tbody>
-        <tfoot><tr><td><span>Total (<span data-e-positions>{{ \App\Domain\Adhesion\FraisInitial::positions($lignes) }}</span> positions)</span></td><td data-label="Total" class="r" data-e-total>{{ fcfa(\App\Domain\Adhesion\FraisInitial::total($lignes)) }}</td></tr></tfoot>
+        <tfoot><tr><td><span>Total (positions : <span data-e-positions>{{ \App\Domain\Adhesion\FraisInitial::positions($lignes) }}</span>)</span></td><td data-label="Total" class="r" data-e-total>{{ fcfa(\App\Domain\Adhesion\FraisInitial::total($lignes)) }}</td></tr></tfoot>
     </table>
 </div>

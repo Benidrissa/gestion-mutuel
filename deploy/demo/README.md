@@ -38,3 +38,14 @@ MCSD_IMAGE_TAG=$(cat ~/mcsd-state/current_image) docker compose down       # arr
 ```
 
 Le retour arrière ne défait pas les migrations : une migration destructive se prépare avec une sauvegarde (`php artisan mcsd:sauvegarder`).
+
+## Remise à zéro (données fictives neuves, nouveaux codes)
+
+```bash
+cd ~/mcsd && export MCSD_IMAGE_TAG=$(cat ~/mcsd-state/current_image) MCSD_STATE_DIR=~/mcsd-state MCSD_HOST=mcsd.portfolio2.kimbetien.com
+docker compose down -v && rm -f ~/mcsd-state/donnees-fictives
+bash ~/mcsd/deploy.sh ~/mcsd/archives/mcsd-$MCSD_IMAGE_TAG.tar.gz    # recrée la base, les données et les codes
+cat ~/mcsd-state/acces-demo.txt
+```
+
+`down -v` efface les volumes du seul projet `mcsd` (base et fichiers) : aucun autre projet du serveur n'est touché. Les secrets de `~/mcsd-state` sont gardés.
