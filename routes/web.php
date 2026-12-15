@@ -48,7 +48,12 @@ Route::middleware('auth')->group(function () {
 
 // ---------- Espace adhérent (consultation seule) ----------
 Route::middleware(['auth', 'role:adherent', 'pin.definitif'])->prefix('espace')->name('espace.')->group(function () {
-    Route::get('/', [Adherent\AccueilController::class, 'index'])->name('accueil');
+    Route::get('/', [Adherent\EspaceController::class, 'accueil'])->name('accueil');
+    Route::get('/personnes', [Adherent\EspaceController::class, 'personnes'])->name('personnes');
+    Route::get('/cotisations', [Adherent\EspaceController::class, 'cotisations'])->name('cotisations');
+    Route::get('/notifications', [Adherent\EspaceController::class, 'notifications'])->name('notifications');
+    Route::post('/notifications/tout-lu', [Adherent\EspaceController::class, 'toutLu'])->name('notifications.lues');
+    Route::get('/recus/{paiement}', [Adherent\EspaceController::class, 'recu'])->name('recu');
     Route::get('/compte', [Adherent\CompteController::class, 'index'])->name('compte');
     Route::post('/compte/code-pin', [Adherent\CompteController::class, 'changerPin'])->name('compte.pin');
 });
