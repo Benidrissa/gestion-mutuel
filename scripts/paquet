@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Prépare l'archive à envoyer sur l'hébergement : le code versionné + les bibliothèques (vendor),
+# sans les outils de développement. Rien à compiler ni à installer sur le serveur.
+#
+#   scripts/paquet        → build/mcsd-AAAAMMJJ-<commit>.tar.gz
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+COMMIT="$(git -C "$ROOT" rev-parse --short HEAD)"
+NOM="mcsd-$(date +%Y%m%d)-${COMMIT}"
+OUT="$ROOT/build"
+
+rm -rf "$OUT/mcsd"
+mkdir -p "$OUT/mcsd"
+git -C "$ROOT" archive HEAD | tar -x -C "$OUT/mcsd"
+rm -rf "$OUT/mcsd/tests" "$OUT/mcsd/docker" "$OUT/mcsd/scripts" "$OUT/mcsd/.claude" "$OUT/mcsd/maquette" \
+       "$OUT/mcsd/phpunit.xml" "$OUT/mcsd/.editorconfig" "$OUT/mcsd/prompt-de-demarrage.md"
+
+"$ROOT/scripts/dev" composer install --working-dir=build/mcsd --no-dev --optimize-autoloader --no-interaction --no-progress --quiet
+
+tar -czf "$OUT/${NOM}.tar.gz" -C "$OUT" mcsd
+rm -rf "$OUT/mcsd"
+echo "Archive prête : build/${NOM}.tar.gz"

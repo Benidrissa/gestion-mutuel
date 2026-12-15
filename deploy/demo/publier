@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Publie la démonstration sur le serveur partagé : archive (scripts/paquet), envoi, deploy.sh.
+#   MCSD_DEMO_SSH=deploy@<serveur> deploy/demo/publier
+set -euo pipefail
+
+SERVEUR="${MCSD_DEMO_SSH:?indiquez MCSD_DEMO_SSH=utilisateur@serveur}"
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+
+"$ROOT/scripts/paquet"
+ARCHIVE="$(ls -1t "$ROOT"/build/mcsd-*.tar.gz | head -1)"
+ssh -o BatchMode=yes "$SERVEUR" 'mkdir -p ~/mcsd/archives'
+scp -q -o BatchMode=yes "$ARCHIVE" "$SERVEUR:mcsd/archives/"
+scp -q -o BatchMode=yes "$ROOT/deploy/demo/deploy.sh" "$SERVEUR:mcsd/deploy.sh"
+ssh -o BatchMode=yes "$SERVEUR" "bash ~/mcsd/deploy.sh ~/mcsd/archives/$(basename "$ARCHIVE")"

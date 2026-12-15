@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Lance une commande dans le conteneur PHP de développement (PHP 8.3 + Composer).
+# Outil de développement seulement : la production n'utilise pas Docker.
+#
+#   scripts/dev php artisan test                 tous les tests
+#   scripts/dev php artisan test --filter=CasA   un seul test
+#   scripts/dev composer install
+#   scripts/dev serve                            site sur http://localhost:8000
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+IMAGE="mcsd-php-dev:8.3"
+
+if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
+    docker build -q -t "$IMAGE" "$ROOT/docker/php" >/dev/null
+fi
+
+mkdir -p "$HOME/.cache/composer"
+
+TTY=()
+if [ -t 0 ] && [ -t 1 ]; then TTY=(-it); fi
+
+PORTS=()
+if [ "${1:-}" = "serve" ]; then
+    shift
+    PORTS=(-p "${PORT:-8000}:8000")
+    set -- php artisan serve --host=0.0.0.0 --port=8000 "$@"
+fi
+
+exec docker run --rm "${TTY[@]}" "${PORTS[@]}" \
+    --user "$(id -u):$(id -g)" \
+    -e HOME=/tmp \
+    -v "$ROOT:/app" \
+    -v "$HOME/.cache/composer:/tmp/composer-cache" \
+    -w /app \
+    "$IMAGE" "$@"

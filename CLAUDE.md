@@ -6,9 +6,9 @@ Les consignes de l'agent sont dans `AGENTS.md`, importé ci-dessous ; lire ensui
 
 @AGENTS.md
 
-## État du dépôt (à mettre à jour après le lot 0)
+## État du dépôt
 
-Pas encore de code : seulement la spécification du site de la mutuelle MCSD (`AGENTS.md`, `docs/`, `maquette/`, `prompt-de-demarrage.md`). Ce fichier remplace le `CLAUDE.md` d'origine du dossier, qui ne faisait que renvoyer vers `AGENTS.md`.
+Les lots 0 à 9 sont faits : Laravel 13 (PHP 8.3) dans le dépôt, la spécification dans `docs/` et `maquette/`. Une branche `feat/lot-N-…` par lot, chacune issue de la précédente.
 
 ## Déroulement
 
@@ -18,14 +18,31 @@ Pas encore de code : seulement la spécification du site de la mutuelle MCSD (`A
 
 ## Commandes
 
-La pile (PHP 8.2+, Laravel 11, MySQL ou MariaDB, tests Pest ou PHPUnit sur SQLite en mémoire) est une proposition à confirmer avec l'hébergement au lot 0. Commandes déjà fixées par la spécification :
+PHP n'est pas installé sur la machine : tout passe par le conteneur de développement (`scripts/dev`, PHP 8.3 + Composer). La production reste un hébergement mutualisé sans Docker.
 
-- `php artisan schedule:run` : la seule tâche cron (chaque minute). Elle porte l'envoi des e-mails par lots, le passage à `actif`, les rappels et l'archivage des demandes.
-- `php artisan mcsd:create-admin` : crée le premier administrateur (à écrire au lot 2).
-- `composer audit` : sans alerte avant toute mise en ligne.
-- `MAIL_MAILER=log` en local : aucun vrai e-mail pendant le développement.
+```bash
+scripts/dev composer install
+cp .env.example .env && touch database/database.sqlite && scripts/dev php artisan key:generate
+scripts/dev php artisan migrate:fresh --seed        # données fictives (jamais en production)
+scripts/dev php artisan test                        # tous les tests (SQLite en mémoire)
+scripts/dev php artisan test --filter=R04AppelTest  # un fichier ; --filter=cas_e pour un test
+scripts/dev composer audit
+scripts/paquet                                      # archive de déploiement dans build/
+```
 
-Remplacer cette section par les vraies commandes (installation, tests, un seul test, construction des fichiers CSS et JS) dès que le lot 0 existe.
+- Tests nommés d'après les règles : `tests/Unit/Domain/R01…R13`, cas A à Q ; parcours et droits par lot : `tests/Feature/LotN…`.
+- La suite passe aussi sur MySQL 8 et MariaDB 10.6 (variables `DB_CONNECTION=mysql|mariadb`, `DB_HOST`… passées au conteneur) : la vérifier après toute requête SQL écrite à la main.
+- Accès de démonstration après `--seed` : `admin`, `gestionnaire`, `tresorier` / `258036` (double vérification à activer), adhérent `MCSD-0001` / `2580`.
+- Une seule tâche cron en production : `php artisan schedule:run` (e-mails par lots, messages programmés, `mcsd:taches-quotidiennes`, `mcsd:sauvegarder`). Autres commandes : `mcsd:create-admin`, `mcsd:reset-2fa`, `mcsd:restaurer`, `mcsd:importer`.
+- Pas de serveur de développement lancé en tâche de fond : pour voir un écran, un test qui rend la page suffit.
+- Déploiement pas à pas : `docs/deploiement.md` ; revue de sécurité : `docs/revue-securite.md`.
+
+### Où est le code
+
+- `app/Domain` : règles pures (frais, carence, positions, affectation, éligibilité, code PIN). `app/Services` : actions métier en base (transactions, journal, messages automatiques). Les contrôleurs ne font que valider et appeler un service.
+- `app/Support/Journal` + trait `Journalise` : toute écriture d'un modèle journalisé par un compte de gestion, ou dans `Journal::avec(…)`, est inscrite au journal.
+- Vues Blade (`resources/views`), CSS écrit à la main (`public/css/app.css`), JavaScript minimal sans compilation (`public/js/app.js`). CSP stricte : aucun script ni style en ligne.
+- Tableaux : liste de cartes quand le bloc fait moins de 600 px (requêtes de conteneur), repli sur 760 px d'écran.
 
 ## Architecture à retenir
 
@@ -36,7 +53,7 @@ Ce qui suit croise plusieurs documents ; le détail est dans `docs/02-regles-de-
 **Argent : un registre, jamais de solde saisi.**
 - `ledger_entries` porte les débits (frais initial, contributions) et les crédits (paiements). Solde = total des crédits − total des débits (R5). Montants en entiers (F CFA), jamais de flottant.
 - `allocations` relie chaque crédit aux débits qu'il règle : les plus anciens d'abord (par date limite, puis par date de création) ; le surplus devient une avance, imputée à la prochaine somme due (R6). Arriérés, contribution en cours et frais initial dû se déduisent de ces affectations (R7).
-- Un paiement ne se supprime jamais : l'administrateur l'annule avec un motif (mouvement `annulation_paiement`), et il reste visible, barré.
+- Un paiement ne se supprime jamais : le gestionnaire l'annule avec un motif (mouvement `annulation_paiement`), et il reste visible, barré.
 
 **Paramètres datés.** `settings` garde plusieurs lignes par clé avec `effective_from` ; `Setting::valueAt(clé, date)` renvoie la plus récente sans dépasser la date. La date de référence dépend de la règle :
 
@@ -44,7 +61,7 @@ Ce qui suit croise plusieurs documents ; le détail est dans `docs/02-regles-de-
 |---|---|
 | Frais par personne, forfait famille | Date de déclaration de la personne |
 | Durée de carence | Jour du paiement complet du frais initial |
-| Montant par position (modifiable par l'administrateur au lancement), délai de paiement | Jour du lancement de l'appel |
+| Montant par position (modifiable par le gestionnaire au lancement), délai de paiement | Jour du lancement de l'appel |
 | Montant de l'appui | Date du décès |
 
 Une modification de paramètre ne change jamais une somme déjà due.
@@ -54,11 +71,11 @@ Une modification de paramètre ne change jamais une somme déjà due.
 - Personne déclarée : `active`, `decedee` ou `retiree`, avec sa propre carence si elle est ajoutée plus tard (P10). Positions d'un adhérent = ses personnes `active`, lui compris.
 - Demande en ligne : `nouvelle` ⇄ `a_completer` → `validee` ou `refusee`, archivée après 30 jours sans action. Seule la validation crée l'adhésion et le matricule `MCSD-NNNN`.
 - Appel de contribution (R4) : un par décès ; seuls les adhérents `actif` le jour du lancement paient (positions ce jour-là × montant par position). Un même appel ne peut pas être lancé deux fois (double clic).
-- Décès (R8) : quatre conditions d'éligibilité ; s'il en manque une, l'appui est « en attente de décision » et seul l'administrateur peut l'accorder, avec un motif au journal.
+- Décès (R8) : quatre conditions d'éligibilité ; s'il en manque une, l'appui est « en attente de décision » et seul le gestionnaire peut l'accorder, avec un motif au journal.
 
 **Historique plutôt qu'écrasement**, sans suppression physique : téléphones (la recherche trouve un ancien numéro), ayants droit, statuts, paramètres.
 
-**Rôles et accès.** `adherent` en lecture seule (sauf son propre code PIN) ; `gestionnaire` ; `admin` ; `consultation` en lecture seule (hypothèse P1). Droits vérifiés côté serveur par des politiques Laravel. Double vérification TOTP obligatoire pour les trois rôles de gestion avant toute page de gestion. Identifiant de connexion : matricule ou e-mail, jamais le téléphone. Toute écriture d'un compte de gestion va dans `audit_log` (avant et après en JSON, sans code PIN ni secret).
+**Rôles et accès** (`docs/01`, 1.3 ; abilities dans `AppServiceProvider`). `adherent` en lecture seule (sauf son propre code PIN). `gestionnaire` : seul à faire les opérations (`operations.saisir` : demandes, adhésions, paiements et annulations, décès et appui hors règle, appels, messages). `admin` : aucun accès aux opérations, arrive sur la liste des adhérents ; seul pour paramètres, comptes, journal, export, sauvegardes. Les deux : fiche adhérent, code provisoire, déblocage (`fiche.saisir`). `consultation` : opérations et fiches en lecture (P1). Droits vérifiés côté serveur par des politiques Laravel. Double vérification TOTP obligatoire pour les trois rôles de gestion avant toute page de gestion. Identifiant de connexion : matricule ou e-mail, jamais le téléphone. Toute écriture d'un compte de gestion va dans `audit_log` (avant et après en JSON, sans code PIN ni secret).
 
 **E-mails** : jamais envoyés directement. Ils passent par la file `database` et partent par lots sous la limite horaire de l'hébergement (paramètre, 100 par heure par défaut, P12).
 

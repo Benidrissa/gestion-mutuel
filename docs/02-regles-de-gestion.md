@@ -7,7 +7,7 @@ Chaque règle porte un numéro (R1, R2…) à reprendre dans le nom des tests. L
 ### R1 — Positions
 - Chaque personne déclarée, **adhérent principal compris**, est une position.
 - Le nombre de positions d'un adhérent = nombre de ses personnes déclarées au statut « active ».
-- Une personne décédée ou retirée ne compte plus pour les appels lancés après la date de son décès ou de son retrait. **[hypothèse P3, P8]** : chaque membre de la famille nucléaire compte pour une position.
+- Une personne décédée ou retirée ne compte plus pour les appels lancés après la date de son décès ou de son retrait. *Précision de mise en œuvre : elle ne compte pas non plus pour un appel lancé le jour même de son décès ou de son retrait.* **[hypothèse P3, P8]** : chaque membre de la famille nucléaire compte pour une position.
 
 ### R2 — Frais initial
 - Adhérent principal : [frais par personne] = 5 000 F. **[hypothèse P2]** : il paie ses 5 000 F en plus du forfait famille.
@@ -26,7 +26,7 @@ Chaque règle porte un numéro (R1, R2…) à reprendre dans le nom des tests. L
 
 ### R4 — Appel de contribution
 - Un appel est lancé par un compte de gestion à la suite d'un décès enregistré.
-- Montant par position : proposé à la valeur du paramètre en vigueur le jour du lancement, modifiable par l'administrateur au moment du lancement.
+- Montant par position : proposé à la valeur du paramètre en vigueur le jour du lancement, modifiable par le gestionnaire au moment du lancement (seul le gestionnaire lance un appel).
 - Date limite = date de lancement + [délai de paiement] = 18 jours (02/12/2026 → 20/12/2026).
 - **Adhérents concernés [hypothèse P20]** : les adhérents principaux au statut `actif` le jour du lancement. Ni ceux en carence, ni les suspendus, partis ou décédés.
 - **[hypothèse P4]** L'adhérent endeuillé paie sa part comme les autres (paramètre « exempter l'adhérent endeuillé », valeur par défaut : non).
@@ -56,7 +56,7 @@ Pour un décès déclaré à une date D, l'appui est dû si toutes ces condition
 3. la carence de la personne décédée est terminée à la date D ;
 4. l'adhérent n'a pas d'arriérés à la date D.
 
-**[hypothèse P5]** Si une condition manque, l'écran l'affiche clairement et l'appui est mis « en attente de décision ». Seul l'administrateur principal peut l'accorder quand même, avec un motif obligatoire inscrit au journal.
+**[hypothèse P5]** Si une condition manque, l'écran l'affiche clairement et l'appui est mis « en attente de décision ». Seul le gestionnaire peut l'accorder quand même, avec un motif obligatoire inscrit au journal.
 
 ### R9 — Bénéficiaire et montant de l'appui
 - Si la personne décédée est l'adhérent principal : l'ayant droit enregistré à la date du décès.
@@ -104,7 +104,7 @@ Toutes les personnes ci-dessous sont fictives.
 | J (R12) | Montant par position 1 000 F (effet 01/01/2026), puis 1 500 F (effet 01/03/2027) | Appel du 15/02/2027 proposé à **1 000 F** ; appel du 05/03/2027 à **1 500 F** |
 | K (R12) | Le frais par personne passe à 6 000 F le 01/06/2027 | Une personne déclarée le 31/05/2027 doit 5 000 F ; le 01/06/2027, 6 000 F ; aucune somme déjà due ne change |
 | L (R8) | Mère ajoutée le 10/01/2027, frais payé le même jour ; décès le 01/02/2027 | Carence non terminée (fin le 10/03/2027) : **non éligible**, appui en attente de décision |
-| M (R8) | Adhérent actif avec 3 000 F d'arriérés ; décès d'un enfant | **Non éligible** tant que les arriérés ne sont pas réglés ; décision de l'administrateur possible |
+| M (R8) | Adhérent actif avec 3 000 F d'arriérés ; décès d'un enfant | **Non éligible** tant que les arriérés ne sont pas réglés ; décision du gestionnaire possible |
 | N (R9) | Décès de l'adhérent principal actif, sans arriérés | Bénéficiaire : **l'ayant droit** ; appui **500 000 F** ; statut de l'adhérent `decede` |
 | O (R1) | Décès d'un enfant le 05/12/2026 dans le cas A ; appel suivant le 10/01/2027 à 1 000 F | 5 positions ; dû **5 000 F** |
 | P (R11) | 4e demande en ligne le même jour avec le même numéro | Refusée avec le message « Vous avez déjà envoyé 3 demandes aujourd'hui avec ce numéro. Le gestionnaire vous rappellera. » |
