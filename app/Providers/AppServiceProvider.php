@@ -15,6 +15,7 @@ use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -46,6 +47,22 @@ class AppServiceProvider extends ServiceProvider
             fn () => back()->withInput($r->only('login'))->withErrors(['login' => 'Trop de tentatives depuis cette connexion. Réessayez dans une minute.'])));
         RateLimiter::for('lien-pin', fn (Request $r) => Limit::perHour(10)->by($r->ip())->response(
             fn () => back()->withErrors(['login' => 'Trop de demandes depuis cette connexion. Réessayez plus tard.'])));
+
+        // Dates dans les messages d'erreur : « aujourd'hui », « le 10/01/2025 ».
+        foreach (['before', 'before_or_equal', 'after', 'after_or_equal'] as $regle) {
+            Validator::replacer($regle, function ($message, $attribut, $r, $parametres, $validateur) {
+                $p = $parametres[0] ?? '';
+                $texte = match (true) {
+                    $p === 'today' => "aujourd'hui",
+                    $p === 'tomorrow' => 'demain',
+                    $p === 'yesterday' => 'hier',
+                    (bool) preg_match('/^\d{4}-\d{2}-\d{2}/', $p) => 'le '.date_fr($p),
+                    default => $validateur->getDisplayableAttribute($p),
+                };
+
+                return str_replace(':date', $texte, $message);
+            });
+        }
 
         // Données communes aux gabarits.
         View::composer('components.layouts.public', function ($view) {

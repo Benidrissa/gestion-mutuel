@@ -3,11 +3,11 @@
 // Messages de validation en français. Chaque message dit ce qui ne va pas et quoi faire.
 return [
     'accepted' => 'Cochez la case « :attribute ».',
-    'after' => ':Attribute doit être une date postérieure au :date.',
-    'after_or_equal' => ':Attribute doit être le :date ou après.',
+    'after' => ':Attribute doit être après :date.',
+    'after_or_equal' => ':Attribute ne peut pas être avant :date.',
     'array' => ':Attribute est invalide.',
-    'before' => ':Attribute doit être une date antérieure au :date.',
-    'before_or_equal' => ':Attribute doit être le :date ou avant.',
+    'before' => ':Attribute doit être avant :date.',
+    'before_or_equal' => ':Attribute ne peut pas être après :date.',
     'between' => [
         'numeric' => ':Attribute doit être compris entre :min et :max.',
         'string' => ':Attribute doit contenir entre :min et :max caractères.',
