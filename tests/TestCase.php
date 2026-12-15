@@ -53,6 +53,15 @@ abstract class TestCase extends BaseTestCase
         ]);
     }
 
+    /** Compte de gestion connecté, double vérification faite. */
+    protected function enGestion(?User $user = null): User
+    {
+        $user ??= $this->compteGestion();
+        $this->actingAs($user)->withSession(['totp_verifie' => $user->id]);
+
+        return $user;
+    }
+
     protected function admin(): User
     {
         return $this->compteGestion(Role::Admin);
