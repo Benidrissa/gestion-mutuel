@@ -26,7 +26,7 @@ return new class extends Migration
             $table->unsignedBigInteger('user_id')->nullable()->index();
             $table->string('action', 64);
             $table->string('subject_type', 64)->nullable();
-            $table->unsignedBigInteger('subject_id')->nullable();
+            $table->string('subject_id', 64)->nullable(); // texte : certaines clés ne sont pas des nombres
             $table->json('old_values')->nullable();
             $table->json('new_values')->nullable();
             $table->string('reason', 500)->nullable();

@@ -87,3 +87,41 @@ Artisan::command('mcsd:reset-2fa {login}', function (AccesService $acces, string
 
     return 0;
 })->purpose("Commande de secours : réinitialise la double vérification d'un compte (téléphone perdu de l'administrateur)");
+
+Schedule::command('mcsd:sauvegarder')->dailyAt('02:00')->withoutOverlapping();
+
+Artisan::command('mcsd:sauvegarder', function (App\Services\SauvegardeService $sauvegardes) {
+    $nom = $sauvegardes->sauvegarder();
+    $purgees = $sauvegardes->purger();
+    $this->info("Sauvegarde créée : storage/app/private/sauvegardes/{$nom}".($purgees ? " ({$purgees} ancienne(s) supprimée(s))" : ''));
+})->purpose('Sauvegarde la base (fichier compressé non public, conservé 30 jours)');
+
+Artisan::command('mcsd:restaurer {fichier} {--force : vide d\'abord les tables (base non vide)}', function (App\Services\SauvegardeService $sauvegardes, string $fichier) {
+    if ($this->option('force') && ! $this->confirm('Toutes les données actuelles seront remplacées par la sauvegarde. Continuer ?')) {
+        return 1;
+    }
+    $comptes = $sauvegardes->restaurer($fichier, (bool) $this->option('force'));
+    $this->info('Restauration terminée : '.array_sum($comptes).' lignes ('.($comptes['adherents'] ?? 0).' adhérents).');
+
+    return 0;
+})->purpose('Restaure une sauvegarde sur une base vide (après php artisan migrate)');
+
+Artisan::command('mcsd:importer {type : adherents ou personnes} {fichier} {--essai : vérifier le fichier sans rien enregistrer}', function (App\Services\ImportService $import, string $type, string $fichier) {
+    if (! in_array($type, ['adherents', 'personnes'], true)) {
+        $this->error('Type inconnu : adherents ou personnes.');
+
+        return 1;
+    }
+    $r = $type === 'adherents' ? $import->adherents($fichier, (bool) $this->option('essai')) : $import->personnes($fichier, (bool) $this->option('essai'));
+    foreach ($r['erreurs'] as $e) {
+        $this->error($e);
+    }
+    if ($r['erreurs'] !== []) {
+        $this->warn('Rien n\'a été enregistré. Corrigez le fichier puis relancez.');
+
+        return 1;
+    }
+    $this->info($this->option('essai') ? "Fichier correct : {$r['valides']} ligne(s) prête(s) à importer." : "{$r['importes']} ligne(s) importée(s).");
+
+    return 0;
+})->purpose('Reprise des données (P22) : importe des adhérents ou des personnes depuis un fichier CSV');

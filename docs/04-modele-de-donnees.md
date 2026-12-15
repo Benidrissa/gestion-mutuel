@@ -176,3 +176,26 @@ Index sur `number` pour retrouver un adhérent par un ancien numéro.
 - Solde : `SUM(credit) − SUM(debit)` sur `ledger_entries`.
 - Reste à payer d'une somme due : `debit − SUM(allocations.amount)`.
 - Chiffres clés publics : adhérents principaux non partis ni décédés, personnes actives, décès avec appui versé, somme des appuis versés.
+
+## 4.4 Écarts de mise en œuvre (lot 0 à 9)
+
+Le schéma réel est dans `database/migrations`. Écarts par rapport à la proposition ci-dessus, tous sans effet sur les règles :
+
+| Table | Écart | Pourquoi |
+|---|---|---|
+| `audit_log` | `before` / `after` s'appellent `old_values` / `new_values` ; `subject_id` est un texte | `BEFORE` est un mot réservé de MySQL ; certaines clés ne sont pas des nombres |
+| `users` | + `name`, `pin_changed_at`, `totp_last_step`, `activated_at`, `provisional_requested_at`, `remember_token`, `created_by`/`updated_by` | Affichage, protection contre le rejeu du code TOTP, suivi de l'activation, « rester connecté » |
+| `persons` | + `at_adhesion`, `fee_entry_id` | Distinguer les personnes de l'adhésion (carence commune) de celles ajoutées plus tard (carence propre, P10) ; relier chaque personne à la somme due qui couvre son frais (le forfait famille couvre plusieurs personnes) |
+| `adherents` | + `status_since`, `initial_fee_paid_on`, `created_by`/`updated_by` | Affichage du statut et de la date de paiement complet |
+| `phones` | + `owner_label` | Second numéro « celui d'un proche » : à qui il appartient |
+| `payments` | + `call_id`, `external_reference` | Appel concerné ; référence de la transaction mobile money |
+| `allocations` | + `allocated_on` | Situation du compte à une date passée (éligibilité R8 : arriérés à la date du décès) |
+| `deaths` | + `decided_by`, `decided_at`, `person_id` unique | Traçabilité de la décision ; une personne ne décède qu'une fois |
+| `calls` | Référence `AC-AAAA-NN` (comme la maquette) ; + `closed_at`, `closed_by` ; `death_id` unique | Un appel par décès (P9), protection contre le double clic |
+| `messages` | + `target_adherent_id`, `call_id`, `status`, `scheduled_at`, `sent_at` | Messages « un adhérent », champs d'un appel, messages programmés |
+| `email_queue` | + `priority`, `message_recipient_id` | Les liens de code PIN passent avant les messages groupés ; suivi par destinataire |
+| `membership_requests` | + `missing_notified_by` | Demandeur prévenu par téléphone ou par e-mail |
+| nouvelle : `sequences` | Compteurs des matricules et références | Jamais réutilisés, y compris après une reprise de matricules existants (P17) |
+
+Les enregistrements des tables `settings`, `automatic_message_settings` et `site_contents` sont créés par une migration (`insert_initial_data`) : une base neuve est utilisable sans données fictives.
+

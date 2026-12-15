@@ -116,5 +116,7 @@ Route::middleware(['auth', 'role:gestion', 'pin.definitif', 'totp'])->prefix('ge
         Route::post('/parametres/textes/{texte}', [Gestion\ParametreController::class, 'contenu'])->name('parametres.textes');
         Route::post('/parametres/bureau', [Gestion\ParametreController::class, 'ajouterMembreBureau'])->name('parametres.bureau.store');
         Route::post('/parametres/bureau/{membre}', [Gestion\ParametreController::class, 'basculerMembreBureau'])->name('parametres.bureau.basculer');
+        Route::post('/sauvegardes', [Gestion\SauvegardeController::class, 'store'])->name('sauvegardes.store');
+        Route::get('/sauvegardes/{nom}', [Gestion\SauvegardeController::class, 'telecharger'])->name('sauvegardes.telecharger');
     });
 });
