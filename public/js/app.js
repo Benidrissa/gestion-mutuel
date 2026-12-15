@@ -89,6 +89,24 @@
     maj();
   });
 
+  // Aperçu du solde après un paiement.
+  document.querySelectorAll('[data-apercu-paiement]').forEach(function (bloc) {
+    var champ = document.getElementById(bloc.getAttribute('data-apercu-paiement'));
+    var solde = parseInt(bloc.getAttribute('data-solde'), 10) || 0;
+    if (!champ) return;
+    function maj() {
+      var m = parseInt(String(champ.value).replace(/\D/g, ''), 10) || 0;
+      bloc.querySelector('[data-p-montant]').textContent = fcfa(m);
+      bloc.querySelector('[data-p-apres]').textContent = fcfa(solde + m);
+    }
+    champ.addEventListener('input', maj);
+    maj();
+  });
+
+  document.querySelectorAll('[data-imprimer]').forEach(function (b) {
+    b.addEventListener('click', function () { window.print(); });
+  });
+
   document.querySelectorAll('form[data-confirmer]').forEach(function (form) {
     form.addEventListener('submit', function (ev) {
       if (!window.confirm(form.getAttribute('data-confirmer'))) ev.preventDefault();
