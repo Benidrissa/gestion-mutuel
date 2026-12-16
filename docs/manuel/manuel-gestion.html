@@ -125,7 +125,7 @@ body.mode-corps .couverture { display: none; }
     <div class="roles"><span>Administrateur principal</span><span>Gestionnaire</span></div>
   </div>
   <div class="pied">
-    <div><strong>mutuellemcsd.org</strong><br>Version 1 — décembre 2026</div>
+    <div><strong>mutuellemcsd.org</strong><br>Version 1.1 — décembre 2026</div>
     <div style="text-align:right">Les écrans reproduits dans ce manuel<br>montrent uniquement des données fictives.</div>
   </div>
 </section>
@@ -145,8 +145,8 @@ body.mode-corps .couverture { display: none; }
 <h2 id="s1-1"><span class="num">1.1</span>Le site en trois espaces</h2>
 <table>
   <tr><th>Espace</th><th>Pour qui</th><th>Ce qu’on y fait</th></tr>
-  <tr><td><strong>Site public</strong><br><span class="lecture">mutuellemcsd.org</span></td><td>Tout le monde, sans compte</td><td>Présentation de la mutuelle, chiffres clés calculés automatiquement, contact, <strong>demande d’adhésion en ligne</strong>.</td></tr>
-  <tr><td><strong>Espace adhérent</strong></td><td>Chaque adhérent principal</td><td>Consultation seule : personnes déclarées, cotisations, solde, messages. L’adhérent peut seulement changer son code PIN.</td></tr>
+  <tr><td><strong>Site public</strong><br><span class="lecture">mutuellemcsd.org</span></td><td>Tout le monde, sans compte</td><td>Présentation de la mutuelle, chiffres clés calculés automatiquement, contact, documents à télécharger, <strong>demande d’adhésion en ligne</strong>.</td></tr>
+  <tr><td><strong>Espace adhérent</strong></td><td>Chaque adhérent principal</td><td>Consultation seule : personnes déclarées, cotisations, solde, messages, documents de la mutuelle. L’adhérent peut seulement changer son code PIN.</td></tr>
   <tr><td><strong>Espace de gestion</strong></td><td>Administrateur principal, gestionnaires, consultation (trésorier)</td><td>Tout ce qui se saisit ou se règle : adhésions, paiements, décès, appels, messages, paramètres.</td></tr>
 </table>
 <p>Il n’y a qu’une seule page de connexion, <strong>mutuellemcsd.org/connexion</strong> : le site dirige chacun vers son espace selon son compte.</p>
@@ -167,6 +167,7 @@ body.mode-corps .couverture { display: none; }
   <tr><td>Paramètres : montants, délais, sécurité, e-mails</td><td class="c oui">oui</td><td class="c non">—</td><td class="c non">—</td></tr>
   <tr><td>Comptes de gestion</td><td class="c oui">oui</td><td class="c non">—</td><td class="c non">—</td></tr>
   <tr><td>Textes du site public</td><td class="c oui">oui</td><td class="c non">—</td><td class="c non">—</td></tr>
+  <tr><td>Documents à télécharger (statuts, règlement intérieur…)</td><td class="c oui">oui</td><td class="c non">—</td><td class="c non">—</td></tr>
   <tr><td>Journal des saisies, export Excel, sauvegardes</td><td class="c oui">oui</td><td class="c non">—</td><td class="c non">—</td></tr>
 </table>
 <p>L’administrateur n’a volontairement <strong>aucun accès aux opérations</strong> : s’il ouvre une de ces pages, le site affiche « Accès refusé ». Celui qui règle les montants n’encaisse pas l’argent, et celui qui encaisse ne règle pas les montants.</p>
@@ -242,7 +243,7 @@ body.mode-corps .couverture { display: none; }
 
 <!-- ====================================================================== 3 -->
 <h1 id="ch3"><span class="num">3</span>Administrateur principal</h1>
-<p class="chapeau">Votre menu : <strong>Adhérents</strong>, <strong>Paramètres</strong> et <strong>Journal des saisies</strong>. Vous réglez le fonctionnement du site, vous gérez les comptes et vous contrôlez ; les opérations (adhésions, paiements, décès, messages) sont faites par le gestionnaire.</p>
+<p class="chapeau">Votre menu : <strong>Adhérents</strong>, <strong>Paramètres</strong>, <strong>Documents</strong> et <strong>Journal des saisies</strong>. Vous réglez le fonctionnement du site, vous gérez les comptes et vous contrôlez ; les opérations (adhésions, paiements, décès, messages) sont faites par le gestionnaire.</p>
 <figure><img src="captures/a-adherents.jpg" alt=""><figcaption>L’administrateur arrive sur la liste des adhérents.</figcaption></figure>
 
 <h2 id="s3-1"><span class="num">3.1</span>La liste de la première semaine</h2>
@@ -252,7 +253,7 @@ body.mode-corps .couverture { display: none; }
   <li><strong>Vérifier les paramètres</strong> : montants, carence, délai (section 3.2 et aide-mémoire du chapitre 6).</li>
   <li><strong>Créer les comptes</strong> des gestionnaires et du trésorier, et remettre à chacun son code provisoire en main propre (3.3).</li>
   <li><strong>Remplacer tous les textes entre crochets</strong> du site public : adresse, téléphone, e-mail, permanence, histoire, objectifs, « Comment payer ? », données personnelles (3.4). Tant que ce n’est pas fait, les crochets sont visibles par le public.</li>
-  <li><strong>Faire une première sauvegarde et la télécharger</strong> (3.6).</li>
+  <li><strong>Faire une première sauvegarde et la télécharger</strong> (3.7).</li>
   <li>Avec le gestionnaire, <strong>vérifier qu’un e-mail arrive bien</strong>, par exemple l’e-mail d’activation de la première adhésion qui a une adresse, et qu’il ne tombe pas dans le courrier indésirable.</li>
 </ul>
 
@@ -323,11 +324,33 @@ body.mode-corps .couverture { display: none; }
 <p>Dans <span class="bouton">Membres du bureau</span>, ajoutez chaque membre (nom et fonction) ou masquez-le. La section n’apparaît sur le site public que si le paramètre « Afficher les membres du bureau sur le site public » vaut « Oui ».</p>
 <figure><img src="captures/a-bureau.jpg" alt=""><figcaption>Membres du bureau (noms fictifs).</figcaption></figure>
 
-<h2 id="s3-5"><span class="num">3.5</span>Le journal des saisies</h2>
+<h2 id="s3-5"><span class="num">3.5</span>Les documents à télécharger</h2>
+<p>Le menu <span class="chemin">Documents</span> sert à mettre en ligne les statuts, le règlement intérieur, les procès-verbaux d’assemblée… Pour chaque document, vous choisissez qui peut le télécharger :</p>
+<table>
+  <tr><th style="width:32%">Qui peut le télécharger</th><th>Où le document apparaît</th></tr>
+  <tr><td>Tout le monde (site public)</td><td>Sur la page d’accueil du site, section « Documents de la mutuelle », sans compte ; et dans l’espace de chaque adhérent.</td></tr>
+  <tr><td>Les adhérents connectés</td><td>Seulement dans l’espace adhérent, sur le tableau de bord, avec la mention « réservé aux adhérents ».</td></tr>
+  <tr><td>Personne (document retiré)</td><td>Nulle part : le document n’est plus téléchargeable, mais il reste dans votre liste.</td></tr>
+</table>
+<figure><img src="captures/a-documents.jpg" alt=""><figcaption>Les documents déposés (exemples fictifs).</figcaption></figure>
+<h3>Mettre un document en ligne</h3>
+<ol class="etapes">
+  <li>Dans <span class="chemin">Documents → Ajouter un document</span>, choisissez le fichier : un <strong>PDF</strong> de préférence, ou une photo JPG ou PNG, de <strong>5 Mo au plus</strong>. Un fichier Word est refusé : enregistrez-le d’abord en PDF (dans Word : Fichier → Enregistrer sous → PDF).</li>
+  <li>Saisissez le <strong>titre affiché</strong>, par exemple « Statuts de la mutuelle (adoptés le 12/03/2024) », et si vous le souhaitez une courte description.</li>
+  <li>Choisissez <strong>qui peut le télécharger</strong>, puis cliquez sur <span class="bouton">Mettre en ligne</span>. Le document est visible aussitôt.</li>
+</ol>
+<figure><img src="captures/a-document-ajouter.jpg" alt=""><figcaption>Le formulaire d’ajout.</figcaption></figure>
+<div class="encadre important"><span class="titre">Pas de données personnelles sur le site public</span>Un document public peut être lu par n’importe qui. Un procès-verbal qui cite des adhérents, des numéros de téléphone ou des montants payés se réserve aux adhérents connectés, ou se publie sans ces informations.</div>
+<h3>Modifier, remplacer ou retirer un document</h3>
+<p>Cliquez sur <span class="bouton">Modifier</span> : vous pouvez changer le titre, la description et qui peut le télécharger, et <strong>remplacer le fichier</strong> (laissez ce champ vide pour garder le fichier actuel). Pour retirer un document, choisissez « Personne (document retiré) ». Rien n’est effacé : l’ancien fichier reste sur le serveur, et chaque changement est inscrit au journal des saisies.</p>
+<figure><img src="captures/p-documents.jpg" alt=""><figcaption>Les documents publics, sur la page d’accueil du site.</figcaption></figure>
+<figure><img src="captures/ad-documents.jpg" alt="" style="max-height:52mm"><figcaption>Dans l’espace adhérent : documents publics et réservés aux adhérents.</figcaption></figure>
+
+<h2 id="s3-6"><span class="num">3.6</span>Le journal des saisies</h2>
 <p>Le menu <span class="chemin">Journal des saisies</span> liste toute création, modification ou suppression faite par un compte de gestion : qui, quand, quoi, avec l’avant et l’après (<span class="bouton">Avant / après</span>). Filtrez par action (par exemple <code>paiement</code>) ou par compte avec « Saisi par ». Aucun code PIN ni secret n’y figure. C’est l’outil du contrôle, et la réponse à toute question « qui a fait ça ? ».</p>
 <figure><img src="captures/a-journal.jpg" alt="" style="max-height:82mm"><figcaption>Le journal des saisies.</figcaption></figure>
 
-<h2 id="s3-6"><span class="num">3.6</span>Export et sauvegardes</h2>
+<h2 id="s3-7"><span class="num">3.7</span>Export et sauvegardes</h2>
 <h3>Export Excel</h3>
 <p>Dans <span class="chemin">Adhérents</span>, le bouton <span class="bouton">Exporter (Excel)</span> télécharge la liste complète des adhérents. Ce fichier contient des données personnelles : ne le diffusez pas, rangez-le en lieu sûr et supprimez les copies inutiles.</p>
 <h3>Sauvegardes</h3>
@@ -602,6 +625,7 @@ body.mode-corps .couverture { display: none; }
   <tr><td>Les e-mails ne partent pas.</td><td>Communications → File d’envoi : le nombre « En attente » doit baisser d’heure en heure. S’il ne bouge pas pendant plus de deux heures, prévenez l’administrateur, qui contacte la maintenance.</td></tr>
   <tr><td>Le bureau change le montant de l’appui.</td><td>L’administrateur modifie le paramètre avec une date d’effet (3.2). Les décès antérieurs gardent l’ancien montant.</td></tr>
   <tr><td>Un gestionnaire arrive ou s’en va.</td><td>L’administrateur crée son compte, ou le désactive (3.3).</td></tr>
+  <tr><td>Le bureau adopte de nouveaux statuts.</td><td>L’administrateur remplace le fichier du document (3.5). Pour laisser aussi l’ancienne version en ligne, il ajoute plutôt un nouveau document, avec la date dans le titre.</td></tr>
   <tr><td>Le site affiche « Accès refusé ».</td><td>La rubrique ne relève pas de votre rôle (1.2).</td></tr>
 </table>
 <div class="signature">

@@ -1,6 +1,6 @@
 # Manuel de prise en main (administrateur principal et gestionnaire)
 
-`manuel-gestion-mcsd.pdf` est le manuel à remettre à l'administrateur principal et aux gestionnaires : connexion et double vérification, paramètres, comptes, textes du site, journal et sauvegardes (administrateur) ; demandes, adhésions, paiements, décès et appels, messages, reprise des registres (gestionnaire) ; fiche adhérent ; aide-mémoire des règles et questions fréquentes.
+`manuel-gestion-mcsd.pdf` est le manuel à remettre à l'administrateur principal et aux gestionnaires : connexion et double vérification, paramètres, comptes, textes du site, documents à télécharger, journal et sauvegardes (administrateur) ; demandes, adhésions, paiements, décès et appels, messages, reprise des registres (gestionnaire) ; fiche adhérent ; aide-mémoire des règles et questions fréquentes.
 
 Les captures montrent uniquement les **données fictives** (`php artisan migrate:fresh --seed`). Le manuel n'est pas mis dans l'archive de déploiement.
 
@@ -19,6 +19,8 @@ docker run -d --rm --name mcsd-manuel -p 127.0.0.1:8123:8000 --user "$(id -u):$(
 NODE_PATH=<outils>/node_modules node docs/manuel/outils/captures.cjs /tmp/acces-demo.txt /tmp/manuel
 scripts/dev php artisan mcsd:acces-demo > /tmp/acces-demo.txt
 NODE_PATH=<outils>/node_modules node docs/manuel/outils/complement.cjs /tmp/acces-demo.txt /tmp/manuel
+scripts/dev php artisan mcsd:acces-demo > /tmp/acces-demo.txt
+NODE_PATH=<outils>/node_modules node docs/manuel/outils/documents.cjs /tmp/acces-demo.txt /tmp/manuel   # documents à télécharger (3.5)
 docker stop mcsd-manuel
 # copier les captures retenues dans docs/manuel/captures (1 600 px de large au plus, JPEG qualité 80)
 
