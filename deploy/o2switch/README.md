@@ -14,6 +14,7 @@ Le site de la MCSD est hébergé chez **o2switch** (offre Grow, cPanel), sous le
 | Base de données | MariaDB 11.4 sur le même serveur (`localhost`), base et utilisateur `<utilisateur cPanel>_mcsd`, tous les privilèges, `utf8mb4`. La suite de tests passe sur MariaDB 11.4 |
 | Messagerie | Boîte `contact@mutuellemcsd.org`. SMTP `pince.o2switch.net`, port 465, SSL (`MAIL_SCHEME=smtps`). SPF et DKIM valides |
 | Limite d'envoi | 180 e-mails par heure pour tout le compte. Le réglage par défaut du site (25 × 4 = 100 par heure) laisse de la marge pour les messages envoyés depuis le webmail |
+| Taille des fichiers envoyés | PHP : `upload_max_filesize` et `post_max_size` à **32 Mo** (cPanel → « Sélectionner une version de PHP » → « Options », ou `selectorctl --interpreter=php --version=8.3 --add-options=…` en SSH ; 2 Mo et 8 Mo par défaut chez o2switch). Le site limite lui-même les documents à 16 Mo, les justificatifs de décès et les classeurs de reprise à 5 Mo : la marge laisse le site afficher son propre message |
 | Proxy | Aucun : HTTPS et l'adresse du visiteur arrivent directement à PHP, `TRUSTED_PROXIES` reste vide |
 | Configuration | `~/mcsd/.env` (droits 600) déjà rempli : `APP_KEY`, base, SMTP. Une copie est gardée hors ligne par le développeur |
 | Accès SSH | Par clé, et seulement depuis une adresse IP autorisée |

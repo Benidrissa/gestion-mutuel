@@ -43,7 +43,7 @@
         <form method="post" action="{{ route('gestion.documents.store') }}" enctype="multipart/form-data" class="form">
             @csrf
             <x-champ name="fichier" type="file" label="Fichier" required accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
-                hint="PDF de préférence (ou photo JPG, PNG), 5 Mo au plus." />
+                hint="PDF de préférence (ou photo JPG, PNG), {{ \App\Services\DocumentService::TAILLE_MAX_MO }} Mo au plus." />
             <div class="fields fields--2">
                 <x-champ name="title" label="Titre affiché" required maxlength="150" hint="Par exemple : Statuts de la mutuelle (adoptés le 12/03/2024)." />
                 <x-liste name="visibility" label="Qui peut le télécharger ?" :options="$visibilites" value="public" required />
