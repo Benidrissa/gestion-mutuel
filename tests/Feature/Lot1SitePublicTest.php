@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\EmailQueueItem;
 use App\Models\MembershipRequest;
+use App\Models\SiteContent;
 use Tests\TestCase;
 
 /** Lot 1 — Site public et demande d'adhésion en ligne. */
@@ -55,6 +56,14 @@ class Lot1SitePublicTest extends TestCase
         foreach (['img/logo.png', 'img/logo-petit.png', 'img/icone-180.png', 'favicon.ico'] as $fichier) {
             $this->assertGreaterThan(0, filesize(public_path($fichier)), $fichier);
         }
+    }
+
+    public function test_une_longue_adresse_e_mail_peut_passer_a_la_ligne_dans_le_contact(): void
+    {
+        SiteContent::where('key', 'contact_email')->update(['body' => 'une-tres-longue-adresse-fictive@exemple.com <b>']);
+
+        $this->get('/')->assertOk()
+            ->assertSee('une-tres-longue-adresse-fictive<wbr>@exemple.com &lt;b&gt;', false);
     }
 
     public function test_demande_envoyee_avec_reference(): void
