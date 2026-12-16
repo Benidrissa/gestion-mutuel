@@ -16,6 +16,12 @@
   --alerte: #9E3324; --alerte-clair: #FBE9E5;
   --orange: #7A4A00; --orange-clair: #FBF1DE; --orange-bord: #EBD3A6;
   --bleu: #1F4E8C; --bleu-clair: #E8EEF8;
+  /* Couleurs du logo */
+  --marine: #002060;
+  --logo-bleu: #1B669F; --logo-bleu-clair: #E4F0FA;
+  --logo-turquoise: #0B6F7B; --logo-turquoise-clair: #DDF4F6;
+  --logo-rouge: #B3203F; --logo-rouge-clair: #FCE7EC;
+  --logo-orange: #9A5200; --logo-orange-clair: #FDEFD8;
   --texte: #1B1F1D; --texte-2: #5A625E; --texte-3: #3D4341;
   --fond: #F6F5F1; --fond-2: #FAF9F6; --carte: #FFFFFF;
   --bord: #E2E0D8; --bord-2: #ECEAE4; --bord-champ: #CFCCC2;
@@ -51,6 +57,8 @@ p { margin: 0; }
 .topbar--public { padding: 12px clamp(16px, 4vw, 32px); }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--texte); min-width: 0; }
 .brand:hover { color: var(--texte); }
+.logo { flex: none; }
+.slogan { color: var(--marine); font-family: var(--titre); font-weight: 600; font-style: italic; }
 .brand-name { display: flex; flex-direction: column; min-width: 0; }
 .brand-name strong { font-family: var(--titre); font-weight: 800; font-size: 17px; }
 .brand-sub { display: none; font-size: 12px; color: var(--texte-2); }
@@ -113,12 +121,16 @@ p { margin: 0; }
 .hero-text { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
 .hero-side { flex: 1 1 400px; min-width: 0; }
 .surtitre { font-size: 14px; font-weight: 700; color: var(--vert); letter-spacing: .06em; text-transform: uppercase; }
+.hero-marque { display: flex; align-items: center; gap: 16px; }
+.hero-marque img { flex: none; width: clamp(72px, 18vw, 96px); height: auto; }
+.hero .slogan { font-size: clamp(20px, 5vw, 26px); line-height: 1.3; }
 .hero h1 { font-size: clamp(30px, 8vw, 48px); line-height: 1.1; }
 .hero .lead { font-size: 19px; line-height: 1.6; color: var(--texte-2); }
 /* Haut et bas seulement : sur un élément qui est aussi .container, la marge latérale reste. */
 .pubsection { padding-top: clamp(32px, 6vw, 56px); padding-bottom: clamp(32px, 6vw, 56px); }
 .pubsection + .pubsection { border-top: 1px solid var(--bord); }
 .pubsection h2 { font-size: clamp(22px, 5vw, 28px); font-weight: 800; margin-bottom: 20px; }
+.pubsection .stats { margin-top: 16px; }
 .steps { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
 .timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; border-left: 3px solid var(--vert-clair); }
 .timeline li { padding-left: 20px; position: relative; }
@@ -145,6 +157,14 @@ p { margin: 0; }
 .stat .val { font-family: var(--titre); font-size: 22px; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
 .stat .val.negatif { color: var(--alerte); }
 .stat .det { font-size: 13px; color: var(--texte-2); }
+/* Carte avec icône (chiffres clés publics) : icône à gauche sur téléphone, au-dessus ensuite. */
+.stat--icone { --ton: var(--logo-bleu); --ton-clair: var(--logo-bleu-clair); border-top: 4px solid var(--ton); display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: center; }
+.stat--icone .ico { grid-row: span 2; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; background: var(--ton-clair); color: var(--ton); }
+.stat--icone .ico svg { width: 26px; height: 26px; }
+.stat--icone .val { color: var(--ton); }
+.stat--turquoise { --ton: var(--logo-turquoise); --ton-clair: var(--logo-turquoise-clair); }
+.stat--rouge { --ton: var(--logo-rouge); --ton-clair: var(--logo-rouge-clair); }
+.stat--orange { --ton: var(--logo-orange); --ton-clair: var(--logo-orange-clair); }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 8px; font: inherit; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; background: var(--vert); color: #fff; border: 1px solid var(--vert); text-align: center; }
 .btn:hover { background: var(--vert-fonce); border-color: var(--vert-fonce); color: #fff; }
@@ -279,6 +299,8 @@ details.depliant > summary { cursor: pointer; font-weight: 600; color: var(--ver
 @media (min-width: 600px) {
   .brand-sub { display: inline; }
   .stat .val { font-size: 24px; }
+  .stat--icone { display: flex; align-items: flex-start; gap: 6px; }
+  .stat--icone .ico { margin-bottom: 8px; }
   .fields--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fields--2 .span2 { grid-column: span 2; }
   dl.infos { grid-template-columns: minmax(140px, auto) minmax(0, 1fr); }

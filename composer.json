@@ -2,7 +2,7 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "mcsd/site",
     "type": "project",
-    "description": "Site de la Mutuelle Chrétienne et Solidarité et de Développement (MCSD)",
+    "description": "Site de la Mutuelle Chrétienne de Solidarité et de Développement (MCSD)",
     "keywords": [],
     "license": "proprietary",
     "require": {
