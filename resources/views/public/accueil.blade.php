@@ -2,8 +2,12 @@
     <section class="hero">
         <div class="container hero-in">
             <div class="hero-text">
-                <span class="surtitre">Mutuelle de solidarité</span>
+                <div class="hero-marque">
+                    <img src="{{ asset_v('img/logo.png') }}" width="96" height="106" alt="">
+                    <span class="surtitre">Mutuelle de solidarité</span>
+                </div>
                 <h1>{{ config('mcsd.nom') }}</h1>
+                <p class="slogan">{{ config('mcsd.slogan') }}</p>
                 <p class="lead">{{ $accroche }}</p>
                 <div class="actions">
                     <a href="{{ route('adhesion.create') }}" class="btn">Demander mon adhésion</a>
@@ -28,9 +32,11 @@
         <div class="container">
             <h2 id="chiffres">Nos actions en chiffres</h2>
             <p class="muted small">{{ $chiffres['saisis'] === [] ? 'Calculés automatiquement à partir de la base de données.' : 'Tenus à jour par la mutuelle.' }}</p>
+            {{-- Une icône et une couleur du logo par chiffre. --}}
+            @php($reperes = ['personnes' => ['personnes', 'bleu'], 'adherents' => ['compte', 'turquoise'], 'cas_assistes' => ['soutien', 'rouge'], 'montant_decaisse' => ['billets', 'orange']])
             <div class="stats">
                 @foreach(\App\Services\ChiffresCles::LIBELLES as $cle => $libelle)
-                    <x-stat :lib="$libelle" :val="\App\Services\ChiffresCles::formater($cle, $chiffres['valeurs'][$cle])" />
+                    <x-stat :lib="$libelle" :val="\App\Services\ChiffresCles::formater($cle, $chiffres['valeurs'][$cle])" :icone="$reperes[$cle][0]" :couleur="$reperes[$cle][1]" />
                 @endforeach
             </div>
         </div>

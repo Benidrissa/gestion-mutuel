@@ -8,7 +8,7 @@ test.beforeAll(async ({ browser }) => { page = await nouvellePage(browser); });
 
 test('accueil : fonctionnement, chiffres clés, sections, liens', async () => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Mutuelle Chrétienne et Solidarité et de Développement');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Mutuelle Chrétienne de Solidarité et de Développement');
   await expect(page.getByText('Frais initial : 5 000 F par personne')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Nos actions en chiffres' })).toBeVisible();
   await expect(page.locator('.stat .val').first()).toHaveText(/^\d/);

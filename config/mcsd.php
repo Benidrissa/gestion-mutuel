@@ -6,8 +6,9 @@
  * App\Domain\Parametres\Parametre).
  */
 return [
-    'nom' => 'Mutuelle Chrétienne et Solidarité et de Développement',
+    'nom' => 'Mutuelle Chrétienne de Solidarité et de Développement',
     'sigle' => 'MCSD',
+    'slogan' => 'Ensemble, allons plus loin.',
 
     // Indicatif ajouté aux numéros saisis sans indicatif international.
     'indicatif' => env('MCSD_INDICATIF', '+225'),

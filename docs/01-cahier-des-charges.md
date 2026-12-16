@@ -4,7 +4,7 @@
 
 ## 1.1 Contexte
 
-La **Mutuelle Chrétienne et Solidarité et de Développement (MCSD)** apporte un appui financier à ses adhérents principaux lorsqu'une personne qu'ils ont déclarée décède. Cet appui est financé par une contribution demandée à tous les autres adhérents principaux à chaque décès.
+La **Mutuelle Chrétienne de Solidarité et de Développement (MCSD)** apporte un appui financier à ses adhérents principaux lorsqu'une personne qu'ils ont déclarée décède. Cet appui est financé par une contribution demandée à tous les autres adhérents principaux à chaque décès.
 
 Le projet est un site internet adossé à une base de données qui :
 
