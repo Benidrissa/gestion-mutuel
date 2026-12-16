@@ -3,6 +3,8 @@
 #   deploy/o2switch/publier          demande confirmation
 #   deploy/o2switch/publier --oui    sans question
 # Hôte SSH : « mcsd-o2switch » (voir deploy/o2switch/README.md), ou MCSD_SSH=utilisateur@serveur.
+# L'accès SSH est ouvert pour l'adresse IP du moment, puis refermé à la fin (acces-ssh) ; avec
+# MCSD_SSH, ou sans identifiants cPanel sur ce poste, rien n'est ouvert : l'adresse doit être autorisée.
 # Seul le dernier commit (HEAD) est publié : publiez depuis la branche main à jour.
 set -euo pipefail
 
@@ -26,6 +28,20 @@ fi
 
 "$ROOT/scripts/paquet"
 ARCHIVE="$(ls -1t "$ROOT"/build/mcsd-*-"$COMMIT".tar.gz | head -1)"
+
+if [ -z "${MCSD_SSH:-}" ] && [ -r "${MCSD_CPANEL:-$HOME/.config/mcsd/o2switch.env}" ]; then
+    trap '"$ROOT/deploy/o2switch/acces-ssh" fermer || echo "Attention : accès SSH non refermé ; relancez deploy/o2switch/acces-ssh fermer." >&2' EXIT
+    "$ROOT/deploy/o2switch/acces-ssh" ouvrir
+fi
+# Après une ouverture, le pare-feu peut mettre quelques secondes à suivre.
+for essai in 1 2 3 4 5 6; do
+    if ssh -n -o BatchMode=yes -o ConnectTimeout=10 "$SERVEUR" true 2>/dev/null; then break; fi
+    if [ "$essai" = 6 ]; then
+        echo "ERREUR : $SERVEUR ne répond pas en SSH. Rien n'a été envoyé. Voir « Accès SSH » dans deploy/o2switch/README.md." >&2
+        exit 1
+    fi
+    sleep 5
+done
 
 ssh -o BatchMode=yes "$SERVEUR" 'mkdir -p ~/mcsd-archives && chmod 700 ~/mcsd-archives'
 scp -q -o BatchMode=yes "$ARCHIVE" "$ROOT/deploy/o2switch/installer.sh" "$SERVEUR:mcsd-archives/"

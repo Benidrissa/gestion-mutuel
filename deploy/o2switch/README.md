@@ -17,11 +17,11 @@ Le site de la MCSD est hébergé chez **o2switch** (offre Grow, cPanel), sous le
 | Taille des fichiers envoyés | PHP : `upload_max_filesize` et `post_max_size` à **32 Mo** (cPanel → « Sélectionner une version de PHP » → « Options », ou `selectorctl --interpreter=php --version=8.3 --add-options=…` en SSH ; 2 Mo et 8 Mo par défaut chez o2switch). Le site limite lui-même les documents à 16 Mo, les justificatifs de décès et les classeurs de reprise à 5 Mo : la marge laisse le site afficher son propre message |
 | Proxy | Aucun : HTTPS et l'adresse du visiteur arrivent directement à PHP, `TRUSTED_PROXIES` reste vide |
 | Configuration | `~/mcsd/.env` (droits 600) déjà rempli : `APP_KEY`, base, SMTP. Une copie est gardée hors ligne par le développeur |
-| Accès SSH | Par clé, et seulement depuis une adresse IP autorisée |
+| Accès SSH | Par clé, et seulement depuis une adresse IP autorisée, ouverte le temps de la publication (voir « Adresse IP qui change ») |
 
 ## Accès SSH (une fois par poste)
 
-1. cPanel → « Autorisation SSH » : ajoutez l'adresse IP publique du poste. Si cette adresse change (box internet), refaites-le.
+1. Mettez les identifiants cPanel dans `~/.config/mcsd/o2switch.env` (`O2_HOST`, `O2_USER`, `O2_PASS`), puis `chmod 600` sur ce fichier. Il n'est jamais versionné.
 2. Créez une clé, puis autorisez-la : cPanel → « Accès SSH » → « Gérer les clés SSH » → « Importer une clé », puis « Gérer » → « Autoriser ».
 
    ```bash
@@ -38,7 +38,16 @@ Le site de la MCSD est hébergé chez **o2switch** (offre Grow, cPanel), sous le
        IdentitiesOnly yes
    ```
 
-4. Vérifiez : `ssh mcsd-o2switch php -v` doit afficher PHP 8.3.
+4. Vérifiez : `deploy/o2switch/acces-ssh ouvrir`, puis `ssh mcsd-o2switch php -v` doit afficher PHP 8.3, puis `deploy/o2switch/acces-ssh fermer`.
+
+### Adresse IP qui change
+
+o2switch n'accepte SSH que depuis des adresses IP autorisées, et celle d'une box ou d'un téléphone change souvent. Il n'y a rien à faire à la main :
+
+- **`deploy/o2switch/publier`** autorise l'adresse du moment, publie, puis la retire, même si la publication échoue.
+- **Pour une autre intervention en SSH** : `deploy/o2switch/acces-ssh ouvrir` avant, `fermer` après. `liste` montre les adresses autorisées.
+
+Le script ne retire que les adresses qu'il a lui-même ouvertes (notées dans `~/.local/state/mcsd/ssh-ouvertes`). Une adresse ajoutée à la main dans cPanel → « Autorisation SSH » y reste : retirez-la quand elle ne sert plus, car elle finira par être attribuée à quelqu'un d'autre.
 
 ## Publier une version
 
