@@ -50,8 +50,9 @@ Règle d'affectation proposée pour un paiement : il règle d'abord les arriér�
 ### 3.1 Accueil public (`Main`)
 - **Rôle** : tout visiteur, sans connexion.
 - **Contenu** :
+  - **logo et slogan** (« Ensemble, allons plus loin. ») en haut de la page ; l'emblème est aussi dans l'en-tête de toutes les pages et sur les reçus, le slogan dans le pied de page du site public (16/12/2026) ;
   - présentation de la mutuelle et « Comment fonctionne la mutuelle » (adhésion, carence, solidarité), avec les valeurs des paramètres en vigueur ;
-  - **chiffres clés calculés automatiquement** : personnes déclarées, adhérents principaux, cas de deuil assistés, montant total décaissé ; l'administrateur peut saisir la valeur de l'un ou l'autre (voir 5.9). Sous le titre : « Calculés automatiquement à partir de la base de données. », ou « Tenus à jour par la mutuelle. » dès qu'un chiffre est saisi ;
+  - **chiffres clés calculés automatiquement** : personnes déclarées, adhérents principaux, cas de deuil assistés, montant total décaissé ; une icône et une couleur du logo par chiffre ; l'administrateur peut saisir la valeur de l'un ou l'autre (voir 5.9). Sous le titre : « Calculés automatiquement à partir de la base de données. », ou « Tenus à jour par la mutuelle. » dès qu'un chiffre est saisi ;
   - **notre histoire** (frise chronologique), **nos objectifs**, **membres du bureau** (photo, nom, fonction), **contact** (adresse, téléphone, e-mail, permanence) ;
   - **documents de la mutuelle** : une carte par document public (titre, description, bouton « Télécharger » avec le type et la taille), avant le contact ; la section et le lien « Documents » du menu n'apparaissent que s'il y a au moins un document public (voir 5.11) ;
   - boutons « Demander mon adhésion » (en haut et dans l'encadré « Vous souhaitez adhérer ? ») ; le gestionnaire valide, puis l'adhérent reçoit son matricule.

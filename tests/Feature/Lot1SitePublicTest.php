@@ -38,6 +38,25 @@ class Lot1SitePublicTest extends TestCase
             ->assertDontSee('Adhérent fictif', false); // aucune donnée d'adhérent sur le site public
     }
 
+    public function test_logo_slogan_et_chiffres_cles_illustres(): void
+    {
+        $page = $this->get('/')->assertOk()
+            ->assertSee('img/logo.png', false)
+            ->assertSee('img/logo-petit.png', false)
+            ->assertSee('favicon.ico', false)
+            ->assertSee('Ensemble, allons plus loin.');
+
+        // Chaque chiffre clé a son icône et sa couleur.
+        $this->assertSame(4, substr_count($page->getContent(), '<span class="ico"><svg'));
+        foreach (['bleu', 'turquoise', 'rouge', 'orange'] as $couleur) {
+            $page->assertSee('class="stat stat--icone stat--'.$couleur.'"', false);
+        }
+
+        foreach (['img/logo.png', 'img/logo-petit.png', 'img/icone-180.png', 'favicon.ico'] as $fichier) {
+            $this->assertGreaterThan(0, filesize(public_path($fichier)), $fichier);
+        }
+    }
+
     public function test_demande_envoyee_avec_reference(): void
     {
         $this->get('/adhesion')->assertOk()->assertSee('Question anti-robot');

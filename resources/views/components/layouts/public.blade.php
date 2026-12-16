@@ -33,7 +33,7 @@
     </main>
     <footer class="footer">
         <div class="container">
-            <span>© {{ now()->year }} {{ config('mcsd.nom') }}</span>
+            <span>© {{ now()->year }} {{ config('mcsd.nom') }} — <em class="slogan">{{ config('mcsd.slogan') }}</em></span>
             <span>
                 @if(Route::has('donnees')) <a href="{{ route('donnees') }}">Données personnelles</a> · @endif
                 <a href="{{ Route::has('connexion') ? route('connexion') : '#' }}">Espace membre</a>
