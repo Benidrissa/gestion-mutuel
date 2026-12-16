@@ -81,6 +81,8 @@ ul.controle li::before { content: ""; position: absolute; left: 0; top: 0.6mm; w
 .couverture { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; padding: 8mm 4mm 0; }
 .couverture .marque { display: flex; align-items: center; gap: 4mm; font-family: Manrope, sans-serif; font-weight: 700; font-size: 15pt; color: var(--vert-fonce); }
 .couverture .marque small { display: block; font-family: Inter, sans-serif; font-weight: 400; font-size: 9.5pt; color: var(--texte-2); }
+.couverture .marque img { height: 22mm; width: auto; }
+.couverture .marque em { display: block; margin-top: 1mm; font-size: 11pt; font-weight: 600; color: #002060; }
 .couverture .bloc { border-left: 2.2mm solid var(--vert); padding-left: 8mm; }
 .couverture h1 { break-before: avoid; border: 0; font-size: 34pt; margin: 0 0 5mm; padding: 0; }
 .couverture .sous-titre { font-size: 15pt; color: var(--texte-2); margin: 0 0 10mm; line-height: 1.35; }
@@ -116,8 +118,8 @@ body.mode-corps .couverture { display: none; }
 <!-- ====================================================================== COUVERTURE -->
 <section class="couverture">
   <div class="marque">
-    <svg width="46" height="46" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#1F5D4C"></rect><path d="M18 8v20M11 15h14" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"></path></svg>
-    <div>MCSD<small>Mutuelle Chrétienne et Solidarité et de Développement</small></div>
+    <img src="../../public/img/logo.png" alt="">
+    <div>MCSD<small>Mutuelle Chrétienne de Solidarité et de Développement</small><em>Ensemble, allons plus loin.</em></div>
   </div>
   <div class="bloc">
     <h1>Manuel de prise en main</h1>
@@ -125,7 +127,7 @@ body.mode-corps .couverture { display: none; }
     <div class="roles"><span>Administrateur principal</span><span>Gestionnaire</span></div>
   </div>
   <div class="pied">
-    <div><strong>mutuellemcsd.org</strong><br>Version 1.3 — décembre 2026</div>
+    <div><strong>mutuellemcsd.org</strong><br>Version 1.4 — décembre 2026</div>
     <div style="text-align:right">Les écrans reproduits dans ce manuel<br>montrent uniquement des données fictives.</div>
   </div>
 </section>
