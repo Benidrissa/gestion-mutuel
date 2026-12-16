@@ -27,12 +27,11 @@
     <section class="pubsection" aria-labelledby="chiffres">
         <div class="container">
             <h2 id="chiffres">Nos actions en chiffres</h2>
-            <p class="muted small">Calculés automatiquement à partir de la base de données.</p>
+            <p class="muted small">{{ $chiffres['saisis'] === [] ? 'Calculés automatiquement à partir de la base de données.' : 'Tenus à jour par la mutuelle.' }}</p>
             <div class="stats">
-                <x-stat lib="Personnes déclarées" :val="nombre($chiffres['personnes'])" />
-                <x-stat lib="Adhérents principaux" :val="nombre($chiffres['adherents'])" />
-                <x-stat lib="Cas de deuil assistés" :val="nombre($chiffres['cas_assistes'])" />
-                <x-stat lib="Montant total décaissé" :val="fcfa($chiffres['montant_decaisse'])" />
+                @foreach(\App\Services\ChiffresCles::LIBELLES as $cle => $libelle)
+                    <x-stat :lib="$libelle" :val="\App\Services\ChiffresCles::formater($cle, $chiffres['valeurs'][$cle])" />
+                @endforeach
             </div>
         </div>
     </section>

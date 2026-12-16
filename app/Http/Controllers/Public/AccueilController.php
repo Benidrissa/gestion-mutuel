@@ -25,7 +25,7 @@ class AccueilController extends Controller
             'forfait' => $p->entier(Parametre::ForfaitFamille),
             'carence' => $p->entier(Parametre::DureeCarenceMois),
             'appui' => $p->entier(Parametre::MontantAppui),
-            'chiffres' => $chiffres->calculer(),
+            'chiffres' => $chiffres->afficher(),
             'accroche' => ContenuSite::texte('accroche'),
             'histoire' => ContenuSite::lignes('histoire'),
             'objectifs' => ContenuSite::lignes('objectifs'),

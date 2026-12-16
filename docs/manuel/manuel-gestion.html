@@ -145,7 +145,7 @@ body.mode-corps .couverture { display: none; }
 <h2 id="s1-1"><span class="num">1.1</span>Le site en trois espaces</h2>
 <table>
   <tr><th>Espace</th><th>Pour qui</th><th>Ce qu’on y fait</th></tr>
-  <tr><td><strong>Site public</strong><br><span class="lecture">mutuellemcsd.org</span></td><td>Tout le monde, sans compte</td><td>Présentation de la mutuelle, chiffres clés calculés automatiquement, contact, documents à télécharger, <strong>demande d’adhésion en ligne</strong>.</td></tr>
+  <tr><td><strong>Site public</strong><br><span class="lecture">mutuellemcsd.org</span></td><td>Tout le monde, sans compte</td><td>Présentation de la mutuelle, chiffres clés (calculés automatiquement ou saisis par l’administrateur), contact, documents à télécharger, <strong>demande d’adhésion en ligne</strong>.</td></tr>
   <tr><td><strong>Espace adhérent</strong></td><td>Chaque adhérent principal</td><td>Consultation seule : personnes déclarées, cotisations, solde, messages, documents de la mutuelle. L’adhérent peut seulement changer son code PIN.</td></tr>
   <tr><td><strong>Espace de gestion</strong></td><td>Administrateur principal, gestionnaires, consultation (trésorier)</td><td>Tout ce qui se saisit ou se règle : adhésions, paiements, décès, appels, messages, paramètres.</td></tr>
 </table>
@@ -307,7 +307,7 @@ body.mode-corps .couverture { display: none; }
 <div class="encadre attention"><span class="titre">Votre propre compte</span>Vous ne pouvez pas réinitialiser votre propre double vérification : gardez précieusement vos codes de secours.</div>
 
 <h2 id="s3-4"><span class="num">3.4</span>Les textes du site public</h2>
-<p>Les chiffres clés du site public (adhérents, personnes déclarées, cas de deuil assistés, montant versé) se calculent seuls. Les textes, eux, se saisissent dans <span class="chemin">Paramètres → Contenu du site public</span>. Cliquez sur le titre d’un texte pour l’ouvrir, modifiez-le, puis <span class="bouton">Enregistrer</span> : le site public est mis à jour aussitôt.</p>
+<p>Les textes du site public se saisissent dans <span class="chemin">Paramètres → Contenu du site public</span>. Cliquez sur le titre d’un texte pour l’ouvrir, modifiez-le, puis <span class="bouton">Enregistrer</span> : le site public est mis à jour aussitôt.</p>
 <figure><img src="captures/a-textes.jpg" alt=""><figcaption>Les textes du site public.</figcaption></figure>
 <table>
   <tr><th style="width:28%">Texte</th><th>Contenu et forme</th></tr>
@@ -320,6 +320,14 @@ body.mode-corps .couverture { display: none; }
 </table>
 <figure><img src="captures/a-texte-histoire.jpg" alt=""><figcaption>« Notre histoire » : une ligne par étape.</figcaption></figure>
 <div class="encadre astuce"><span class="titre">Des montants toujours justes</span>Dans les textes, écrivez <code>{appui}</code>, <code>{frais_par_personne}</code>, <code>{forfait_famille}</code>, <code>{carence}</code> ou <code>{delai}</code> plutôt que le chiffre : le site les remplace par la valeur en vigueur, et le texte reste juste si un paramètre change.</div>
+<h3>Les chiffres clés</h3>
+<p>Les quatre chiffres de « Nos actions en chiffres » (personnes déclarées, adhérents principaux, cas de deuil assistés, montant total décaissé) se calculent seuls à partir de la base. Si un chiffre ne reflète pas la réalité, par exemple parce que les deuils assistés avant l’ouverture du site n’ont pas été saisis, ouvrez <span class="bouton">Chiffres clés « Nos actions en chiffres »</span> dans <span class="chemin">Paramètres → Contenu du site public</span> :</p>
+<ol>
+  <li>pour ce chiffre, choisissez <strong>Valeur saisie</strong> dans « Valeur affichée » et tapez le nombre à afficher (sans virgule ; pour le montant, en francs) ;</li>
+  <li>laissez les autres sur <strong>Calcul automatique</strong> : la liste rappelle la valeur calculée ;</li>
+  <li>cliquez sur <span class="bouton">Enregistrer les chiffres clés</span>.</li>
+</ol>
+<p>Une valeur saisie ne bouge plus : pensez à la mettre à jour. Pour revenir au calcul, choisissez de nouveau <strong>Calcul automatique</strong> et enregistrez. Chaque changement est inscrit au journal.</p>
 <h3>Les membres du bureau</h3>
 <p>Dans <span class="bouton">Membres du bureau</span>, ajoutez chaque membre (nom et fonction) ou masquez-le. La section n’apparaît sur le site public que si le paramètre « Afficher les membres du bureau sur le site public » vaut « Oui ».</p>
 <figure><img src="captures/a-bureau.jpg" alt=""><figcaption>Membres du bureau (noms fictifs).</figcaption></figure>

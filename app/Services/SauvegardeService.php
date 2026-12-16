@@ -20,7 +20,7 @@ class SauvegardeService
 {
     /** Tables métier, dans l'ordre de restauration. */
     public const TABLES = [
-        'users', 'settings', 'site_contents', 'board_members', 'documents', 'sequences', 'automatic_message_settings',
+        'users', 'settings', 'site_contents', 'board_members', 'documents', 'key_figures', 'sequences', 'automatic_message_settings',
         'membership_requests', 'adherents', 'adherent_status_history', 'phones', 'persons', 'beneficiaries',
         'deaths', 'calls', 'payments', 'ledger_entries', 'allocations', 'call_lines',
         'messages', 'message_recipients', 'email_queue', 'recovery_codes', 'pin_reset_tokens', 'activation_tokens', 'audit_log',

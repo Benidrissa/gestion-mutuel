@@ -51,7 +51,7 @@ Règle d'affectation proposée pour un paiement : il règle d'abord les arriér�
 - **Rôle** : tout visiteur, sans connexion.
 - **Contenu** :
   - présentation de la mutuelle et « Comment fonctionne la mutuelle » (adhésion, carence, solidarité), avec les valeurs des paramètres en vigueur ;
-  - **chiffres clés calculés automatiquement** : personnes déclarées, adhérents principaux, cas de deuil assistés, montant total décaissé ;
+  - **chiffres clés calculés automatiquement** : personnes déclarées, adhérents principaux, cas de deuil assistés, montant total décaissé ; l'administrateur peut saisir la valeur de l'un ou l'autre (voir 5.9). Sous le titre : « Calculés automatiquement à partir de la base de données. », ou « Tenus à jour par la mutuelle. » dès qu'un chiffre est saisi ;
   - **notre histoire** (frise chronologique), **nos objectifs**, **membres du bureau** (photo, nom, fonction), **contact** (adresse, téléphone, e-mail, permanence) ;
   - **documents de la mutuelle** : une carte par document public (titre, description, bouton « Télécharger » avec le type et la taille), avant le contact ; la section et le lien « Documents » du menu n'apparaissent que s'il y a au moins un document public (voir 5.11) ;
   - boutons « Demander mon adhésion » (en haut et dans l'encadré « Vous souhaitez adhérer ? ») ; le gestionnaire valide, puis l'adhérent reçoit son matricule.
@@ -190,6 +190,7 @@ Fiche d'adhésion en 6 sections, remplie avec l'adhérent ou reprise d'une deman
 - Comptes de gestion et rôles : administrateur principal, gestionnaire, consultation (proposition) ; état de la double vérification de chacun ; réinitialisation du code PIN et de la double vérification par l'administrateur.
 - **Sécurité des accès** : longueur minimale du code PIN (4), codes interdits, essais avant blocage (5, puis 15 minutes), déblocage par l'administrateur après 3 blocages, durée du lien (30 minutes) et du code provisoire (48 heures), double vérification obligatoire pour la gestion, envoi des e-mails par la messagerie de l'hébergement, limite des demandes en ligne (3 par numéro et par jour), confirmation des numéros tous les 12 mois.
 - Contenu du site public : historique, objectifs, bureau, coordonnées.
+- Chiffres clés « Nos actions en chiffres » (dans Contenu du site public) : pour chacun des quatre chiffres, une liste « Valeur affichée » (« Calcul automatique : *valeur calculée* » ou « Valeur saisie ») et un champ « Nombre à afficher » (« Montant à afficher (F) » pour le montant), lu seulement si « Valeur saisie » est choisi ; un seul bouton « Enregistrer les chiffres clés ». Chaque changement passe au journal (`chiffres.modifies`, avant et après).
 
 ### 5.10 Reprise des données (`GestionReprise`) — gestionnaire
 Écran ajouté après la maquette (P22), dans le même style ; accès par le menu et par le bouton « Importer (Excel) » de la liste des adhérents.

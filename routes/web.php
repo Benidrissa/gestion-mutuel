@@ -134,6 +134,7 @@ Route::middleware(['auth', 'role:gestion', 'pin.definitif', 'totp'])->prefix('ge
         Route::post('/parametres/comptes/{compte}/debloquer', [Gestion\ParametreController::class, 'debloquer'])->name('parametres.comptes.debloquer');
         Route::post('/parametres/comptes/{compte}/actif', [Gestion\ParametreController::class, 'basculerActif'])->name('parametres.comptes.actif');
         Route::post('/parametres/textes/{texte}', [Gestion\ParametreController::class, 'contenu'])->name('parametres.textes');
+        Route::post('/parametres/chiffres', [Gestion\ParametreController::class, 'chiffres'])->name('parametres.chiffres');
         Route::post('/parametres/bureau', [Gestion\ParametreController::class, 'ajouterMembreBureau'])->name('parametres.bureau.store');
         Route::post('/parametres/bureau/{membre}', [Gestion\ParametreController::class, 'basculerMembreBureau'])->name('parametres.bureau.basculer');
         // Documents à télécharger (statuts, règlement intérieur…) : site public ou espace adhérent.
