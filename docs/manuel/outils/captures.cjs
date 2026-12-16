@@ -172,6 +172,18 @@ async function premiereConnexion(page, login, nouveau, prefixe) {
   for (let i = 0; i < Math.min(await groupes.count(), 4); i++) await photo(page, 'a-parametres-groupe-' + (i + 1), groupes.nth(i));
   await photo(page, 'a-comptes', section(page, 'Comptes de gestion et rôles'));
   await photo(page, 'a-textes', section(page, 'Contenu du site public'));
+  // Chiffres clés : deux valeurs saisies pour la capture, puis retour au calcul automatique
+  const chiffres = page.locator('details', { has: page.locator('summary', { hasText: 'Nos actions en chiffres' }) });
+  if (await chiffres.count()) {
+    await chiffres.locator('summary').click();
+    await chiffres.locator('#mode-cas_assistes').selectOption('saisie'); await chiffres.locator('#valeur-cas_assistes').fill('12');
+    await chiffres.locator('#mode-montant_decaisse').selectOption('saisie'); await chiffres.locator('#valeur-montant_decaisse').fill('6000000');
+    await chiffres.getByRole('button', { name: 'Enregistrer les chiffres clés' }).click(); await page.waitForLoadState('networkidle');
+    await chiffres.locator('summary').click();
+    await photo(page, 'a-chiffres-cles', chiffres);
+    await chiffres.locator('#mode-cas_assistes').selectOption('auto'); await chiffres.locator('#mode-montant_decaisse').selectOption('auto');
+    await chiffres.getByRole('button', { name: 'Enregistrer les chiffres clés' }).click(); await page.waitForLoadState('networkidle');
+  }
   const sauvegardes = page.locator('section.card', { has: page.getByRole('button', { name: 'Faire une sauvegarde maintenant' }) });
   await photo(page, 'a-sauvegardes', sauvegardes);
   // Création d'un compte : code provisoire affiché une seule fois

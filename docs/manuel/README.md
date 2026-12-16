@@ -15,7 +15,9 @@ scripts/dev php artisan mcsd:acces-demo > /tmp/acces-demo.txt
 docker run -d --rm --name mcsd-manuel -p 127.0.0.1:8123:8000 --user "$(id -u):$(id -g)" -e HOME=/tmp \
   -v "$PWD:/app" -w /app mcsd-php-dev:8.3 php artisan serve --host=0.0.0.0 --port=8000
 
-# 2. Captures (Playwright installé à part : npm install playwright, dans un dossier d'outils)
+# 2. Captures (Playwright installé à part : npm install playwright, dans un dossier d'outils).
+#    LANG=fr_FR.UTF-8 : sans elle, Chromium affiche les champs date au format américain (12/16/2026).
+export LANG=fr_FR.UTF-8
 NODE_PATH=<outils>/node_modules node docs/manuel/outils/captures.cjs /tmp/acces-demo.txt /tmp/manuel
 scripts/dev php artisan mcsd:acces-demo > /tmp/acces-demo.txt
 NODE_PATH=<outils>/node_modules node docs/manuel/outils/complement.cjs /tmp/acces-demo.txt /tmp/manuel
