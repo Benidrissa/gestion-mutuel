@@ -95,7 +95,7 @@ class Lot9MiseEnLigneTest extends TestCase
             ."MCSD-0042;Enfant fictif A1;enfant;;03/09/2012;M;10/01/2019\nMCSD-0042;Mère fictive;autre;Mère;;;15/06/2021\n");
 
         $this->artisan('mcsd:importer', ['type' => 'adherents', 'fichier' => "{$dossier}/mauvais.csv"])
-            ->expectsOutputToContain('Ligne 2 : téléphone manquant ou non valable.')->assertExitCode(1);
+            ->expectsOutputToContain('Ligne 2 : téléphone « 12 » non valable (ex. 07 00 00 00 42).')->assertExitCode(1);
         $this->artisan('mcsd:importer', ['type' => 'adherents', 'fichier' => "{$dossier}/adherents.csv", '--essai' => true])->assertExitCode(0);
         $this->assertSame(0, Adherent::count());
 
