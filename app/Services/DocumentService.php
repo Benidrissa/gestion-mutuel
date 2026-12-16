@@ -19,6 +19,9 @@ class DocumentService
 {
     public const DOSSIER = 'documents';
 
+    /** Taille maximale d'un document (statuts scannés…). Le PHP du serveur doit accepter un peu plus (32 Mo). */
+    public const TAILLE_MAX_MO = 16;
+
     /** @param  array{title: string, description?: ?string, visibility: string}  $champs */
     public function ajouter(array $champs, UploadedFile $fichier, User $par): Document
     {

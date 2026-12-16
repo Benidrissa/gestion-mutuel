@@ -36,7 +36,7 @@ Contrôle de `06-securite.md`, section par section, au 15/12/2026. « Test » re
 | **6.6 Données personnelles** | | |
 | Collecte limitée ; numéros masqués dans l'espace adhérent | `tel_masque()` | `Lot7…::test_numeros_en_partie_masques` |
 | Justificatifs hors du dossier public, servis à la gestion seulement | `storage/app/private/justificatifs`, route de gestion journalisée | `Lot5…::test_declaration…justificatif_prive` |
-| Documents à télécharger servis selon leur visibilité | `storage/app/private/documents`, routes publique, adhérent et administrateur ; PDF, JPG, PNG, 5 Mo | `DocumentsTest` |
+| Documents à télécharger servis selon leur visibilité | `storage/app/private/documents`, routes publique, adhérent et administrateur ; PDF, JPG, PNG, 16 Mo | `DocumentsTest` |
 | Journal des saisies et consultations sensibles (fiche, export) | Trait `Journalise`, `adherent.consulte`, `export.adherents`, `sauvegarde.telechargee` | `JournalTest`, `Lot3…::test_export…` |
 | Exports réservés à l'administrateur et journalisés | Politique `export` | `Lot3…` |
 | Sauvegardes dans un espace non public | `storage/app/private/sauvegardes`, téléchargement administrateur journalisé | `Lot9…` |

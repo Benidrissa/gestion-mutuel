@@ -146,8 +146,12 @@ class DocumentsTest extends TestCase
 
         $this->post('/gestion/documents', ['title' => 'Statuts', 'visibility' => 'public', 'fichier' => UploadedFile::fake()->create('statuts.docx', 30, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')])
             ->assertSessionHasErrors(['fichier' => 'Le document doit être un PDF ou une image (JPG, PNG). Depuis Word : Fichier → Enregistrer sous → PDF.']);
-        $this->post('/gestion/documents', ['title' => 'Statuts', 'visibility' => 'public', 'fichier' => UploadedFile::fake()->create('statuts.pdf', 6000, 'application/pdf')])
-            ->assertSessionHasErrors('fichier');
+        $this->post('/gestion/documents', ['title' => 'Statuts', 'visibility' => 'public', 'fichier' => UploadedFile::fake()->create('statuts.pdf', 16 * 1024 + 1, 'application/pdf')])
+            ->assertSessionHasErrors(['fichier' => 'Le document ne doit pas dépasser 16 Mo : enregistrez-le en PDF compressé, ou scannez-le en noir et blanc.']);
+        // Fichier refusé par PHP lui-même (limite du serveur) : le message dit pourquoi, au lieu de « Réessayez ».
+        $refuseParPhp = new UploadedFile(UploadedFile::fake()->create('scan.pdf', 10)->getPathname(), 'scan.pdf', 'application/pdf', UPLOAD_ERR_INI_SIZE, true);
+        $this->post('/gestion/documents', ['title' => 'Statuts', 'visibility' => 'public', 'fichier' => $refuseParPhp])
+            ->assertSessionHasErrors(['fichier' => "Le document n'a pas pu être envoyé : il dépasse sans doute 16 Mo. Enregistrez-le en PDF compressé, puis réessayez."]);
         $this->post('/gestion/documents', ['title' => 'Statuts', 'visibility' => 'public'])
             ->assertSessionHasErrors(['fichier' => 'Choisissez le fichier à mettre en ligne.']);
         $this->post('/gestion/documents', ['title' => '', 'visibility' => 'tous', 'fichier' => UploadedFile::fake()->create('statuts.pdf', 10, 'application/pdf')])
@@ -159,7 +163,18 @@ class DocumentsTest extends TestCase
         // Au-delà de la limite d'envoi du serveur (post_max_size), une page qui dit quoi faire.
         $this->get('/gestion/documents');
         $this->withServerVariables(['CONTENT_LENGTH' => (string) (1024 ** 3)])->post('/gestion/documents')
-            ->assertStatus(413)->assertSee('Fichier trop lourd')->assertSee('5 Mo au plus');
+            ->assertStatus(413)->assertSee('Fichier trop lourd')->assertSee('la taille maximale est indiquée sous le champ');
+    }
+
+    public function test_un_scan_de_15_mo_est_accepte_limite_16_mo(): void
+    {
+        $this->enGestion($this->admin());
+        $this->get('/gestion/documents')->assertSee('16 Mo au plus');
+
+        $document = $this->deposer('Statuts scannés', VisibiliteDocument::Public, UploadedFile::fake()->create('statuts-scan.pdf', 15 * 1024, 'application/pdf'));
+
+        $this->assertSame(15 * 1024 * 1024, $document->file_size);
+        $this->assertSame("15,0\u{00A0}Mo", $document->taille());
     }
 
     public function test_seul_l_administrateur_gere_les_documents(): void
