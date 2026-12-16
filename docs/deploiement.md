@@ -4,6 +4,8 @@ Ce guide s'adresse à la personne qui installe le site de la MCSD sur l'héberge
 
 > **Rien ne se met en production sans l'accord écrit du porteur du projet.** Pour un essai, utilisez un sous-domaine (par exemple `essai.votre-domaine`) et uniquement des données fictives.
 
+> **Hébergement de la MCSD (o2switch, `mutuellemcsd.org`)** : les étapes 0, 2, 4, 5, 7 et 9 sont déjà faites, et le script `deploy/o2switch/publier` fait les étapes 1, 3, 6 (sauf la création de l'administrateur) et 8. Voir `deploy/o2switch/README.md`.
+
 ---
 
 ## 0. Ce qu'il faut avant de commencer
@@ -99,7 +101,7 @@ Dans « Terminal » (ou en SSH), placez-vous dans le dossier :
 cd ~/mcsd
 php artisan key:generate --force       # une seule fois : crée la clé APP_KEY
 php artisan migrate --force            # crée les tables et les paramètres initiaux
-php artisan mcsd:create-admin          # crée le compte de l'administrateur principal
+php artisan mcsd:create-admin --code-provisoire   # crée l'administrateur principal (code provisoire à lui remettre)
 php artisan config:cache && php artisan route:cache && php artisan view:cache
 ```
 

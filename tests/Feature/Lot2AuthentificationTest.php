@@ -266,4 +266,19 @@ class Lot2AuthentificationTest extends TestCase
         $this->assertFalse($admin->totpActive(), 'double vérification à activer à la première connexion');
         $this->connecter('admin', '258036')->assertRedirect(route('totp'));
     }
+
+    public function test_commande_creation_de_l_administrateur_avec_un_code_provisoire(): void
+    {
+        $this->artisan('mcsd:create-admin', ['--nom' => 'Admin Fictif', '--identifiant' => 'admin-fictif', '--email' => 'Admin@Exemple.com', '--code-provisoire' => true])
+            ->expectsOutputToContain('Code provisoire, valable 48 heures')
+            ->assertExitCode(0);
+
+        $admin = User::where('login', 'admin-fictif')->firstOrFail();
+        $this->assertTrue($admin->estAdmin());
+        $this->assertTrue($admin->pin_temporary, 'code à changer à la première connexion');
+        $this->assertSame('admin@exemple.com', $admin->email);
+        $this->assertTrue($admin->pin_expires_at->between(now()->addHours(47), now()->addHours(49)));
+        $this->assertDatabaseHas('audit_log', ['action' => 'user.created']);
+        $this->assertFalse($admin->totpActive());
+    }
 }

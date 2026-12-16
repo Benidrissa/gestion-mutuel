@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Manuel de prise en main — Espace de gestion MCSD</title>
+<style>
+@font-face { font-family: Inter; src: url('../../public/fonts/inter-latin.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: Manrope; src: url('../../public/fonts/manrope-latin.woff2') format('woff2'); font-weight: 200 800; }
+:root {
+  --vert: #1F5D4C; --vert-fonce: #143F34; --vert-clair: #E5EFEA;
+  --alerte: #9E3324; --alerte-clair: #FBE9E5;
+  --orange: #7A4A00; --orange-clair: #FBF1DE; --orange-bord: #EBD3A6;
+  --bleu: #1F4E8C; --bleu-clair: #E8EEF8;
+  --texte: #1B1F1D; --texte-2: #5A625E; --fond: #F6F5F1; --bord: #E2E0D8;
+}
+@page { size: A4; margin: 17mm 17mm 19mm 17mm; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: Inter, system-ui, sans-serif; font-size: 10.3pt; line-height: 1.5; color: var(--texte); }
+h1, h2, h3 { font-family: Manrope, Inter, sans-serif; color: var(--texte); line-height: 1.2; }
+h1 { font-size: 22pt; margin: 0 0 4mm; break-before: page; padding-bottom: 3mm; border-bottom: 2px solid var(--vert); }
+h1 .num { color: var(--vert); margin-right: 3mm; }
+h2 { font-size: 13.5pt; margin: 7mm 0 2.5mm; break-after: avoid; }
+h2 .num { color: var(--vert); margin-right: 2mm; }
+h3 { font-size: 11pt; margin: 5mm 0 1.5mm; break-after: avoid; }
+p { margin: 0 0 2.5mm; }
+.chapeau { font-size: 11pt; color: var(--texte-2); margin-bottom: 5mm; }
+a { color: var(--vert); }
+strong { font-weight: 650; }
+.bouton { display: inline-block; font-weight: 600; color: var(--vert-fonce); background: var(--vert-clair); border-radius: 3px; padding: 0 1.4mm; white-space: nowrap; }
+.chemin { font-weight: 600; color: var(--vert-fonce); }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 9pt; background: var(--fond); padding: 0 1mm; border-radius: 2px; }
+
+/* Étapes numérotées */
+ol.etapes { list-style: none; counter-reset: e; padding: 0; margin: 2mm 0 3mm; }
+ol.etapes > li { counter-increment: e; position: relative; padding-left: 9mm; margin-bottom: 2mm; break-inside: avoid; }
+ol.etapes > li::before { content: counter(e); position: absolute; left: 0; top: 0.2mm; width: 6mm; height: 6mm; border-radius: 50%; background: var(--vert); color: #fff; font-weight: 700; font-size: 8.5pt; display: flex; align-items: center; justify-content: center; }
+ul { padding-left: 5.5mm; margin: 1mm 0 3mm; }
+ul li { margin-bottom: 1mm; }
+
+/* Encadrés */
+.encadre { border-radius: 2.5mm; padding: 3mm 4mm; margin: 3mm 0 4mm; break-inside: avoid; }
+.encadre > :last-child { margin-bottom: 0; }
+.encadre .titre { font-weight: 700; display: block; margin-bottom: 1mm; }
+.info { background: var(--bleu-clair); color: #17396A; }
+.attention { background: var(--orange-clair); border: 1px solid var(--orange-bord); color: #5A3700; }
+.important { background: var(--alerte-clair); color: #6E2318; }
+.astuce { background: var(--vert-clair); color: var(--vert-fonce); }
+
+/* Tableaux */
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.6pt; break-inside: auto; }
+th, td { text-align: left; vertical-align: top; padding: 1.6mm 2.2mm; border-bottom: 1px solid var(--bord); }
+th { background: var(--fond); font-size: 8.6pt; text-transform: uppercase; letter-spacing: .03em; color: var(--texte-2); font-weight: 650; }
+tr { break-inside: avoid; }
+td.c, th.c { text-align: center; }
+.oui { color: var(--vert); font-weight: 700; }
+.non { color: #A9AEA9; }
+.lecture { color: var(--texte-2); font-size: 8.6pt; }
+
+/* Captures */
+figure { margin: 3mm 0 5mm; break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; max-height: 118mm; border: 1px solid var(--bord); border-radius: 2mm; box-shadow: 0 0.6mm 2mm rgba(0,0,0,.06); }
+figure.moyen img { max-width: 72%; }
+figure.petit img { max-width: 52%; }
+figure.haut img { max-height: 150mm; }
+figcaption { font-size: 8.6pt; color: var(--texte-2); margin-top: 1.5mm; }
+.duo { display: flex; gap: 6mm; align-items: flex-start; justify-content: center; margin: 3mm 0 5mm; break-inside: avoid; }
+.duo figure { flex: 1; margin: 0; }
+.duo figure img { max-height: 105mm; }
+.cote { display: flex; gap: 6mm; align-items: flex-start; break-inside: avoid; margin: 2mm 0 4mm; }
+.cote > .texte { flex: 1.15; }
+.cote > figure { flex: 1; margin: 0; }
+.cote > figure img { max-height: 120mm; }
+
+/* Liste de contrôle */
+ul.controle { list-style: none; padding: 0; }
+ul.controle li { padding-left: 8mm; position: relative; margin-bottom: 2mm; }
+ul.controle li::before { content: ""; position: absolute; left: 0; top: 0.6mm; width: 4.2mm; height: 4.2mm; border: 1.5px solid var(--vert); border-radius: 1mm; }
+
+/* Couverture */
+.couverture { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; padding: 8mm 4mm 0; }
+.couverture .marque { display: flex; align-items: center; gap: 4mm; font-family: Manrope, sans-serif; font-weight: 700; font-size: 15pt; color: var(--vert-fonce); }
+.couverture .marque small { display: block; font-family: Inter, sans-serif; font-weight: 400; font-size: 9.5pt; color: var(--texte-2); }
+.couverture .bloc { border-left: 2.2mm solid var(--vert); padding-left: 8mm; }
+.couverture h1 { break-before: avoid; border: 0; font-size: 34pt; margin: 0 0 5mm; padding: 0; }
+.couverture .sous-titre { font-size: 15pt; color: var(--texte-2); margin: 0 0 10mm; line-height: 1.35; }
+.couverture .roles { display: flex; gap: 4mm; }
+.couverture .roles span { background: var(--vert-clair); color: var(--vert-fonce); border-radius: 20mm; padding: 1.5mm 5mm; font-weight: 600; }
+.couverture .pied { border-top: 1px solid var(--bord); padding-top: 5mm; color: var(--texte-2); font-size: 9.5pt; display: flex; justify-content: space-between; align-items: flex-end; }
+.couverture .pied strong { color: var(--texte); font-size: 11pt; }
+
+/* Sommaire */
+.sommaire h1 { break-before: avoid; }
+.sommaire ol { list-style: none; padding: 0; margin: 0; }
+.sommaire > ol > li { margin: 3.5mm 0 1mm; }
+.sommaire > ol > li > .ligne { font-family: Manrope, sans-serif; font-weight: 700; font-size: 11.5pt; }
+.sommaire ol ol { margin: 1mm 0 0 8mm; }
+.sommaire ol ol li { margin: 0.8mm 0; font-size: 10pt; }
+.sommaire .ligne { display: flex; align-items: baseline; gap: 2mm; }
+.sommaire .ligne a { color: var(--texte); text-decoration: none; }
+.sommaire .ligne .points { flex: 1; border-bottom: 1px dotted #BDBAB0; transform: translateY(-1mm); }
+.sommaire .num { display: inline-block; min-width: 8mm; color: var(--vert); }
+.sommaire ol ol .num { min-width: 10mm; color: var(--texte-2); }
+.sommaire .ligne .p { min-width: 6mm; text-align: right; font-variant-numeric: tabular-nums; color: var(--texte-2); }
+
+.signature { margin-top: 8mm; border: 1px solid var(--bord); border-radius: 2.5mm; padding: 4mm 5mm; break-inside: avoid; }
+.signature .ligne-a-remplir { display: flex; gap: 3mm; margin-top: 4mm; }
+.signature .ligne-a-remplir span:last-child { flex: 1; border-bottom: 1px solid #9A9F9B; }
+
+body.mode-couverture .corps { display: none; }
+body.mode-corps .couverture { display: none; }
+</style>
+</head>
+<body>
+
+<!-- ====================================================================== COUVERTURE -->
+<section class="couverture">
+  <div class="marque">
+    <svg width="46" height="46" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#1F5D4C"></rect><path d="M18 8v20M11 15h14" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"></path></svg>
+    <div>MCSD<small>Mutuelle Chrétienne et Solidarité et de Développement</small></div>
+  </div>
+  <div class="bloc">
+    <h1>Manuel de prise en main</h1>
+    <p class="sous-titre">Espace de gestion du site de la mutuelle :<br>se connecter, régler, saisir, contrôler.</p>
+    <div class="roles"><span>Administrateur principal</span><span>Gestionnaire</span></div>
+  </div>
+  <div class="pied">
+    <div><strong>mutuellemcsd.org</strong><br>Version 1 — décembre 2026</div>
+    <div style="text-align:right">Les écrans reproduits dans ce manuel<br>montrent uniquement des données fictives.</div>
+  </div>
+</section>
+
+<div class="corps">
+
+<!-- ====================================================================== SOMMAIRE -->
+<section class="sommaire">
+  <h1>Sommaire</h1>
+  <ol id="sommaire"></ol>
+</section>
+
+<!-- ====================================================================== 1 -->
+<h1 id="ch1"><span class="num">1</span>Bienvenue</h1>
+<p class="chapeau">Ce manuel accompagne vos premiers pas dans l’espace de gestion du site de la mutuelle. Lisez d’abord les chapitres 1 et 2, communs à tous ; puis le chapitre de votre rôle : le 3 pour l’administrateur principal, le 4 pour le gestionnaire. Le chapitre 5 (fiche adhérent) vous concerne tous les deux.</p>
+
+<h2 id="s1-1"><span class="num">1.1</span>Le site en trois espaces</h2>
+<table>
+  <tr><th>Espace</th><th>Pour qui</th><th>Ce qu’on y fait</th></tr>
+  <tr><td><strong>Site public</strong><br><span class="lecture">mutuellemcsd.org</span></td><td>Tout le monde, sans compte</td><td>Présentation de la mutuelle, chiffres clés calculés automatiquement, contact, <strong>demande d’adhésion en ligne</strong>.</td></tr>
+  <tr><td><strong>Espace adhérent</strong></td><td>Chaque adhérent principal</td><td>Consultation seule : personnes déclarées, cotisations, solde, messages. L’adhérent peut seulement changer son code PIN.</td></tr>
+  <tr><td><strong>Espace de gestion</strong></td><td>Administrateur principal, gestionnaires, consultation (trésorier)</td><td>Tout ce qui se saisit ou se règle : adhésions, paiements, décès, appels, messages, paramètres.</td></tr>
+</table>
+<p>Il n’y a qu’une seule page de connexion, <strong>mutuellemcsd.org/connexion</strong> : le site dirige chacun vers son espace selon son compte.</p>
+<div class="encadre info"><span class="titre">Deux principes à garder en tête</span>
+  Seuls les comptes de gestion saisissent ou modifient des informations : l’adhérent ne fait que consulter.<br>
+  Une demande faite en ligne reste une demande : elle ne devient une adhésion, avec un matricule, qu’après validation par un gestionnaire.</div>
+
+<h2 id="s1-2"><span class="num">1.2</span>Qui fait quoi</h2>
+<table>
+  <tr><th>Tâche</th><th class="c">Administrateur</th><th class="c">Gestionnaire</th><th class="c">Consultation</th></tr>
+  <tr><td>Demandes en ligne, nouvelles adhésions</td><td class="c non">—</td><td class="c oui">oui</td><td class="c lecture">lecture</td></tr>
+  <tr><td>Paiements, reçus, annulations</td><td class="c non">—</td><td class="c oui">oui</td><td class="c lecture">lecture</td></tr>
+  <tr><td>Décès, appui, appels de contribution</td><td class="c non">—</td><td class="c oui">oui</td><td class="c lecture">lecture</td></tr>
+  <tr><td>Messages aux adhérents</td><td class="c non">—</td><td class="c oui">oui</td><td class="c lecture">lecture</td></tr>
+  <tr><td>Reprise des registres existants (Excel)</td><td class="c non">—</td><td class="c oui">oui</td><td class="c non">—</td></tr>
+  <tr><td>Fiche adhérent : téléphones, personnes, statut, ayant droit</td><td class="c oui">oui</td><td class="c oui">oui</td><td class="c lecture">lecture</td></tr>
+  <tr><td>Code provisoire et déblocage d’un adhérent</td><td class="c oui">oui</td><td class="c oui">oui</td><td class="c non">—</td></tr>
+  <tr><td>Paramètres : montants, délais, sécurité, e-mails</td><td class="c oui">oui</td><td class="c non">—</td><td class="c non">—</td></tr>
+  <tr><td>Comptes de gestion</td><td class="c oui">oui</td><td class="c non">—</td><td class="c non">—</td></tr>
+  <tr><td>Textes du site public</td><td class="c oui">oui</td><td class="c non">—</td><td class="c non">—</td></tr>
+  <tr><td>Journal des saisies, export Excel, sauvegardes</td><td class="c oui">oui</td><td class="c non">—</td><td class="c non">—</td></tr>
+</table>
+<p>L’administrateur n’a volontairement <strong>aucun accès aux opérations</strong> : s’il ouvre une de ces pages, le site affiche « Accès refusé ». Celui qui règle les montants n’encaisse pas l’argent, et celui qui encaisse ne règle pas les montants.</p>
+
+<h2 id="s1-3"><span class="num">1.3</span>Cinq règles d’or</h2>
+<ol class="etapes">
+  <li><strong>Votre code PIN et votre téléphone d’authentification sont personnels.</strong> Ne les prêtez jamais, même à un collègue. Personne à la mutuelle n’a besoin de les connaître.</li>
+  <li><strong>Toute saisie est inscrite au journal</strong>, à votre nom, avec la date, l’avant et l’après.</li>
+  <li><strong>Un paiement ne se supprime jamais.</strong> En cas d’erreur, on l’annule avec un motif, puis on saisit le bon.</li>
+  <li><strong>Un code provisoire se remet en main propre</strong>, ou par téléphone après vérification de l’identité ; jamais dans un groupe de discussion.</li>
+  <li><strong>Déconnectez-vous</strong> (<span class="bouton">Se déconnecter</span>, en haut à droite) avant de quitter un ordinateur partagé. Après 30 minutes sans activité, le site vous déconnecte de lui-même.</li>
+</ol>
+
+<!-- ====================================================================== 2 -->
+<h1 id="ch2"><span class="num">2</span>Se connecter</h1>
+<p class="chapeau">Les comptes de gestion sont protégés deux fois : par votre code PIN, et par un code à 6 chiffres calculé par une application de votre téléphone (la « double vérification »). C’est gratuit : aucun SMS n’est envoyé.</p>
+
+<h2 id="s2-1"><span class="num">2.1</span>Première connexion, pas à pas</h2>
+<p>Vous avez reçu en main propre votre <strong>identifiant</strong> et un <strong>code PIN provisoire</strong>, valable 48 heures. Prévoyez 10 minutes, votre téléphone et un papier.</p>
+<ol class="etapes">
+  <li>Ouvrez <strong>mutuellemcsd.org/connexion</strong>. Saisissez votre identifiant (ou votre adresse e-mail) et le code provisoire, puis <span class="bouton">Se connecter</span>.</li>
+  <li>Choisissez votre propre code PIN : <strong>au moins 6 chiffres</strong>, sans suite simple (0000, 1234…) ni date de naissance. Saisissez-le deux fois, puis <span class="bouton">Enregistrer</span>. Retenez-le : personne ne pourra vous le redonner.</li>
+</ol>
+<div class="duo">
+  <figure><img src="captures/c-connexion.jpg" alt=""><figcaption>La page de connexion.</figcaption></figure>
+  <figure><img src="captures/c-code-provisoire.jpg" alt=""><figcaption>Le code provisoire est remplacé par votre code PIN.</figcaption></figure>
+</div>
+<ol class="etapes" start="3" style="counter-reset: e 2">
+  <li>Sur votre téléphone, installez une <strong>application d’authentification gratuite</strong> depuis le Play Store ou l’App Store, par exemple <em>Google Authenticator</em>, <em>Microsoft Authenticator</em> ou <em>FreeOTP</em>.</li>
+  <li>Dans l’application, choisissez « Ajouter un compte », puis « Scanner un QR code », et visez le QR code affiché à l’écran. Si le scan ne marche pas, choisissez « Saisir une clé » et recopiez la clé affichée sous le QR code.</li>
+  <li>L’application affiche un code à 6 chiffres, qui change toutes les 30 secondes. Saisissez-le dans « Code affiché par l’application », puis <span class="bouton">Activer la double vérification</span>.</li>
+  <li>Le site affiche <strong>8 codes de secours</strong>. Recopiez-les sur papier et rangez ce papier en lieu sûr, <strong>hors du téléphone</strong>. Chacun ne sert qu’une fois et ils ne seront plus jamais affichés. Cliquez ensuite sur <span class="bouton">J’ai noté mes codes, continuer</span>.</li>
+</ol>
+<div class="duo">
+  <figure><img src="captures/c-activation.jpg" alt=""><figcaption>Activation de la double vérification (QR code et clé fictifs : ne les scannez pas).</figcaption></figure>
+  <figure><img src="captures/c-codes-secours.jpg" alt=""><figcaption>Les 8 codes de secours (exemple fictif).</figcaption></figure>
+</div>
+<p>C’est terminé : le gestionnaire arrive sur le <strong>tableau de bord</strong>, l’administrateur sur la <strong>liste des adhérents</strong>.</p>
+<div class="encadre attention"><span class="titre">Code provisoire expiré ?</span>Au-delà de 48 heures, le code provisoire ne fonctionne plus. Demandez-en un nouveau à l’administrateur.</div>
+
+<h2 id="s2-2"><span class="num">2.2</span>Les connexions suivantes</h2>
+<div class="cote">
+  <div class="texte">
+    <ol class="etapes">
+      <li>Saisissez votre identifiant et votre code PIN, puis <span class="bouton">Se connecter</span>.</li>
+      <li>Ouvrez l’application d’authentification sur votre téléphone et saisissez le code à 6 chiffres affiché pour la mutuelle, puis <span class="bouton">Vérifier</span>.</li>
+    </ol>
+    <div class="encadre astuce"><span class="titre">Code refusé ?</span>Attendez le code suivant (30 secondes) et recommencez. Vérifiez que l’heure du téléphone est réglée automatiquement : un téléphone qui n’est pas à l’heure donne des codes faux.</div>
+  </div>
+  <figure><img src="captures/c-double-verification.jpg" alt=""><figcaption>Le code à 6 chiffres, à chaque connexion.</figcaption></figure>
+</div>
+
+<h2 id="s2-3"><span class="num">2.3</span>Sur téléphone</h2>
+<div class="cote">
+  <div class="texte">
+    <p>Le site s’utilise aussi bien sur téléphone que sur ordinateur. Sur téléphone, le menu passe <strong>en bas de l’écran</strong> (pour le gestionnaire : Accueil, Adhérents, Demandes, Paiements), avec <span class="bouton">Plus</span> pour les autres rubriques.</p>
+    <p>Les tableaux deviennent des cartes, une par ligne, avec le nom de chaque information. Les formulaires tiennent sur une seule colonne.</p>
+    <p>Pour les longues saisies (nouvelle adhésion, reprise des registres), un ordinateur reste plus confortable.</p>
+  </div>
+  <figure><div class="duo" style="margin:0"><figure><img src="captures/m-tableau-de-bord.jpg" alt=""></figure><figure><img src="captures/m-plus.jpg" alt=""></figure></div><figcaption>Le tableau de bord sur téléphone, et le menu « Plus ».</figcaption></figure>
+</div>
+
+<h2 id="s2-4"><span class="num">2.4</span>Si vous êtes bloqué</h2>
+<table>
+  <tr><th style="width:34%">Situation</th><th>Que faire</th></tr>
+  <tr><td>Code PIN faux 5 fois de suite</td><td>L’accès est bloqué 15 minutes : attendez, puis réessayez. Après 3 blocages, seul l’administrateur peut débloquer le compte (<span class="chemin">Paramètres → Comptes de gestion → Débloquer</span>).</td></tr>
+  <tr><td>Code PIN oublié</td><td>Lien <span class="bouton">Code PIN oublié ?</span> de la page de connexion : un lien valable 30 minutes part vers l’adresse e-mail du compte. Sans e-mail, l’administrateur vous donne un nouveau code provisoire (<span class="chemin">Paramètres → Comptes de gestion → Code PIN</span>).</td></tr>
+  <tr><td>Téléphone perdu, changé ou réinitialisé</td><td>À l’écran de double vérification, ouvrez <span class="bouton">Téléphone perdu ou changé ?</span> et saisissez l’un de vos codes de secours. Demandez ensuite à l’administrateur de réinitialiser votre double vérification (<span class="chemin">Paramètres → Comptes de gestion → Double vérification</span>) : vous l’activerez à nouveau, avec le nouveau téléphone, à la connexion suivante.</td></tr>
+  <tr><td>L’administrateur a perdu son téléphone</td><td>Il utilise un code de secours. À défaut, la personne chargée de la maintenance du site réinitialise sa double vérification depuis le serveur (l’administrateur ne peut pas le faire pour lui-même).</td></tr>
+  <tr><td>Page « Accès refusé »</td><td>La rubrique ne relève pas de votre rôle (voir 1.2). Ce n’est pas une panne.</td></tr>
+  <tr><td>Déconnecté en pleine saisie</td><td>Plus de 30 minutes sans activité : reconnectez-vous. Ce qui n’avait pas été enregistré est perdu : enregistrez au fur et à mesure.</td></tr>
+</table>
+
+<!-- ====================================================================== 3 -->
+<h1 id="ch3"><span class="num">3</span>Administrateur principal</h1>
+<p class="chapeau">Votre menu : <strong>Adhérents</strong>, <strong>Paramètres</strong> et <strong>Journal des saisies</strong>. Vous réglez le fonctionnement du site, vous gérez les comptes et vous contrôlez ; les opérations (adhésions, paiements, décès, messages) sont faites par le gestionnaire.</p>
+<figure><img src="captures/a-adherents.jpg" alt=""><figcaption>L’administrateur arrive sur la liste des adhérents.</figcaption></figure>
+
+<h2 id="s3-1"><span class="num">3.1</span>La liste de la première semaine</h2>
+<p>Avant d’annoncer le site aux adhérents, faites ces six vérifications, dans l’ordre :</p>
+<ul class="controle">
+  <li><strong>Activer votre double vérification</strong> et ranger vos 8 codes de secours (chapitre 2).</li>
+  <li><strong>Vérifier les paramètres</strong> : montants, carence, délai (section 3.2 et aide-mémoire du chapitre 6).</li>
+  <li><strong>Créer les comptes</strong> des gestionnaires et du trésorier, et remettre à chacun son code provisoire en main propre (3.3).</li>
+  <li><strong>Remplacer tous les textes entre crochets</strong> du site public : adresse, téléphone, e-mail, permanence, histoire, objectifs, « Comment payer ? », données personnelles (3.4). Tant que ce n’est pas fait, les crochets sont visibles par le public.</li>
+  <li><strong>Faire une première sauvegarde et la télécharger</strong> (3.6).</li>
+  <li>Avec le gestionnaire, <strong>vérifier qu’un e-mail arrive bien</strong>, par exemple l’e-mail d’activation de la première adhésion qui a une adresse, et qu’il ne tombe pas dans le courrier indésirable.</li>
+</ul>
+
+<h2 id="s3-2"><span class="num">3.2</span>Les paramètres de la mutuelle</h2>
+<p>Tous les montants et délais sont des paramètres : aucun n’est écrit en dur dans le site. Ils sont dans <span class="chemin">Paramètres → Règles de la mutuelle</span>.</p>
+<figure class="haut"><img src="captures/a-parametres-groupe-1.jpg" alt=""><figcaption>Les règles de la mutuelle, avec leur valeur actuelle et leur date d’entrée en vigueur.</figcaption></figure>
+<h3>Changer une valeur</h3>
+<ol class="etapes">
+  <li>Cliquez sur <span class="bouton">Modifier</span> sur la ligne du paramètre.</li>
+  <li>Saisissez la nouvelle valeur et sa <strong>date d’effet</strong> (elle peut être dans le futur).</li>
+  <li>Cliquez sur <span class="bouton">Enregistrer</span>. L’ancienne valeur reste dans l’historique.</li>
+</ol>
+<figure><img src="captures/a-parametre-modifier.jpg" alt=""><figcaption>Nouvelle valeur et date d’effet.</figcaption></figure>
+<div class="encadre important"><span class="titre">Un changement n’est jamais rétroactif</span>Un nouveau montant ne s’applique qu’aux adhésions et aux appels créés à partir de sa date d’effet. Les sommes déjà dues ne changent pas. Ne modifiez une règle qu’après décision du bureau, conformément au règlement intérieur.</div>
+<p>Quelle date compte, pour chaque règle :</p>
+<table>
+  <tr><th>Paramètre</th><th>La valeur appliquée est celle en vigueur…</th></tr>
+  <tr><td>Frais initial par personne, forfait famille</td><td>à la date de déclaration de la personne</td></tr>
+  <tr><td>Période de carence</td><td>le jour où le frais initial est payé en totalité</td></tr>
+  <tr><td>Montant par position, délai de paiement</td><td>le jour du lancement de l’appel (le gestionnaire peut ajuster le montant de cet appel)</td></tr>
+  <tr><td>Appui en cas de décès</td><td>à la date du décès</td></tr>
+</table>
+<h3>Les autres groupes de paramètres</h3>
+<ul>
+  <li><strong>Sécurité des accès</strong> : longueur des codes PIN, blocage après erreurs, durée du code provisoire… Les valeurs de départ conviennent : ne les changez qu’en cas de besoin précis.</li>
+  <li><strong>Envoi des e-mails</strong> : <em>E-mails par lot</em> × <em>Lots par heure</em> donne le nombre d’e-mails envoyés par heure (25 × 4 = 100). L’hébergement autorise <strong>180 e-mails par heure pour tout le compte</strong>, webmail compris : ne dépassez pas 150 par heure.</li>
+  <li><strong>Site public</strong> : afficher ou non les membres du bureau (voir 3.4).</li>
+</ul>
+<figure><img src="captures/a-parametres-groupe-3.jpg" alt=""><figcaption>Envoi des e-mails : 25 par lot, 4 lots par heure.</figcaption></figure>
+
+<h2 id="s3-3"><span class="num">3.3</span>Les comptes de gestion</h2>
+<p>Dans <span class="chemin">Paramètres → Comptes de gestion et rôles</span>, vous voyez chaque compte, son rôle et l’état de sa double vérification.</p>
+<figure><img src="captures/a-comptes.jpg" alt=""><figcaption>Les comptes de gestion (exemple fictif).</figcaption></figure>
+<h3>Créer un compte</h3>
+<ol class="etapes">
+  <li>Cliquez sur <span class="bouton">+ Ajouter un compte de gestion</span>.</li>
+  <li>Saisissez le nom, l’identifiant (lettres, chiffres et tirets, sans espace : par exemple <code>awa</code> ou <code>k-traore</code>), l’e-mail (facultatif, mais il permet d’utiliser « Code PIN oublié ») et le rôle : <strong>Gestionnaire</strong> ou <strong>Consultation</strong>.</li>
+  <li>Cliquez sur <span class="bouton">Créer le compte</span>. Le <strong>code provisoire s’affiche une seule fois</strong> : notez-le et remettez-le en main propre avec l’identifiant. Il est valable 48 heures.</li>
+</ol>
+<figure><img src="captures/a-compte-formulaire.jpg" alt=""><figcaption>Le formulaire de création.</figcaption></figure>
+<figure><img src="captures/a-compte-code.jpg" alt=""><figcaption>Le code provisoire, affiché une seule fois (exemple fictif).</figcaption></figure>
+<h3>Les actions sur un compte</h3>
+<table>
+  <tr><th style="width:30%">Action</th><th>Quand l’utiliser</th></tr>
+  <tr><td><span class="bouton">Code PIN</span></td><td>La personne a oublié son code PIN : un nouveau code provisoire s’affiche, à lui remettre.</td></tr>
+  <tr><td><span class="bouton">Double vérification</span></td><td>La personne a perdu ou changé de téléphone : elle réactivera la double vérification à sa prochaine connexion.</td></tr>
+  <tr><td><span class="bouton">Débloquer</span></td><td>N’apparaît que pour un compte bloqué après plusieurs erreurs de code PIN.</td></tr>
+  <tr><td><span class="bouton">Désactiver</span></td><td>La personne quitte sa fonction : elle ne peut plus se connecter. Rien n’est effacé, son nom reste au journal.</td></tr>
+</table>
+<div class="encadre info"><span class="titre">Le rôle « Consultation »</span>Pour le trésorier ou un commissaire aux comptes : il lit les opérations et les fiches sans rien pouvoir modifier. La double vérification lui est aussi demandée.</div>
+<div class="encadre attention"><span class="titre">Votre propre compte</span>Vous ne pouvez pas réinitialiser votre propre double vérification : gardez précieusement vos codes de secours.</div>
+
+<h2 id="s3-4"><span class="num">3.4</span>Les textes du site public</h2>
+<p>Les chiffres clés du site public (adhérents, personnes déclarées, cas de deuil assistés, montant versé) se calculent seuls. Les textes, eux, se saisissent dans <span class="chemin">Paramètres → Contenu du site public</span>. Cliquez sur le titre d’un texte pour l’ouvrir, modifiez-le, puis <span class="bouton">Enregistrer</span> : le site public est mis à jour aussitôt.</p>
+<figure><img src="captures/a-textes.jpg" alt=""><figcaption>Les textes du site public.</figcaption></figure>
+<table>
+  <tr><th style="width:28%">Texte</th><th>Contenu et forme</th></tr>
+  <tr><td>Accroche</td><td>La phrase sous le titre de la page d’accueil.</td></tr>
+  <tr><td>Notre histoire</td><td>Une ligne par étape, sous la forme <code>Année | Titre | Texte</code>.</td></tr>
+  <tr><td>Nos objectifs</td><td>Une ligne par objectif, sous la forme <code>Titre | Texte</code>.</td></tr>
+  <tr><td>Adresse, Téléphone, E-mail, Permanence</td><td>Les coordonnées de la mutuelle. Pour l’e-mail, l’adresse du site : <strong>contact@mutuellemcsd.org</strong>.</td></tr>
+  <tr><td>Comment payer ?</td><td>Affiché dans l’espace de chaque adhérent : où et comment régler ses contributions.</td></tr>
+  <tr><td>Données personnelles</td><td>Quelles données sont collectées, pourquoi, qui y a accès, combien de temps, et comment demander une correction.</td></tr>
+</table>
+<figure><img src="captures/a-texte-histoire.jpg" alt=""><figcaption>« Notre histoire » : une ligne par étape.</figcaption></figure>
+<div class="encadre astuce"><span class="titre">Des montants toujours justes</span>Dans les textes, écrivez <code>{appui}</code>, <code>{frais_par_personne}</code>, <code>{forfait_famille}</code>, <code>{carence}</code> ou <code>{delai}</code> plutôt que le chiffre : le site les remplace par la valeur en vigueur, et le texte reste juste si un paramètre change.</div>
+<h3>Les membres du bureau</h3>
+<p>Dans <span class="bouton">Membres du bureau</span>, ajoutez chaque membre (nom et fonction) ou masquez-le. La section n’apparaît sur le site public que si le paramètre « Afficher les membres du bureau sur le site public » vaut « Oui ».</p>
+<figure><img src="captures/a-bureau.jpg" alt=""><figcaption>Membres du bureau (noms fictifs).</figcaption></figure>
+
+<h2 id="s3-5"><span class="num">3.5</span>Le journal des saisies</h2>
+<p>Le menu <span class="chemin">Journal des saisies</span> liste toute création, modification ou suppression faite par un compte de gestion : qui, quand, quoi, avec l’avant et l’après (<span class="bouton">Avant / après</span>). Filtrez par action (par exemple <code>paiement</code>) ou par compte avec « Saisi par ». Aucun code PIN ni secret n’y figure. C’est l’outil du contrôle, et la réponse à toute question « qui a fait ça ? ».</p>
+<figure><img src="captures/a-journal.jpg" alt="" style="max-height:82mm"><figcaption>Le journal des saisies.</figcaption></figure>
+
+<h2 id="s3-6"><span class="num">3.6</span>Export et sauvegardes</h2>
+<h3>Export Excel</h3>
+<p>Dans <span class="chemin">Adhérents</span>, le bouton <span class="bouton">Exporter (Excel)</span> télécharge la liste complète des adhérents. Ce fichier contient des données personnelles : ne le diffusez pas, rangez-le en lieu sûr et supprimez les copies inutiles.</p>
+<h3>Sauvegardes</h3>
+<p>Une sauvegarde de la base est faite <strong>automatiquement chaque nuit</strong>, et gardée 30 jours sur le serveur, dans un dossier non public. Dans <span class="chemin">Paramètres → Sauvegardes</span> :</p>
+<ul>
+  <li><span class="bouton">Faire une sauvegarde maintenant</span> avant une opération importante (reprise des registres, changement de règles) ;</li>
+  <li><strong>chaque semaine</strong>, téléchargez la dernière sauvegarde et rangez-la sur un support sûr (clé USB ou disque gardés sous clé). Ne l’envoyez jamais par e-mail ni par une messagerie.</li>
+</ul>
+<p>En cas de problème grave, la personne chargée de la maintenance du site peut restaurer une sauvegarde.</p>
+<figure><img src="captures/a-sauvegardes.jpg" alt="" style="max-height:30mm"><figcaption>Les sauvegardes.</figcaption></figure>
+
+<!-- ====================================================================== 4 -->
+<h1 id="ch4"><span class="num">4</span>Gestionnaire : le travail courant</h1>
+<p class="chapeau">Votre menu : Tableau de bord, Adhérents, Demandes en ligne, Paiements, Nouvelle adhésion, Décès et appels, Communications, Reprise des données. Vous êtes le seul à faire les opérations : chacune est inscrite au journal à votre nom.</p>
+
+<h2 id="s4-1"><span class="num">4.1</span>Le tableau de bord</h2>
+<figure><img src="captures/g-tableau-de-bord.jpg" alt=""><figcaption>Le tableau de bord du gestionnaire (données fictives).</figcaption></figure>
+<ul>
+  <li><strong>Quatre indicateurs</strong> : adhérents principaux (dont actifs), personnes déclarées, cas de deuil assistés et montant versé, arriérés cumulés.</li>
+  <li><strong>Appel en cours</strong> : montant collecté sur montant attendu, adhérents à jour et restants, date limite.</li>
+  <li><strong>À traiter</strong> : votre liste de travail. Chaque ligne ouvre la liste correspondante.</li>
+  <li><strong>Dernières opérations</strong>, avec l’auteur de chaque saisie, et deux raccourcis : <span class="bouton">Nouvelle adhésion</span> et <span class="bouton">Enregistrer un paiement</span>.</li>
+</ul>
+<table>
+  <tr><th style="width:44%">Ligne « À traiter »</th><th>Que faire</th></tr>
+  <tr><td>Demandes d’adhésion en ligne à examiner</td><td>Les traiter (4.2).</td></tr>
+  <tr><td>Numéros non confirmés depuis 12 mois</td><td>Confirmer le numéro au prochain passage de l’adhérent (5.3).</td></tr>
+  <tr><td>Adhésions en attente du frais initial</td><td>Encaisser le frais initial (4.4) : l’adhésion reste inactive tant qu’il n’est pas payé en totalité.</td></tr>
+  <tr><td>Carences qui se terminent</td><td>Rien : le passage à « actif » est automatique.</td></tr>
+  <tr><td>Adhérents en arriérés ; adhérents n’ayant pas payé l’appel en cours</td><td>Relancer par un message (4.6) ou au téléphone.</td></tr>
+  <tr><td>Appui en attente de décision ; appui à verser</td><td>Décider, puis enregistrer le versement (4.5).</td></tr>
+</table>
+
+<h2 id="s4-2"><span class="num">4.2</span>Traiter une demande d’adhésion en ligne</h2>
+<p>Un visiteur qui remplit la demande en ligne reçoit une référence (DA-…). Sa demande attend votre examen dans <span class="chemin">Demandes en ligne</span>.</p>
+<figure><img src="captures/g-demandes.jpg" alt=""><figcaption>Les demandes en ligne, par statut.</figcaption></figure>
+<div class="cote">
+  <div class="texte">
+    <ol class="etapes">
+      <li>Filtre <span class="bouton">À traiter</span>, puis cliquez sur le nom du demandeur.</li>
+      <li>Lisez la demande : informations, personnes déclarées, ayant droit, frais initial estimé, et surtout le <strong>contrôle des doublons</strong> (même numéro, actuel ou ancien ; même nom et date de naissance).</li>
+      <li><strong>Appelez le demandeur</strong> au numéro indiqué : confirmez son identité et les liens familiaux, demandez un second numéro ou un e-mail, convenez du paiement du frais initial.</li>
+      <li>Cochez les vérifications faites, puis <span class="bouton">Enregistrer les vérifications</span>.</li>
+    </ol>
+  </div>
+  <figure><img src="captures/g-demande-verifications.jpg" alt=""><figcaption>Les vérifications avant validation.</figcaption></figure>
+</div>
+<p>Choisissez ensuite l’une des trois suites :</p>
+<table>
+  <tr><th style="width:32%">Action</th><th>Effet</th></tr>
+  <tr><td><span class="bouton">Valider et créer l’adhésion</span></td><td>Ouvre la fiche d’adhésion pré-remplie (4.3). Le matricule est attribué à l’enregistrement.</td></tr>
+  <tr><td><span class="bouton">Demander un complément</span></td><td>Indiquez ce qui manque et comment le demandeur est prévenu (téléphone ou e-mail) : la demande passe « À compléter ».</td></tr>
+  <tr><td><span class="bouton">Refuser</span></td><td>Choisissez un motif (doublon, informations impossibles à vérifier, demande non sérieuse, autre) et ajoutez un commentaire interne.</td></tr>
+</table>
+<div class="encadre info">Une demande sans action pendant 30 jours est archivée automatiquement (filtre « Archivées »). Un même numéro ne peut pas envoyer plus de 3 demandes par jour.</div>
+
+<h2 id="s4-3"><span class="num">4.3</span>Enregistrer une nouvelle adhésion</h2>
+<p>La fiche d’adhésion s’ouvre pré-remplie depuis une demande validée, ou vide avec <span class="bouton">Nouvelle adhésion</span> quand l’adhérent est en face de vous. Elle compte six sections.</p>
+<div class="cote">
+  <div class="texte">
+    <ol class="etapes">
+      <li><strong>Adhérent principal</strong> : nom, prénoms, date de naissance, sexe, <strong>téléphone principal (obligatoire)</strong>, second numéro et à qui il appartient, e-mail (facultatif), adresse ou quartier, date d’adhésion. Le champ « Matricule existant » ne sert qu’à reprendre le matricule d’un ancien registre.</li>
+      <li><strong>Famille nucléaire</strong> : cochez « Déclarer la famille nucléaire », puis saisissez le conjoint ou la conjointe et les enfants (<span class="bouton">+ Ajouter un enfant</span>). 5 000 F pour l’ensemble.</li>
+      <li><strong>Autres personnes rattachées</strong> (mère, frère…) : 5 000 F par personne.</li>
+      <li><strong>Ayant droit</strong> : la personne qui recevra l’appui si l’adhérent principal décède.</li>
+    </ol>
+  </div>
+  <figure><img src="captures/g-adhesion-1.jpg" alt=""><figcaption>Section 1 : l’adhérent principal.</figcaption></figure>
+</div>
+<div class="cote">
+  <div class="texte">
+    <ol class="etapes" style="counter-reset: e 4">
+      <li><strong>Frais initial et carence</strong> : le calcul se fait seul. Saisissez le montant reçu aujourd’hui et le mode de paiement ; laissez vide si rien n’est payé. La carence de 2 mois commence le jour où le frais initial est payé en totalité.</li>
+      <li><strong>Accès à l’espace membre</strong> : avec un e-mail, cochez « Envoyer l’e-mail d’activation » : l’adhérent choisira lui-même son code PIN. Sans e-mail, générez un code provisoire depuis la fiche après l’enregistrement (5.4).</li>
+    </ol>
+    <p>Cliquez enfin sur <span class="bouton">Enregistrer l’adhésion</span>. Le matricule <strong>MCSD-NNNN</strong> est attribué : c’est l’identifiant de connexion de l’adhérent, qui ne change jamais, même s’il change de numéro. Notez-le sur son reçu.</p>
+    <div class="encadre astuce"><span class="titre">Exemple</span>Un adhérent déclare sa femme, ses 3 enfants et sa mère : 5 000 F pour lui, 5 000 F pour la famille nucléaire, 5 000 F pour sa mère, soit <strong>15 000 F</strong> de frais initial, et <strong>6 positions</strong> pour les appels.</div>
+  </div>
+  <figure><img src="captures/g-adhesion-5.jpg" alt=""><figcaption>Section 5 : le calcul du frais initial et de la carence.</figcaption></figure>
+</div>
+<p>Ensuite, le statut évolue seul : <strong>Frais initial dû</strong> → <strong>En carence</strong> (frais initial payé en totalité) → <strong>Actif</strong> (fin de la carence).</p>
+
+<h2 id="s4-4"><span class="num">4.4</span>Enregistrer un paiement</h2>
+<ol class="etapes">
+  <li>Ouvrez <span class="chemin">Paiements</span> (ou <span class="bouton">Enregistrer un paiement</span> depuis le tableau de bord ou la fiche). Cherchez l’adhérent par son nom, son matricule ou son téléphone, même un ancien numéro.</li>
+  <li>Choisissez l’<strong>objet</strong> : Contribution (avec l’appel concerné), Arriérés, Frais initial ou Avance.</li>
+  <li>Saisissez le montant reçu, le mode (espèces, mobile money, virement), la date et, pour le mobile money, la <strong>référence de la transaction</strong>.</li>
+  <li>Vérifiez l’encadré « Effet sur le compte » : solde avant, ce paiement, solde après.</li>
+  <li><span class="bouton">Enregistrer le paiement</span>. L’adhérent reçoit une notification « Paiement reçu ».</li>
+  <li><span class="bouton">Imprimer le reçu</span> (numéro R-AAAA-NNNNN) et remettez-le à l’adhérent.</li>
+</ol>
+<figure><img src="captures/g-paiement.jpg" alt=""><figcaption>Le formulaire de paiement et son effet sur le compte.</figcaption></figure>
+<div class="encadre info"><span class="titre">Vous n’avez rien à répartir</span>Un paiement règle d’abord les sommes dues les plus anciennes, puis l’appel en cours ; le surplus devient une <strong>avance</strong>, déduite automatiquement du prochain appel. Un solde négatif est un reste à payer ; un solde positif est une avance.</div>
+<h3>Annuler un paiement saisi par erreur</h3>
+<div class="cote">
+  <div class="texte">
+    <ol class="etapes">
+      <li>Ouvrez le reçu : liste « Derniers paiements », colonne « Reçu ».</li>
+      <li>Dans « Annuler ce paiement », écrivez le motif (obligatoire), puis <span class="bouton">Annuler le paiement</span>.</li>
+      <li>Saisissez ensuite le bon paiement, si nécessaire.</li>
+    </ol>
+    <p>Le paiement annulé reste visible, barré, avec son motif ; l’annulation est inscrite au journal.</p>
+    <div class="encadre important">Ne saisissez jamais un second paiement pour « corriger » le premier sans l’annuler : l’adhérent serait crédité deux fois.</div>
+  </div>
+  <figure><img src="captures/g-recu.jpg" alt=""><figcaption>Le reçu, et l’annulation en dessous.</figcaption></figure>
+</div>
+
+<h2 id="s4-5"><span class="num">4.5</span>Déclarer un décès et lancer l’appel</h2>
+<p>Tout se passe dans <span class="chemin">Décès et appels</span>, en cinq temps.</p>
+<h3>1. Déclarer le décès</h3>
+<div class="cote">
+  <div class="texte">
+    <ol class="etapes">
+      <li>Dans « Adhérent principal », cherchez l’adhérent, puis <span class="bouton">Chercher</span>. Depuis la fiche, le bouton <span class="bouton">Déclarer un décès</span> d’une personne fait la même chose.</li>
+      <li>Choisissez la personne décédée et la date du décès, puis <span class="bouton">Vérifier le droit à l’appui</span>.</li>
+      <li>Le site vérifie quatre conditions : la personne était déclarée et active ; l’adhérent principal était actif ; la carence était terminée ; il n’avait aucun arriéré au moment du décès. Il indique le montant de l’appui et le bénéficiaire : l’adhérent principal, ou son ayant droit si c’est lui qui est décédé.</li>
+      <li>Joignez le justificatif (acte ou certificat de décès, PDF ou photo, 5 Mo au plus), puis <span class="bouton">Enregistrer le décès</span>.</li>
+    </ol>
+  </div>
+  <figure><img src="captures/g-deces-declarer.jpg" alt=""><figcaption>Vérification automatique du droit à l’appui.</figcaption></figure>
+</div>
+<h3>2. Si une condition manque : décider</h3>
+<div class="cote">
+  <div class="texte">
+    <p>L’appui passe « en attente de décision ». Dans « Appuis en attente de décision », la condition manquante est marquée ✗. Écrivez le motif de la décision, prise selon les règles du bureau, puis <span class="bouton">Accorder l’appui</span> ou <span class="bouton">Refuser</span>. La décision et son motif vont au journal.</p>
+  </div>
+  <figure><img src="captures/g-deces-attente.jpg" alt=""><figcaption>Un appui en attente : une condition manque.</figcaption></figure>
+</div>
+<h3>3. Lancer l’appel de contribution</h3>
+<div class="cote">
+  <div class="texte">
+    <ol class="etapes">
+      <li>Le décès apparaît dans « Décès sans appel lancé » : cliquez dessus.</li>
+      <li>Le montant par position proposé est celui du paramètre ; vous pouvez le changer pour cet appel, sur décision du bureau.</li>
+      <li>Vérifiez les adhérents concernés (les adhérents actifs le jour du lancement), les positions, le total attendu et la date limite (lancement + 18 jours).</li>
+      <li>Laissez « Envoyer aussi par e-mail » coché, puis <span class="bouton">Lancer l’appel</span>.</li>
+    </ol>
+    <p>Chaque adhérent reçoit un message personnel avec sa part, son avance ou ses arriérés, et la date limite. Un appel correspond à un décès ; il ne peut pas être lancé deux fois.</p>
+  </div>
+  <figure><img src="captures/g-deces-appel.jpg" alt=""><figcaption>Le lancement de l’appel.</figcaption></figure>
+</div>
+<h3>4. Verser l’appui</h3>
+<p>Une fois l’argent remis au bénéficiaire : dans « Appuis à verser », indiquez la date et le mode du versement, puis <span class="bouton">Enregistrer le versement</span>.</p>
+<h3>5. Suivre puis clôturer l’appel</h3>
+<p>« Historique des appels » montre le taux collecté. Le rappel avant la date limite et le message de retard partent seuls. Quand la collecte est terminée, cliquez sur <span class="bouton">Clôturer</span>. Clôturer n’efface aucune somme : ce qui reste dû demeure dans le solde des adhérents concernés.</p>
+<figure><img src="captures/g-deces-historique.jpg" alt=""><figcaption>L’historique des appels.</figcaption></figure>
+
+<h2 id="s4-6"><span class="num">4.6</span>Envoyer un message</h2>
+<div class="cote">
+  <div class="texte">
+    <ol class="etapes">
+      <li><span class="chemin">Communications</span> → « Nouveau message ».</li>
+      <li><strong>Destinataires</strong> : un adhérent (par son matricule), tous les actifs, les adhérents en retard, ceux qui n’ont pas payé l’appel en cours, ou ceux en carence.</li>
+      <li><strong>Canal</strong> : espace membre et e-mail, ou espace membre seulement.</li>
+      <li>Objet et message. Ces champs sont remplacés pour chaque adhérent : <code>{nom}</code>, <code>{matricule}</code>, <code>{reste_a_payer}</code>, <code>{date_limite}</code>, <code>{solde}</code>, <code>{arrieres}</code>, <code>{avance}</code>.</li>
+      <li><span class="bouton">Aperçu</span> pour lire le message tel qu’un adhérent le recevra, puis <span class="bouton">Envoyer</span>, ou <span class="bouton">Programmer l’envoi</span> à une date et une heure choisies.</li>
+    </ol>
+    <div class="encadre astuce"><span class="titre">Exemple</span>« Bonjour {nom}, il vous reste {reste_a_payer} à régler avant le {date_limite}. Votre solde : {solde}. »</div>
+  </div>
+  <figure><img src="captures/g-communications.jpg" alt=""><figcaption>Nouveau message.</figcaption></figure>
+</div>
+<div class="cote">
+  <div class="texte">
+    <h3 style="margin-top:0">La file d’envoi</h3>
+    <p>Les e-mails partent <strong>par lots</strong>, 100 par heure au plus : un message à 300 adhérents met donc environ 3 heures à partir, c’est normal. Un e-mail en échec est réessayé 3 fois. Un adhérent sans e-mail lit le message dans son espace.</p>
+    <h3>Les messages automatiques</h3>
+    <p>Ils partent sans action de votre part : lancement d’un appel, rappel avant la date limite, retard, paiement reçu, fin de carence, changement de statut, code PIN modifié. Décochez ceux que le bureau ne veut pas, puis <span class="bouton">Enregistrer les messages automatiques</span>.</p>
+  </div>
+  <div style="flex:1">
+    <figure style="margin:0 0 3mm"><img src="captures/g-file-envoi.jpg" alt=""><figcaption>La file d’envoi des e-mails.</figcaption></figure>
+    <figure style="margin:0"><img src="captures/g-messages-auto.jpg" alt="" style="max-height:80mm"><figcaption>Les messages automatiques.</figcaption></figure>
+  </div>
+</div>
+
+<h2 id="s4-7"><span class="num">4.7</span>Reprendre les registres existants (Excel)</h2>
+<p>Pour importer en une fois les adhérents déjà inscrits sur les registres papier ou dans un fichier Excel : <span class="chemin">Reprise des données</span>.</p>
+<ol class="etapes">
+  <li><span class="bouton">Télécharger le modèle Excel</span> et remplissez-le en suivant sa feuille « Lisez-moi » : une ligne par adhérent principal dans « Adhérents », une ligne par personne déclarée dans « Personnes », reliées par le matricule. Dates au format jj/mm/aaaa, téléphones avec le 0 du début, solde d’ouverture négatif pour une dette (-3000), positif pour une avance.</li>
+  <li><span class="bouton">Vérifier le fichier</span> : rien n’est enregistré à cette étape. S’il y a des erreurs, elles s’affichent avec la feuille et le numéro de ligne : corrigez le classeur et recommencez.</li>
+  <li>Comparez le résumé avec vos registres (nombre d’adhérents et de personnes, total des dettes et des avances), regardez la rubrique « À vérifier », puis cliquez sur <span class="bouton">Importer</span>. L’import se fait en une fois (tout ou rien) et ne peut pas être lancé deux fois avec le même fichier.</li>
+</ol>
+<figure><img src="captures/g-reprise.jpg" alt="" style="max-height:66mm"><figcaption>La reprise des données.</figcaption></figure>
+<div class="encadre attention">Demandez à l’administrateur de faire une sauvegarde juste avant l’import. Les frais initiaux des adhérents repris sont considérés comme payés ; leur carence part de la date d’adhésion.</div>
+
+<!-- ====================================================================== 5 -->
+<h1 id="ch5"><span class="num">5</span>La fiche adhérent</h1>
+<p class="chapeau">Gestionnaire et administrateur tiennent ensemble la fiche de chaque adhérent. Pour l’ouvrir : <span class="chemin">Adhérents</span>, recherche par nom, matricule ou téléphone (même un ancien numéro), ou filtre (actifs, en carence, frais initial dû, en retard, suspendus, décédés, partis, numéros à confirmer), puis clic sur le nom.</p>
+
+<h2 id="s5-1"><span class="num">5.1</span>Lire la fiche</h2>
+<figure><img src="captures/g-fiche.jpg" alt=""><figcaption>Le haut de la fiche (adhérent fictif).</figcaption></figure>
+<ul>
+  <li>En haut : matricule, date d’adhésion, nombre de positions, et les boutons <span class="bouton">Enregistrer un paiement</span>, <span class="bouton">Envoyer un message</span> (gestionnaire) et <span class="bouton">Modifier la fiche</span>.</li>
+  <li>Quatre indicateurs : <strong>statut</strong>, <strong>solde</strong>, <strong>arriérés</strong> (appels dont la date limite est passée) et <strong>avance</strong> (déduite du prochain appel).</li>
+  <li>Plus bas : personnes déclarées, mouvements du compte, appels de contribution, historique des statuts.</li>
+</ul>
+
+<h2 id="s5-2"><span class="num">5.2</span>Personnes déclarées et statut</h2>
+<div class="cote">
+  <div class="texte">
+    <ul>
+      <li><span class="bouton">+ Ajouter une personne</span> : nom, lien, date de naissance, puis <span class="bouton">Déclarer la personne</span>. Un frais initial de 5 000 F est dû pour elle, et elle a sa propre carence.</li>
+      <li><span class="bouton">Retirer une personne (hors décès)</span> : par exemple une personne que l’adhérent ne souhaite plus déclarer. Pour un décès, utilisez toujours <span class="bouton">Déclarer un décès</span>.</li>
+      <li><strong>Changer le statut</strong> de l’adhérent : Suspendu, Parti ou Décédé, avec une date d’effet et un motif, puis <span class="bouton">Appliquer le statut</span>. Si l’adhérent principal décède, passez plutôt par « Déclarer un décès » : le droit à l’appui de son ayant droit est alors vérifié.</li>
+    </ul>
+    <div class="encadre info">On ne supprime jamais un adhérent : on change son statut. Tout l’historique est gardé.</div>
+  </div>
+  <figure><img src="captures/g-fiche-statut.jpg" alt=""><figcaption>Changer le statut.</figcaption></figure>
+</div>
+
+<h2 id="s5-3"><span class="num">5.3</span>Téléphones et ayant droit</h2>
+<div class="cote">
+  <div class="texte">
+    <ul>
+      <li><span class="bouton">Mettre à jour un numéro</span> : saisissez le nouveau numéro principal ou le second numéro, puis <span class="bouton">Enregistrer le numéro</span>. L’ancien reste dans l’historique, et la recherche le trouve toujours. Le matricule, identifiant de connexion, ne change pas.</li>
+      <li><span class="bouton">Marquer comme confirmé</span> : à chaque passage de l’adhérent, confirmez son numéro. Les numéros non confirmés depuis 12 mois remontent dans « À traiter ».</li>
+      <li><span class="bouton">Changer l’ayant droit</span> : quand l’adhérent désigne une autre personne.</li>
+      <li><span class="bouton">Modifier la fiche</span> : pour corriger le nom, la date de naissance, le quartier ou l’e-mail.</li>
+    </ul>
+  </div>
+  <figure class="haut"><img src="captures/g-fiche-telephones-ouvert.jpg" alt=""><figcaption>Mise à jour d’un numéro, avec l’historique.</figcaption></figure>
+</div>
+
+<h2 id="s5-4"><span class="num">5.4</span>L’accès en ligne de l’adhérent</h2>
+<div class="cote">
+  <div class="texte">
+    <p>L’identifiant de l’adhérent est son <strong>matricule</strong>. Vous ne voyez ni ne choisissez jamais son code PIN.</p>
+    <ul>
+      <li><strong>Code PIN oublié, avec e-mail</strong> : l’adhérent utilise lui-même le lien « Code PIN oublié ? » de la page de connexion.</li>
+      <li><strong>Sans e-mail</strong> (ou première connexion sans e-mail) : vérifiez son identité, en personne ou en le rappelant à un numéro de la fiche, avec sa date de naissance et le nom de son ayant droit. Cochez « J’ai vérifié l’identité de l’adhérent », puis <span class="bouton">Réinitialiser le code PIN</span>. Remettez-lui le code provisoire (48 heures) en main propre ; il choisira son code à la connexion suivante.</li>
+      <li><span class="bouton">Débloquer l’accès</span> : après trois blocages pour erreurs de code PIN.</li>
+      <li><span class="bouton">Renvoyer l’e-mail d’activation</span> : si l’adhérent n’a pas reçu ou a perdu le premier.</li>
+    </ul>
+  </div>
+  <figure><img src="captures/g-fiche-acces.jpg" alt=""><figcaption>L’accès en ligne de l’adhérent.</figcaption></figure>
+</div>
+
+<!-- ====================================================================== 6 -->
+<h1 id="ch6"><span class="num">6</span>Aide-mémoire des règles</h1>
+<p class="chapeau">Les valeurs à la mise en service du site, décidées par le bureau. L’administrateur peut les changer (3.2), avec une date d’effet.</p>
+<table>
+  <tr><th style="width:46%">Règle</th><th>Valeur</th></tr>
+  <tr><td>Frais initial par personne déclarée</td><td><strong>5 000 F</strong></td></tr>
+  <tr><td>Frais initial pour la famille nucléaire (conjoint(e) et enfants)</td><td><strong>5 000 F</strong> pour l’ensemble ; l’adhérent principal paie ses 5 000 F en plus</td></tr>
+  <tr><td>Positions</td><td>Chaque personne déclarée active, l’adhérent principal compris ; chaque membre de la famille nucléaire compte pour une position</td></tr>
+  <tr><td>Période de carence</td><td><strong>2 mois</strong> après le paiement complet du frais initial</td></tr>
+  <tr><td>Appui en cas de décès</td><td><strong>500 000 F</strong>, à l’adhérent principal, ou à son ayant droit s’il est lui-même décédé</td></tr>
+  <tr><td>Contribution par appel</td><td>Positions × <strong>1 000 F</strong> par position</td></tr>
+  <tr><td>Délai pour payer une contribution</td><td><strong>18 jours</strong> après le lancement de l’appel</td></tr>
+  <tr><td>Qui contribue à un appel</td><td>Les adhérents <strong>actifs</strong> le jour du lancement (pas ceux en carence), y compris l’adhérent endeuillé</td></tr>
+  <tr><td>Suspension automatique pour impayés</td><td>Jamais : le gestionnaire décide</td></tr>
+  <tr><td>Droit à l’appui (4 conditions)</td><td>Personne déclarée et active · adhérent actif · carence terminée · aucun arriéré au décès. Sinon : décision motivée du gestionnaire</td></tr>
+</table>
+<h2 id="s6-1"><span class="num">6.1</span>Solde, statuts et exemple chiffré</h2>
+<ul>
+  <li><strong>Solde = paiements − sommes dues.</strong> Négatif : reste à payer. Positif : avance, déduite du prochain appel.</li>
+  <li><strong>Statuts d’un adhérent</strong> : Frais initial dû → En carence → Actif ; puis éventuellement Suspendu, Parti ou Décédé. Chaque changement est daté, motivé et gardé dans l’historique.</li>
+  <li><strong>Identifiant de connexion</strong> : le matricule (MCSD-NNNN) pour un adhérent ; l’identifiant donné par l’administrateur pour un compte de gestion. Jamais le téléphone.</li>
+</ul>
+<div class="encadre astuce"><span class="titre">Exemple chiffré</span>Un adhérent déclare sa conjointe, 3 enfants et sa mère. Positions : 1 + 4 + 1 = <strong>6</strong>. Frais initial : 5 000 + 5 000 + 5 000 = <strong>15 000 F</strong>. À chaque appel : 6 × 1 000 F = <strong>6 000 F</strong>, à payer dans les 18 jours.</div>
+
+<!-- ====================================================================== 7 -->
+<h1 id="ch7"><span class="num">7</span>Questions fréquentes</h1>
+<table>
+  <tr><th style="width:38%">Question</th><th>Réponse</th></tr>
+  <tr><td>Un adhérent a changé de numéro.</td><td>Fiche → Téléphones → <span class="bouton">Mettre à jour un numéro</span> (5.3). Son identifiant ne change pas.</td></tr>
+  <tr><td>Un adhérent a oublié son code PIN.</td><td>Avec e-mail : lien « Code PIN oublié ? ». Sans e-mail : code provisoire depuis la fiche, après vérification de l’identité (5.4).</td></tr>
+  <tr><td>J’ai saisi un paiement par erreur.</td><td>Ouvrez le reçu et annulez-le avec un motif, puis saisissez le bon (4.4).</td></tr>
+  <tr><td>Un adhérent paie plus que ce qu’il doit.</td><td>Le surplus devient une avance, déduite automatiquement du prochain appel.</td></tr>
+  <tr><td>Un adhérent paie en plusieurs fois.</td><td>Enregistrez chaque versement : le solde se met à jour à chaque fois.</td></tr>
+  <tr><td>Un adhérent ne passe pas « actif ».</td><td>Vérifiez que le frais initial est payé en totalité. Le passage à « actif » se fait automatiquement, chaque nuit, à la fin de la carence.</td></tr>
+  <tr><td>Peut-on supprimer un adhérent ?</td><td>Non : on change son statut (Parti, Suspendu, Décédé). L’historique est gardé.</td></tr>
+  <tr><td>Les e-mails ne partent pas.</td><td>Communications → File d’envoi : le nombre « En attente » doit baisser d’heure en heure. S’il ne bouge pas pendant plus de deux heures, prévenez l’administrateur, qui contacte la maintenance.</td></tr>
+  <tr><td>Le bureau change le montant de l’appui.</td><td>L’administrateur modifie le paramètre avec une date d’effet (3.2). Les décès antérieurs gardent l’ancien montant.</td></tr>
+  <tr><td>Un gestionnaire arrive ou s’en va.</td><td>L’administrateur crée son compte, ou le désactive (3.3).</td></tr>
+  <tr><td>Le site affiche « Accès refusé ».</td><td>La rubrique ne relève pas de votre rôle (1.2).</td></tr>
+</table>
+<div class="signature">
+  <strong>Assistance</strong>
+  <p style="margin-top:2mm">Pour une question d’utilisation, consultez d’abord ce manuel. Pour un problème technique (site inaccessible, e-mails bloqués, administrateur bloqué), contactez la personne chargée de la maintenance du site.</p>
+  <div class="ligne-a-remplir"><span>Maintenance du site :</span><span></span></div>
+  <div class="ligne-a-remplir"><span>Administrateur principal :</span><span></span></div>
+</div>
+
+</div>
+</body>
+</html>

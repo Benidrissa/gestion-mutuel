@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Publie le site de la MCSD sur l'hébergement o2switch : archive (scripts/paquet), envoi, installer.sh.
+#   deploy/o2switch/publier          demande confirmation
+#   deploy/o2switch/publier --oui    sans question
+# Hôte SSH : « mcsd-o2switch » (voir deploy/o2switch/README.md), ou MCSD_SSH=utilisateur@serveur.
+# Seul le dernier commit (HEAD) est publié : publiez depuis la branche main à jour.
+set -euo pipefail
+
+SERVEUR="${MCSD_SSH:-mcsd-o2switch}"
+URL="${MCSD_URL:-https://mutuellemcsd.org}"
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+BRANCHE="$(git -C "$ROOT" rev-parse --abbrev-ref HEAD)"
+COMMIT="$(git -C "$ROOT" rev-parse --short HEAD)"
+
+if [ "$BRANCHE" != main ]; then
+    echo "Attention : branche « $BRANCHE », pas « main »." >&2
+fi
+if [ -n "$(git -C "$ROOT" status --porcelain)" ]; then
+    echo "Attention : les modifications non enregistrées (commit) ne seront pas publiées." >&2
+fi
+if [ "${1:-}" != --oui ]; then
+    [ -t 0 ] || { echo "Ajoutez --oui pour publier sans question." >&2; exit 1; }
+    read -r -p "Publier $COMMIT (branche $BRANCHE) sur $URL ? Tapez « oui » : " reponse
+    [ "$reponse" = oui ] || { echo "Abandon : rien n'a été envoyé."; exit 1; }
+fi
+
+"$ROOT/scripts/paquet"
+ARCHIVE="$(ls -1t "$ROOT"/build/mcsd-*-"$COMMIT".tar.gz | head -1)"
+
+ssh -o BatchMode=yes "$SERVEUR" 'mkdir -p ~/mcsd-archives && chmod 700 ~/mcsd-archives'
+scp -q -o BatchMode=yes "$ARCHIVE" "$ROOT/deploy/o2switch/installer.sh" "$SERVEUR:mcsd-archives/"
+ssh -o BatchMode=yes "$SERVEUR" "bash ~/mcsd-archives/installer.sh ~/mcsd-archives/$(basename "$ARCHIVE")"
+
+echo "$URL → HTTP $(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 "$URL/" || echo 'sans réponse')"
