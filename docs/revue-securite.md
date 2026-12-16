@@ -29,13 +29,14 @@ Contrôle de `06-securite.md`, section par section, au 15/12/2026. « Test » re
 | Contrôle côté serveur pour chaque action | Middlewares `role`, `can:operations.lire`, `can:operations.saisir`, `can:fiche.saisir`, `can:admin`, politiques `AdherentPolicy`, `PaymentPolicy` | Tests de droits des lots 3 à 8 |
 | L'adhérent ne voit que ses données (même en changeant l'adresse) | Aucune adresse de l'espace adhérent ne contient d'identifiant, sauf le reçu (politique) | `Lot7…::test_un_adherent_ne_voit_pas…` |
 | Consultation : lecture seule | Routes de saisie refusées (403), formulaires masqués | `Lot3…`, `Lot4…`, `Lot6…` |
-| Répartition des rôles (décision du 15/12/2026) | Opérations au gestionnaire seul (l'administrateur n'y a pas accès) ; fiche et code provisoire aux deux ; paramètres, comptes, journal, export, sauvegardes à l'administrateur | `Lot4…`, `Lot5…`, `Lot8…`, `Lot9…` |
+| Répartition des rôles (décision du 15/12/2026) | Opérations au gestionnaire seul (l'administrateur n'y a pas accès) ; fiche et code provisoire aux deux ; paramètres, comptes, journal, export, sauvegardes, documents à l'administrateur | `Lot4…`, `Lot5…`, `Lot8…`, `Lot9…`, `DocumentsTest` |
 | **6.5 Formulaires publics** | | |
 | CSRF, champ piège, question anti-robot, 3 demandes par numéro et par jour, limite par IP | `DemandeAdhesionRequest`, `DemandeService`, limiteur `demandes` | `Lot1…`, cas P |
 | Aucune donnée d'adhérent sur le site public | Seuls des totaux sont affichés | `Lot1…::test_accueil…` |
 | **6.6 Données personnelles** | | |
 | Collecte limitée ; numéros masqués dans l'espace adhérent | `tel_masque()` | `Lot7…::test_numeros_en_partie_masques` |
 | Justificatifs hors du dossier public, servis à la gestion seulement | `storage/app/private/justificatifs`, route de gestion journalisée | `Lot5…::test_declaration…justificatif_prive` |
+| Documents à télécharger servis selon leur visibilité | `storage/app/private/documents`, routes publique, adhérent et administrateur ; PDF, JPG, PNG, 5 Mo | `DocumentsTest` |
 | Journal des saisies et consultations sensibles (fiche, export) | Trait `Journalise`, `adherent.consulte`, `export.adherents`, `sauvegarde.telechargee` | `JournalTest`, `Lot3…::test_export…` |
 | Exports réservés à l'administrateur et journalisés | Politique `export` | `Lot3…` |
 | Sauvegardes dans un espace non public | `storage/app/private/sauvegardes`, téléchargement administrateur journalisé | `Lot9…` |

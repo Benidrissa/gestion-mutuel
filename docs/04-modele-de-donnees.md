@@ -61,6 +61,8 @@ Schéma de départ pour MySQL 8 ou MariaDB 10.6 et plus (`utf8mb4`). L'agent peu
 
 **board_members** — `id, name, role_title, photo_path, position, is_visible` (section bureau, actuellement retirée de la maquette, à garder en option).
 
+**documents** — `id, title, description, visibility (public | adherents | retire), file_path, file_extension, file_size, original_name, position, created_by, updated_by, created_at, updated_at`. Documents à télécharger déposés par l'administrateur (ajout du 16/12/2026). Le fichier est rangé dans `storage/app/private/documents` sous un nom aléatoire et servi par l'application selon `visibility` ; un document ne se supprime pas, il se retire.
+
 ### Demandes et adhérents
 
 **membership_requests** — demandes en ligne

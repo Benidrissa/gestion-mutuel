@@ -53,6 +53,7 @@ Règle d'affectation proposée pour un paiement : il règle d'abord les arriér�
   - présentation de la mutuelle et « Comment fonctionne la mutuelle » (adhésion, carence, solidarité), avec les valeurs des paramètres en vigueur ;
   - **chiffres clés calculés automatiquement** : personnes déclarées, adhérents principaux, cas de deuil assistés, montant total décaissé ;
   - **notre histoire** (frise chronologique), **nos objectifs**, **membres du bureau** (photo, nom, fonction), **contact** (adresse, téléphone, e-mail, permanence) ;
+  - **documents de la mutuelle** : une carte par document public (titre, description, bouton « Télécharger » avec le type et la taille), avant le contact ; la section et le lien « Documents » du menu n'apparaissent que s'il y a au moins un document public (voir 5.11) ;
   - boutons « Demander mon adhésion » (en haut et dans l'encadré « Vous souhaitez adhérer ? ») ; le gestionnaire valide, puis l'adhérent reçoit son matricule.
   - La section « Les membres du bureau » a été retirée de la maquette (modification faite directement sur la page) ; le lien « Le bureau » du menu reste à retirer ou à rétablir.
 - **Actions** : aller à l'espace membre, naviguer par ancres (histoire, objectifs, bureau, contact).
@@ -99,6 +100,7 @@ Menu commun : Tableau de bord, Mes personnes déclarées, Mes cotisations, Notif
 - **Indicateurs** : solde, contribution en cours, avance déduite, arriérés.
 - **Mon adhésion** : statut, nombre de positions, fin de carence, ayant droit.
 - **Dernières notifications** (3) et « Comment payer ? ».
+- **Documents de la mutuelle** (s'il y en a) : documents publics et documents réservés aux adhérents (mention « réservé aux adhérents »), un lien de téléchargement par ligne.
 
 ### 4.2 Mes personnes déclarées (`AdherentPersonnes`)
 - Tableau des positions : nom, lien (adhérent principal, conjoint(e), enfant, autre), date de déclaration, statut.
@@ -199,6 +201,13 @@ Fiche d'adhésion en 6 sections, remplie avec l'adhérent ou reprise d'une deman
    - « À vérifier » : doublons possibles (téléphone déjà enregistré ou répété, personne déjà déclarée), colonnes ignorées ; ils n'empêchent pas l'import ;
    - boutons « Importer … » (avec confirmation) et « Retirer ce fichier ».
 L'import se fait en une fois : tout ou rien, journalisé, impossible à lancer deux fois avec le même fichier. Si les données ont changé depuis la vérification (un matricule saisi entre-temps), rien n'est importé et les erreurs s'affichent.
+
+### 5.11 Documents (`GestionDocuments`) — administrateur principal
+Écran ajouté après la maquette (demande du porteur du projet, 16/12/2026), dans le même style ; entrée « Documents » du menu de l'administrateur.
+- **Documents déposés** : titre et description, « Qui peut le télécharger » (Site public, Adhérents, Retiré), type et taille du fichier avec son nom d'origine, date de mise à jour, liens « Télécharger » et « Modifier ». Les documents retirés sont en bas de la liste.
+- **Ajouter un document** : fichier (PDF, JPG ou PNG, 5 Mo au plus), titre affiché, qui peut le télécharger (tout le monde sur le site public, les adhérents connectés, personne), courte description facultative. Rappel : pas de données personnelles dans un document public.
+- **Modifier** (page à part) : mêmes champs ; « Remplacer le fichier » est facultatif. Retirer un document, c'est choisir « Personne » : il n'est plus téléchargeable mais reste dans la liste. Rien n'est supprimé : un fichier remplacé reste sur le serveur et le journal garde son chemin.
+- Ajouts et modifications sont inscrits au journal (« Document mis en ligne », « Document modifié »).
 
 ## 6. Points à trancher
 

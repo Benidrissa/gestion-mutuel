@@ -31,7 +31,7 @@
 - Contrôle côté serveur pour chaque action (politiques Laravel par rôle), pas seulement dans l'interface.
 - Un adhérent ne voit que ses propres données ; tester qu'il ne peut pas lire celles d'un autre en changeant un identifiant dans l'adresse.
 - Le rôle `consultation` ne peut rien modifier.
-- Opérations (demandes, adhésions, paiements et annulations, décès, décision d'appui hors règle, appels, messages, reprise des données) : gestionnaire seul ; l'administrateur n'y a pas accès. Fiche adhérent, code provisoire et déblocage d'un adhérent : gestionnaire et administrateur. Paramètres, comptes de gestion, journal, export et sauvegardes : administrateur principal seul (décision du porteur du projet, 15/12/2026).
+- Opérations (demandes, adhésions, paiements et annulations, décès, décision d'appui hors règle, appels, messages, reprise des données) : gestionnaire seul ; l'administrateur n'y a pas accès. Fiche adhérent, code provisoire et déblocage d'un adhérent : gestionnaire et administrateur. Paramètres, comptes de gestion, journal, export, sauvegardes et documents à télécharger : administrateur principal seul (décision du porteur du projet, 15/12/2026 ; documents : 16/12/2026).
 - Une annulation de paiement et une décision d'appui hors règle exigent un motif et sont inscrites au journal, que l'administrateur peut relire.
 
 ## 6.5 Formulaires publics
@@ -44,6 +44,7 @@
 - Ne collecter que ce qui sert : identité, téléphone, e-mail facultatif, quartier, personnes déclarées, ayant droit.
 - Numéros de téléphone en partie masqués dans l'espace adhérent (ex. `+225 07 •• •• 45 12`).
 - Justificatifs de décès stockés hors du dossier public, servis seulement aux comptes de gestion.
+- Documents à télécharger (statuts, règlement intérieur…) : stockés hors du dossier public sous un nom aléatoire, servis par l'application selon le choix de l'administrateur (tout le monde, adhérents connectés, personne) ; un document retiré ou réservé répond « introuvable » à qui n'y a pas droit. PDF, JPG ou PNG seulement (type vérifié sur le contenu du fichier), 5 Mo au plus, envoyés en téléchargement. L'écran rappelle de ne pas mettre de données personnelles dans un document public.
 - Classeur de reprise des données : stocké hors du dossier public sous un nom aléatoire, supprimé après l'import ou l'abandon, et au plus tard le lendemain par la tâche quotidienne. Lu sans bibliothèque externe, sans entité XML externe (tout DTD est refusé), taille décompressée limitée ; 5 Mo et 2 000 lignes par feuille au plus.
 - Journal de toutes les saisies et consultations sensibles (fiche complète, export).
 - Exports réservés à l'administrateur et journalisés.

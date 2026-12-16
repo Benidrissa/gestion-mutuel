@@ -5,6 +5,8 @@ namespace App\Providers;
 use App\Domain\Parametres\Parametre;
 use App\Domain\Parametres\Parametres;
 use App\Enums\StatutDemande;
+use App\Enums\VisibiliteDocument;
+use App\Models\Document;
 use App\Models\MembershipRequest;
 use App\Models\MessageRecipient;
 use App\Models\User;
@@ -39,7 +41,7 @@ class AppServiceProvider extends ServiceProvider
         //   le gestionnaire seul saisit, la consultation lit, l'administrateur n'y a pas accès ;
         // - fiche adhérent (téléphones, personnes, statut, ayant droit, code provisoire, déblocage) :
         //   gestionnaire et administrateur ;
-        // - paramètres, comptes de gestion, journal, export, sauvegardes : administrateur seul.
+        // - paramètres, comptes de gestion, journal, export, sauvegardes, documents : administrateur seul.
         Gate::define('gestion.lire', fn (User $user) => $user->estGestion());
         Gate::define('operations.lire', fn (User $user) => $user->estGestion() && ! $user->estAdmin());
         Gate::define('operations.saisir', fn (User $user) => $user->estGestionnaire());
@@ -74,6 +76,7 @@ class AppServiceProvider extends ServiceProvider
         // Données communes aux gabarits.
         View::composer('components.layouts.public', function ($view) {
             $view->with('afficherBureau', (bool) app(Parametres::class)->oui(Parametre::AfficherBureau));
+            $view->with('afficherDocuments', Document::where('visibility', VisibiliteDocument::Public->value)->exists());
         });
         View::composer('components.layouts.adherent', function ($view) {
             $user = auth()->user();

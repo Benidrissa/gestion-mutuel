@@ -72,6 +72,23 @@
         </section>
     @endif
 
+    @if($documents->isNotEmpty())
+        <section class="pubsection" id="documents" aria-labelledby="t-documents">
+            <div class="container">
+                <h2 id="t-documents">Documents de la mutuelle</h2>
+                <div class="steps">
+                    @foreach($documents as $document)
+                        <section class="card card--serre">
+                            <h3>{{ $document->title }}</h3>
+                            @if($document->description)<p class="muted">{{ $document->description }}</p>@endif
+                            <div class="actions"><a href="{{ route('documents.telecharger', $document) }}" class="btn btn--secondaire btn--petit">Télécharger <span class="small">({{ $document->type() }}, {{ $document->taille() }})</span></a></div>
+                        </section>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
     <section class="pubsection" id="contact" aria-labelledby="t-contact">
         <div class="container">
             <h2 id="t-contact">Nous contacter</h2>

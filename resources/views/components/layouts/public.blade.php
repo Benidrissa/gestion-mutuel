@@ -11,6 +11,7 @@
                 <a href="{{ route('accueil') }}#histoire">Notre histoire</a>
                 <a href="{{ route('accueil') }}#objectifs">Objectifs</a>
                 @if($afficherBureau ?? false)<a href="{{ route('accueil') }}#bureau">Le bureau</a>@endif
+                @if($afficherDocuments ?? false)<a href="{{ route('accueil') }}#documents">Documents</a>@endif
                 <a href="{{ route('accueil') }}#contact">Contact</a>
             </nav>
             <a href="{{ Route::has('connexion') ? route('connexion') : '#' }}" class="btn">Espace membre</a>
@@ -20,6 +21,7 @@
                     <a href="{{ route('accueil') }}#histoire">Notre histoire</a>
                     <a href="{{ route('accueil') }}#objectifs">Objectifs</a>
                     @if($afficherBureau ?? false)<a href="{{ route('accueil') }}#bureau">Le bureau</a>@endif
+                    @if($afficherDocuments ?? false)<a href="{{ route('accueil') }}#documents">Documents</a>@endif
                     <a href="{{ route('accueil') }}#contact">Contact</a>
                     @if(Route::has('adhesion.create'))<a href="{{ route('adhesion.create') }}">Demander mon adhésion</a>@endif
                 </nav>

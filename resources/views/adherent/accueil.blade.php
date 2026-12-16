@@ -64,6 +64,19 @@
                 <h2>Comment payer ?</h2>
                 <p class="muted">{{ $commentPayer }}</p>
             </section>
+            @if($documents->isNotEmpty())
+                <section class="card">
+                    <h2>Documents de la mutuelle</h2>
+                    <ul class="docs">
+                        @foreach($documents as $document)
+                            <li><a href="{{ route('espace.documents.telecharger', $document) }}">
+                                <span class="doc-titre">{{ $document->title }}</span>
+                                <span class="doc-info">{{ $document->type() }}, {{ $document->taille() }}@if($document->visibility === \App\Enums\VisibiliteDocument::Adherents) · réservé aux adhérents @endif</span>
+                            </a></li>
+                        @endforeach
+                    </ul>
+                </section>
+            @endif
         </div>
     </div>
 </x-layouts.adherent>

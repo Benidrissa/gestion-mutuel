@@ -61,7 +61,7 @@ if [ -f "$APP/artisan" ]; then
     etape=maintenance
     "$PHP" "$APP/artisan" down --retry=60
     "$PHP" "$APP/artisan" mcsd:sauvegarder
-    # storage garde les sauvegardes, les justificatifs et les journaux ; la copie part en maintenance
+    # storage garde les sauvegardes, les justificatifs, les documents et les journaux ; la copie part en maintenance
     # (fichier storage/framework/down), levée à la fin.
     rm -rf "$NOUVEAU/storage"
     cp -a "$APP/storage" "$NOUVEAU/storage"
