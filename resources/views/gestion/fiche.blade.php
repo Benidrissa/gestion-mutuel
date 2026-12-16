@@ -1,6 +1,5 @@
 @php $peutSaisir = auth()->user()->can('fiche.saisir'); $operations = auth()->user()->can('operations.saisir'); $user = $adherent->user; @endphp
 <x-layouts.gestion :titre="$adherent->nom_complet">
-    <a href="{{ route('gestion.adherents.index') }}" class="retour">← Retour à la liste</a>
     <div class="pagehead">
         <div>
             <h1>{{ $adherent->nom_complet }}</h1>

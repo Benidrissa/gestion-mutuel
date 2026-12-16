@@ -1,5 +1,4 @@
 <x-layouts.gestion titre="Modifier un document">
-    <a href="{{ route('gestion.documents.index') }}" class="retour">← Retour aux documents</a>
     <div class="pagehead"><div><h1>Modifier un document</h1><p>{{ $document->title }} · mis à jour le {{ date_fr($document->updated_at) }}</p></div></div>
     <x-erreurs />
     <section class="card">

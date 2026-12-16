@@ -1,5 +1,4 @@
-<x-layouts.gestion titre="Modifier la fiche">
-    <a href="{{ route('gestion.adherents.show', $adherent) }}" class="retour">← Retour à la fiche</a>
+<x-layouts.gestion titre="Modifier la fiche" :fil="[['Adhérents', route('gestion.adherents.index')], [$adherent->nom_complet, route('gestion.adherents.show', $adherent)], ['Modifier la fiche']]">
     <div class="pagehead"><div><h1>Modifier la fiche</h1><p>{{ $adherent->matricule }} · les téléphones, l'ayant droit et le statut se changent depuis la fiche, avec historique.</p></div></div>
     <x-erreurs />
     <section class="card">
