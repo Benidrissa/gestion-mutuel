@@ -165,18 +165,19 @@ class ParametreController extends Controller
     public function chiffres(Request $request, ChiffresCles $chiffres): RedirectResponse
     {
         $regles = [];
+        $messages = [];
         $noms = [];
         foreach (ChiffresCles::LIBELLES as $cle => $libelle) {
             $brut = $request->input("valeur_{$cle}");
             $request->merge(["valeur_{$cle}" => is_string($brut) ? preg_replace('/[\s\x{00A0}\x{202F}]/u', '', $brut) : $brut]);
             $regles["mode_{$cle}"] = ['required', Rule::in(['auto', 'saisie'])];
-            $regles["valeur_{$cle}"] = ['nullable', "required_if:mode_{$cle},saisie", 'integer', 'min:0', 'max:1000000000000'];
+            // Calcul automatique : le champ est ignoré, même mal rempli.
+            $regles["valeur_{$cle}"] = ["exclude_unless:mode_{$cle},saisie", 'required', 'integer', 'min:0', 'max:1000000000000'];
+            $messages["valeur_{$cle}.required"] = 'Saisissez la valeur à afficher, ou choisissez le calcul automatique.';
+            $messages["valeur_{$cle}.integer"] = 'Saisissez un nombre entier, sans virgule.';
             $noms["valeur_{$cle}"] = $libelle;
         }
-        $v = $request->validate($regles, [
-            'required_if' => 'Saisissez la valeur à afficher, ou choisissez le calcul automatique.',
-            'integer' => 'Saisissez un nombre entier, sans virgule ni espace.',
-        ], $noms);
+        $v = $request->validate($regles, $messages, $noms);
 
         $choix = [];
         foreach (array_keys(ChiffresCles::LIBELLES) as $cle) {

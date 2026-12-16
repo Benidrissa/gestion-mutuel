@@ -87,7 +87,11 @@ class ChiffresClesTest extends TestCase
             ->assertSessionHasErrors('valeur_adherents');
         $this->post(route('gestion.parametres.chiffres'), ['mode_cas_assistes' => 'autre'] + self::TOUT_AUTO)
             ->assertSessionHasErrors('mode_cas_assistes');
+        $this->assertSame(0, KeyFigure::count());
 
+        // Calcul automatique choisi : le champ mal rempli est ignoré.
+        $this->post(route('gestion.parametres.chiffres'), ['valeur_personnes' => '12,5', 'valeur_adherents' => '-3'] + self::TOUT_AUTO)
+            ->assertSessionHasNoErrors()->assertSessionHas('ok', 'Chiffres clés : aucun changement.');
         $this->assertSame(0, KeyFigure::count());
     }
 
