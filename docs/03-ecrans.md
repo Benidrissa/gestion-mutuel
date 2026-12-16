@@ -1,4 +1,4 @@
-# Site de la Mutuelle Chrétienne et Solidarité et de Développement (MCSD) — description des écrans
+# Site de la Mutuelle Chrétienne de Solidarité et de Développement (MCSD) — description des écrans
 
 > Pour l'agent : les « points à trancher » de la partie 6 sont repris, avec l'hypothèse à appliquer, dans `08-points-ouverts.md`. Les noms entre parenthèses (`Main`, `GestionDeces`…) correspondent aux fichiers de `maquette/`.
 

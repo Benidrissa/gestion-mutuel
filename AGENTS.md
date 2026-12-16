@@ -1,6 +1,6 @@
 # Consignes pour l'agent de développement
 
-Ce fichier s'adresse à l'agent IA (ou au développeur) chargé de construire le site de la **Mutuelle Chrétienne et Solidarité et de Développement (MCSD)**. Lis-le en entier avant d'écrire du code, puis lis les documents dans l'ordre indiqué plus bas.
+Ce fichier s'adresse à l'agent IA (ou au développeur) chargé de construire le site de la **Mutuelle Chrétienne de Solidarité et de Développement (MCSD)**. Lis-le en entier avant d'écrire du code, puis lis les documents dans l'ordre indiqué plus bas.
 
 ## 1. Le projet en bref
 
