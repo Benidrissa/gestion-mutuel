@@ -161,7 +161,7 @@ body.mode-corps .couverture { display: none; }
   <tr><td>Paiements, reçus, annulations</td><td class="c non">—</td><td class="c oui">oui</td><td class="c lecture">lecture</td></tr>
   <tr><td>Décès, appui, appels de contribution</td><td class="c non">—</td><td class="c oui">oui</td><td class="c lecture">lecture</td></tr>
   <tr><td>Messages aux adhérents</td><td class="c non">—</td><td class="c oui">oui</td><td class="c lecture">lecture</td></tr>
-  <tr><td>Reprise des registres existants (Excel)</td><td class="c non">—</td><td class="c oui">oui</td><td class="c non">—</td></tr>
+  <tr><td>Reprise des registres existants (Excel)</td><td class="c oui">oui</td><td class="c oui">oui</td><td class="c non">—</td></tr>
   <tr><td>Fiche adhérent : téléphones, personnes, statut, ayant droit</td><td class="c oui">oui</td><td class="c oui">oui</td><td class="c lecture">lecture</td></tr>
   <tr><td>Code provisoire et déblocage d’un adhérent</td><td class="c oui">oui</td><td class="c oui">oui</td><td class="c non">—</td></tr>
   <tr><td>Paramètres : montants, délais, sécurité, e-mails</td><td class="c oui">oui</td><td class="c non">—</td><td class="c non">—</td></tr>
@@ -243,7 +243,7 @@ body.mode-corps .couverture { display: none; }
 
 <!-- ====================================================================== 3 -->
 <h1 id="ch3"><span class="num">3</span>Administrateur principal</h1>
-<p class="chapeau">Votre menu : <strong>Adhérents</strong>, <strong>Paramètres</strong>, <strong>Documents</strong> et <strong>Journal des saisies</strong>. Vous réglez le fonctionnement du site, vous gérez les comptes et vous contrôlez ; les opérations (adhésions, paiements, décès, messages) sont faites par le gestionnaire.</p>
+<p class="chapeau">Votre menu : <strong>Adhérents</strong>, <strong>Paramètres</strong>, <strong>Documents</strong>, <strong>Journal des saisies</strong> et <strong>Reprise des données</strong> (sous <span class="bouton">Plus</span> sur téléphone). Vous réglez le fonctionnement du site, vous gérez les comptes et vous contrôlez ; vous pouvez aussi importer les registres existants, comme le gestionnaire (4.7). Les opérations (adhésions, paiements, décès, messages) sont faites par le gestionnaire.</p>
 <figure><img src="captures/a-adherents.jpg" alt=""><figcaption>L’administrateur arrive sur la liste des adhérents.</figcaption></figure>
 
 <h2 id="s3-1"><span class="num">3.1</span>La liste de la première semaine</h2>
@@ -526,7 +526,7 @@ body.mode-corps .couverture { display: none; }
 </div>
 
 <h2 id="s4-7"><span class="num">4.7</span>Reprendre les registres existants (Excel)</h2>
-<p>Pour importer en une fois les adhérents déjà inscrits sur les registres papier ou dans un fichier Excel : <span class="chemin">Reprise des données</span>.</p>
+<p>Pour importer en une fois les adhérents déjà inscrits sur les registres papier ou dans un fichier Excel : <span class="chemin">Reprise des données</span>. L’administrateur principal peut faire la même reprise, depuis son menu ou le bouton <span class="bouton">Importer (Excel)</span> de la liste des adhérents.</p>
 <ol class="etapes">
   <li><span class="bouton">Télécharger le modèle Excel</span> et remplissez-le en suivant sa feuille « Lisez-moi » : une ligne par adhérent principal dans « Adhérents », une ligne par personne déclarée dans « Personnes », reliées par le matricule. Dates au format jj/mm/aaaa, téléphones avec le 0 du début, solde d’ouverture négatif pour une dette (-3000), positif pour une avance.</li>
   <li><span class="bouton">Vérifier le fichier</span> : rien n’est enregistré à cette étape. S’il y a des erreurs, elles s’affichent avec la feuille et le numéro de ligne : corrigez le classeur et recommencez.</li>

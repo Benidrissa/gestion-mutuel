@@ -100,7 +100,11 @@ Route::middleware(['auth', 'role:gestion', 'pin.definitif', 'totp'])->prefix('ge
         Route::post('/appels/{appel}/cloturer', [Gestion\DecesController::class, 'cloturer'])->name('appels.cloturer');
         Route::post('/communications', [Gestion\CommunicationController::class, 'store'])->name('communications.store');
         Route::post('/communications/automatiques', [Gestion\CommunicationController::class, 'automatiques'])->name('communications.automatiques');
-        // Reprise des données (P22) : modèle Excel, vérification du classeur, import confirmé.
+    });
+
+    // Reprise des données (P22) : modèle Excel, vérification du classeur, import confirmé.
+    // Gestionnaire et administrateur (décision du porteur du projet, 16/12/2026).
+    Route::middleware('can:donnees.importer')->group(function () {
         Route::get('/reprise', [Gestion\RepriseController::class, 'index'])->name('reprise.index');
         Route::get('/reprise/modele', [Gestion\RepriseController::class, 'modele'])->name('reprise.modele');
         Route::post('/reprise', [Gestion\RepriseController::class, 'verifier'])->name('reprise.verifier');

@@ -25,7 +25,8 @@ class Navigation
 
     /**
      * Gestionnaire : les opérations ; consultation : les opérations en lecture ; administrateur :
-     * adhérents, paramètres, documents, journal. Les quatre premières entrées deviennent les onglets du téléphone.
+     * adhérents, paramètres, documents, journal. Reprise des données : gestionnaire et administrateur,
+     * en dernier (pour l'administrateur, dans « Plus »). Les quatre premières entrées deviennent les onglets du téléphone.
      */
     public static function gestion(User $user, int $demandes = 0): array
     {
@@ -37,10 +38,10 @@ class Navigation
             ['route' => 'gestion.adhesions.create', 'libelle' => 'Nouvelle adhésion', 'court' => 'Adhésion', 'icone' => 'ajout', 'actif' => 'gestion.adhesions.*', 'droit' => 'operations.saisir'],
             ['route' => 'gestion.deces.index', 'libelle' => 'Décès et appels', 'court' => 'Décès', 'icone' => 'liste', 'actif' => 'gestion.deces.*', 'droit' => 'operations.lire'],
             ['route' => 'gestion.communications.index', 'libelle' => 'Communications', 'court' => 'Messages', 'icone' => 'message', 'actif' => 'gestion.communications.*', 'droit' => 'operations.lire'],
-            ['route' => 'gestion.reprise.index', 'libelle' => 'Reprise des données', 'court' => 'Reprise', 'icone' => 'import', 'actif' => 'gestion.reprise.*', 'droit' => 'operations.saisir'],
             ['route' => 'gestion.parametres.index', 'libelle' => 'Paramètres', 'court' => 'Paramètres', 'icone' => 'reglages', 'actif' => 'gestion.parametres.*', 'droit' => 'admin'],
             ['route' => 'gestion.documents.index', 'libelle' => 'Documents', 'court' => 'Documents', 'icone' => 'document', 'actif' => 'gestion.documents.*', 'droit' => 'admin'],
             ['route' => 'gestion.journal', 'libelle' => 'Journal des saisies', 'court' => 'Journal', 'icone' => 'liste', 'actif' => 'gestion.journal', 'droit' => 'admin'],
+            ['route' => 'gestion.reprise.index', 'libelle' => 'Reprise des données', 'court' => 'Reprise', 'icone' => 'import', 'actif' => 'gestion.reprise.*', 'droit' => 'donnees.importer'],
         ], fn (array $e) => Route::has($e['route']) && $user->can($e['droit'])));
 
         foreach ($entrees as $i => $e) {
