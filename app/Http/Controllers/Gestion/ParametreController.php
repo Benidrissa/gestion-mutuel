@@ -10,6 +10,7 @@ use App\Models\BoardMember;
 use App\Models\SiteContent;
 use App\Models\User;
 use App\Services\AccesService;
+use App\Services\ChiffresCles;
 use App\Support\Journal;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
@@ -27,7 +28,7 @@ class ParametreController extends Controller
 {
     public const GROUPES = ['regles' => 'Règles de la mutuelle', 'securite' => 'Sécurité des accès', 'communications' => 'Envoi des e-mails', 'site' => 'Site public'];
 
-    public function index(Parametres $p): View
+    public function index(Parametres $p, ChiffresCles $chiffres): View
     {
         $groupes = [];
         foreach (self::GROUPES as $cle => $titre) {
@@ -44,6 +45,7 @@ class ParametreController extends Controller
             'groupes' => $groupes,
             'comptes' => User::where('role', '!=', Role::Adherent->value)->orderByRaw("CASE role WHEN 'admin' THEN 0 WHEN 'gestionnaire' THEN 1 ELSE 2 END")->orderBy('name')->get(),
             'textes' => SiteContent::orderBy('id')->get(),
+            'chiffres' => $this->chiffresCles($chiffres),
             'bureau' => BoardMember::orderBy('position')->get(),
             'roles' => collect(Role::gestion())->mapWithKeys(fn ($r) => [$r->value => $r->libelle()])->all(),
             'sauvegardes' => \Illuminate\Support\Facades\Route::has('gestion.sauvegardes.telecharger') ? app(\App\Services\SauvegardeService::class)->liste() : collect(),
@@ -154,6 +156,49 @@ class ParametreController extends Controller
         Journal::enregistrer('contenu.modifie', $texte, null, ['texte' => $texte->title], null, $request->user());
 
         return back()->with('ok', "« {$texte->title} » mis à jour.");
+    }
+
+    /**
+     * Chiffres clés du site public : pour chacun, calcul automatique ou valeur saisie. Le champ
+     * « valeur » n'est lu que si « Valeur saisie » est choisi.
+     */
+    public function chiffres(Request $request, ChiffresCles $chiffres): RedirectResponse
+    {
+        $regles = [];
+        $noms = [];
+        foreach (ChiffresCles::LIBELLES as $cle => $libelle) {
+            $brut = $request->input("valeur_{$cle}");
+            $request->merge(["valeur_{$cle}" => is_string($brut) ? preg_replace('/[\s\x{00A0}\x{202F}]/u', '', $brut) : $brut]);
+            $regles["mode_{$cle}"] = ['required', Rule::in(['auto', 'saisie'])];
+            $regles["valeur_{$cle}"] = ['nullable', "required_if:mode_{$cle},saisie", 'integer', 'min:0', 'max:1000000000000'];
+            $noms["valeur_{$cle}"] = $libelle;
+        }
+        $v = $request->validate($regles, [
+            'required_if' => 'Saisissez la valeur à afficher, ou choisissez le calcul automatique.',
+            'integer' => 'Saisissez un nombre entier, sans virgule ni espace.',
+        ], $noms);
+
+        $choix = [];
+        foreach (array_keys(ChiffresCles::LIBELLES) as $cle) {
+            $choix[$cle] = $v["mode_{$cle}"] === 'saisie' ? (int) $v["valeur_{$cle}"] : null;
+        }
+        $changes = $chiffres->enregistrer($choix, $request->user());
+
+        return back()->with('ok', $changes === 0 ? 'Chiffres clés : aucun changement.' : 'Chiffres clés du site public mis à jour.');
+    }
+
+    /** @return array<string, array{libelle: string, calcule: int, saisie: ?int}> */
+    private function chiffresCles(ChiffresCles $chiffres): array
+    {
+        $calcul = $chiffres->calculer();
+        $saisies = $chiffres->saisies();
+
+        $lignes = [];
+        foreach (ChiffresCles::LIBELLES as $cle => $libelle) {
+            $lignes[$cle] = ['libelle' => $libelle, 'calcule' => $calcul[$cle], 'saisie' => $saisies[$cle] ?? null];
+        }
+
+        return $lignes;
     }
 
     public function ajouterMembreBureau(Request $request): RedirectResponse

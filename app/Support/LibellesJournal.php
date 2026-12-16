@@ -24,7 +24,7 @@ class LibellesJournal
         'deces.declare', 'deces.decision', 'appui.verse', 'demande.a_completer', 'demande.refusee', 'message.envoye',
         'message.programme', 'parametre.modifie', 'personne.ajoutee', 'personne.retiree', 'export.adherents',
         'acces.code_provisoire', 'acces.debloque', 'acces.totp_reinitialise', 'compte.cree', 'contenu.modifie',
-        'document.ajoute', 'document.modifie',
+        'chiffres.modifies', 'document.ajoute', 'document.modifie',
         'import.classeur', 'import.adherents', 'import.personnes',
     ];
 
@@ -60,6 +60,7 @@ class LibellesJournal
             'adherent.consulte' => 'Fiche consultée',
             'compte.cree' => 'Compte de gestion créé',
             'contenu.modifie' => 'Texte du site modifié',
+            'chiffres.modifies' => 'Chiffres clés du site modifiés',
             'document.ajoute' => 'Document mis en ligne : '.($n['titre'] ?? ''),
             'document.modifie' => 'Document modifié : '.($n['titre'] ?? ''),
             default => $l->action,
