@@ -43,6 +43,7 @@ Le projet est un site internet adossé à une base de données qui :
 - Présentation, « comment fonctionne la mutuelle » avec les valeurs des paramètres en vigueur.
 - **Chiffres clés calculés automatiquement** : nombre total de personnes déclarées, d'adhérents principaux, de cas de deuil assistés, montant total décaissé.
 - Historique, objectifs, membres du bureau, contact (textes saisis par l'administrateur).
+- **Documents à télécharger** (statuts, règlement intérieur, procès-verbaux…) déposés par l'administrateur, qui choisit pour chacun s'il est public ou réservé aux adhérents (demande du porteur du projet, 16/12/2026).
 - **Demande d'adhésion en ligne** sans compte : téléphone obligatoire, e-mail facultatif, personnes déclarées, ayant droit, question anti-robot simple.
 
 ### Espace adhérent (lecture seule)
@@ -51,6 +52,7 @@ Le projet est un site internet adossé à une base de données qui :
 - Appels de contribution et relevé de compte.
 - Notifications personnelles.
 - Mon compte : informations en lecture, changement du code PIN.
+- Documents de la mutuelle : ceux du site public et ceux réservés aux adhérents.
 
 ### Espace de gestion
 - Tableau de bord et liste « À traiter ».
@@ -60,7 +62,7 @@ Le projet est un site internet adossé à une base de données qui :
 - Décès et appels de contribution.
 - Paiements et reçus.
 - Communications (messages personnalisés, messages automatiques, envoi des e-mails par lots).
-- Paramètres, comptes de gestion, sécurité, contenu du site (administrateur principal).
+- Paramètres, comptes de gestion, sécurité, contenu du site, documents à télécharger (administrateur principal).
 
 ## 1.5 Contraintes
 

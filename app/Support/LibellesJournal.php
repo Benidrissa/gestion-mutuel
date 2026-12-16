@@ -7,6 +7,7 @@ use App\Models\Adherent;
 use App\Models\AuditLog;
 use App\Models\Call;
 use App\Models\Death;
+use App\Models\Document;
 use App\Models\MembershipRequest;
 use App\Models\Message;
 use App\Models\Payment;
@@ -23,6 +24,7 @@ class LibellesJournal
         'deces.declare', 'deces.decision', 'appui.verse', 'demande.a_completer', 'demande.refusee', 'message.envoye',
         'message.programme', 'parametre.modifie', 'personne.ajoutee', 'personne.retiree', 'export.adherents',
         'acces.code_provisoire', 'acces.debloque', 'acces.totp_reinitialise', 'compte.cree', 'contenu.modifie',
+        'document.ajoute', 'document.modifie',
         'import.classeur', 'import.adherents', 'import.personnes',
     ];
 
@@ -58,6 +60,8 @@ class LibellesJournal
             'adherent.consulte' => 'Fiche consultée',
             'compte.cree' => 'Compte de gestion créé',
             'contenu.modifie' => 'Texte du site modifié',
+            'document.ajoute' => 'Document mis en ligne : '.($n['titre'] ?? ''),
+            'document.modifie' => 'Document modifié : '.($n['titre'] ?? ''),
             default => $l->action,
         };
     }
@@ -92,6 +96,7 @@ class LibellesJournal
             'message' => ($m = Message::find($l->subject_id)) ? $m->subject : '—',
             'user' => ($u = User::find($l->subject_id)) ? $u->name : '—',
             'setting' => ($s = Setting::find($l->subject_id)) ? $s->parametre()->libelle() : '—',
+            'document' => ($d = Document::find($l->subject_id)) ? $d->title : '—',
             default => $l->subject_type.' #'.$l->subject_id,
         };
     }

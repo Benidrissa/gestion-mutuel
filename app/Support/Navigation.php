@@ -25,7 +25,7 @@ class Navigation
 
     /**
      * Gestionnaire : les opérations ; consultation : les opérations en lecture ; administrateur :
-     * adhérents, paramètres, journal. Les quatre premières entrées deviennent les onglets du téléphone.
+     * adhérents, paramètres, documents, journal. Les quatre premières entrées deviennent les onglets du téléphone.
      */
     public static function gestion(User $user, int $demandes = 0): array
     {
@@ -39,6 +39,7 @@ class Navigation
             ['route' => 'gestion.communications.index', 'libelle' => 'Communications', 'court' => 'Messages', 'icone' => 'message', 'actif' => 'gestion.communications.*', 'droit' => 'operations.lire'],
             ['route' => 'gestion.reprise.index', 'libelle' => 'Reprise des données', 'court' => 'Reprise', 'icone' => 'import', 'actif' => 'gestion.reprise.*', 'droit' => 'operations.saisir'],
             ['route' => 'gestion.parametres.index', 'libelle' => 'Paramètres', 'court' => 'Paramètres', 'icone' => 'reglages', 'actif' => 'gestion.parametres.*', 'droit' => 'admin'],
+            ['route' => 'gestion.documents.index', 'libelle' => 'Documents', 'court' => 'Documents', 'icone' => 'document', 'actif' => 'gestion.documents.*', 'droit' => 'admin'],
             ['route' => 'gestion.journal', 'libelle' => 'Journal des saisies', 'court' => 'Journal', 'icone' => 'liste', 'actif' => 'gestion.journal', 'droit' => 'admin'],
         ], fn (array $e) => Route::has($e['route']) && $user->can($e['droit'])));
 

@@ -4,6 +4,8 @@ Ce guide s'adresse à la personne qui installe le site de la MCSD sur l'héberge
 
 > **Rien ne se met en production sans l'accord écrit du porteur du projet.** Pour un essai, utilisez un sous-domaine (par exemple `essai.votre-domaine`) et uniquement des données fictives.
 
+> **Hébergement de la MCSD (o2switch, `mutuellemcsd.org`)** : les étapes 0, 2, 4, 5, 7 et 9 sont déjà faites, et le script `deploy/o2switch/publier` fait les étapes 1, 3, 6 (sauf la création de l'administrateur) et 8. Voir `deploy/o2switch/README.md`.
+
 ---
 
 ## 0. Ce qu'il faut avant de commencer
@@ -99,7 +101,7 @@ Dans « Terminal » (ou en SSH), placez-vous dans le dossier :
 cd ~/mcsd
 php artisan key:generate --force       # une seule fois : crée la clé APP_KEY
 php artisan migrate --force            # crée les tables et les paramètres initiaux
-php artisan mcsd:create-admin          # crée le compte de l'administrateur principal
+php artisan mcsd:create-admin --code-provisoire   # crée l'administrateur principal (code provisoire à lui remettre)
 php artisan config:cache && php artisan route:cache && php artisan view:cache
 ```
 
@@ -142,6 +144,7 @@ Elle envoie les e-mails par lots, passe les adhérents à « actif » à la fin 
 - **Automatique** : chaque nuit à 2 h, dans `mcsd/storage/app/private/sauvegardes` (dossier non public), gardée 30 jours.
 - **Copie hors du serveur** : chaque semaine, Paramètres → Sauvegardes → « Télécharger », et rangez le fichier sur un support sûr (il contient des données personnelles).
 - Activez aussi les sauvegardes proposées par l'hébergeur si elles existent.
+- **Fichiers déposés** : la sauvegarde de la base ne contient pas les fichiers rangés dans `mcsd/storage/app/private/justificatifs` et `mcsd/storage/app/private/documents` (justificatifs de décès, documents à télécharger). Ils sont couverts par la sauvegarde des fichiers de l'hébergeur ; sinon, copiez ces deux dossiers de temps en temps. Après une restauration sans eux, un document dont le fichier manque répond « introuvable » : déposez-le à nouveau (Documents → Modifier → Remplacer le fichier).
 
 ### Restaurer une sauvegarde
 

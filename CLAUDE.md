@@ -28,6 +28,7 @@ scripts/dev php artisan test                        # tous les tests (SQLite en 
 scripts/dev php artisan test --filter=R04AppelTest  # un fichier ; --filter=cas_e pour un test
 scripts/dev composer audit
 scripts/paquet                                      # archive de déploiement dans build/
+deploy/o2switch/publier                             # mise en ligne sur o2switch (accord écrit du porteur du projet)
 ```
 
 - Tests nommés d'après les règles : `tests/Unit/Domain/R01…R13`, cas A à Q ; parcours et droits par lot : `tests/Feature/LotN…`.
@@ -35,7 +36,7 @@ scripts/paquet                                      # archive de déploiement da
 - Accès de démonstration après `--seed` : `admin`, `gestionnaire`, `tresorier` / `258036` (double vérification à activer), adhérent `MCSD-0001` / `2580`.
 - Une seule tâche cron en production : `php artisan schedule:run` (e-mails par lots, messages programmés, `mcsd:taches-quotidiennes`, `mcsd:sauvegarder`). Autres commandes : `mcsd:create-admin`, `mcsd:reset-2fa`, `mcsd:restaurer`, `mcsd:importer`.
 - Pas de serveur de développement lancé en tâche de fond : pour voir un écran, un test qui rend la page suffit.
-- Déploiement pas à pas : `docs/deploiement.md` ; revue de sécurité : `docs/revue-securite.md`.
+- Déploiement pas à pas : `docs/deploiement.md` ; hébergement réel (o2switch, `mutuellemcsd.org`) : `deploy/o2switch/README.md` ; revue de sécurité : `docs/revue-securite.md`.
 
 ### Où est le code
 
@@ -75,7 +76,7 @@ Une modification de paramètre ne change jamais une somme déjà due.
 
 **Historique plutôt qu'écrasement**, sans suppression physique : téléphones (la recherche trouve un ancien numéro), ayants droit, statuts, paramètres.
 
-**Rôles et accès** (`docs/01`, 1.3 ; abilities dans `AppServiceProvider`). `adherent` en lecture seule (sauf son propre code PIN). `gestionnaire` : seul à faire les opérations (`operations.saisir` : demandes, adhésions, paiements et annulations, décès et appui hors règle, appels, messages). `admin` : aucun accès aux opérations, arrive sur la liste des adhérents ; seul pour paramètres, comptes, journal, export, sauvegardes. Les deux : fiche adhérent, code provisoire, déblocage (`fiche.saisir`). `consultation` : opérations et fiches en lecture (P1). Droits vérifiés côté serveur par des politiques Laravel. Double vérification TOTP obligatoire pour les trois rôles de gestion avant toute page de gestion. Identifiant de connexion : matricule ou e-mail, jamais le téléphone. Toute écriture d'un compte de gestion va dans `audit_log` (avant et après en JSON, sans code PIN ni secret).
+**Rôles et accès** (`docs/01`, 1.3 ; abilities dans `AppServiceProvider`). `adherent` en lecture seule (sauf son propre code PIN). `gestionnaire` : seul à faire les opérations (`operations.saisir` : demandes, adhésions, paiements et annulations, décès et appui hors règle, appels, messages). `admin` : aucun accès aux opérations, arrive sur la liste des adhérents ; seul pour paramètres, comptes, journal, export, sauvegardes, documents à télécharger. Les deux : fiche adhérent, code provisoire, déblocage (`fiche.saisir`). `consultation` : opérations et fiches en lecture (P1). Droits vérifiés côté serveur par des politiques Laravel. Double vérification TOTP obligatoire pour les trois rôles de gestion avant toute page de gestion. Identifiant de connexion : matricule ou e-mail, jamais le téléphone. Toute écriture d'un compte de gestion va dans `audit_log` (avant et après en JSON, sans code PIN ni secret).
 
 **E-mails** : jamais envoyés directement. Ils passent par la file `database` et partent par lots sous la limite horaire de l'hébergement (paramètre, 100 par heure par défaut, P12).
 

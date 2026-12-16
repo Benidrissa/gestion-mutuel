@@ -41,17 +41,42 @@ Artisan::command('mcsd:taches-quotidiennes', function (TachesQuotidiennes $tache
     $this->info("Passés actifs : {$r['actifs']} · messages : {$r['messages']} · demandes archivées : {$r['demandes_archivees']} · suspendus : {$r['suspendus']} · fichiers de reprise supprimés : {$r['fichiers_reprise']}");
 })->purpose('Fin de carence, rappels et retards, archivage des demandes, fichiers de reprise abandonnés');
 
-Artisan::command('mcsd:create-admin', function (Parametres $parametres) {
+Artisan::command('mcsd:create-admin
+    {--nom= : nom affiché}
+    {--identifiant= : identifiant de connexion}
+    {--email= : adresse e-mail (lien « code PIN oublié »)}
+    {--code-provisoire : donne un code provisoire, à changer à la première connexion, au lieu de demander le code PIN}', function (Parametres $parametres) {
     $this->info("Création d'un compte administrateur principal. La double vérification sera demandée à la première connexion.");
-    $nom = $this->ask('Nom affiché', 'Administrateur principal');
-    $login = $this->ask('Identifiant de connexion', 'admin');
+    $nom = $this->option('nom') ?? $this->ask('Nom affiché', 'Administrateur principal');
+    $login = $this->option('identifiant') ?? $this->ask('Identifiant de connexion', 'admin');
     if (User::where('login', $login)->exists()) {
         $this->error("L'identifiant « {$login} » existe déjà.");
 
         return 1;
     }
-    $email = $this->ask('Adresse e-mail (pour le lien « code PIN oublié »)');
+    $email = $this->option('email') ?? $this->ask('Adresse e-mail (pour le lien « code PIN oublié »)');
     $min = $parametres->entier(Parametre::PinLongueurMinGestion);
+
+    // Code provisoire : la personne qui lance la commande ne connaîtra pas le code PIN définitif,
+    // choisi par l'administrateur à sa première connexion.
+    if ($this->option('code-provisoire')) {
+        $longueur = max(8, $min);
+        do {
+            $pin = str_pad((string) random_int(0, 10 ** $longueur - 1), $longueur, '0', STR_PAD_LEFT);
+        } while (CodePin::verifier($pin, $longueur) !== null);
+        $heures = $parametres->entier(Parametre::DureeCodeProvisoireHeures);
+        $user = Journal::avec('compte.cree', 'Commande mcsd:create-admin (code provisoire)', fn () => User::create([
+            'role' => Role::Admin, 'name' => $nom, 'login' => $login, 'email' => $email ? mb_strtolower($email) : null,
+            'pin_hash' => Hash::make($pin), 'pin_temporary' => true, 'pin_expires_at' => now()->addHours($heures),
+            'activated_at' => now(), 'is_active' => true,
+        ]));
+        $this->info("Compte « {$user->login} » créé. Code provisoire, valable {$heures} heures, à remettre en main propre :");
+        $this->line($pin);
+        $this->info("À la première connexion : choisir son code PIN, puis activer la double vérification avec une application d'authentification.");
+
+        return 0;
+    }
+
     $pin = $this->secret("Code PIN (au moins {$min} chiffres)");
     if ($erreur = CodePin::verifier((string) $pin, $min)) {
         $this->error($erreur);

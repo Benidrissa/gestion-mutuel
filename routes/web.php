@@ -7,6 +7,7 @@ use App\Http\Controllers\Auth\DoubleVerificationController;
 use App\Http\Controllers\Gestion;
 use App\Http\Controllers\Public\AccueilController;
 use App\Http\Controllers\Public\DemandeController;
+use App\Http\Controllers\Public\DocumentController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -20,6 +21,7 @@ Route::get('/donnees-personnelles', [AccueilController::class, 'donnees'])->name
 Route::get('/adhesion', [DemandeController::class, 'create'])->name('adhesion.create');
 Route::post('/adhesion', [DemandeController::class, 'store'])->middleware('throttle:demandes')->name('adhesion.store');
 Route::get('/adhesion/envoyee', [DemandeController::class, 'envoyee'])->name('adhesion.envoyee');
+Route::get('/documents/{document}', [DocumentController::class, 'telecharger'])->name('documents.telecharger');
 
 // ---------- Connexion ----------
 Route::middleware('guest')->group(function () {
@@ -54,6 +56,7 @@ Route::middleware(['auth', 'role:adherent', 'pin.definitif'])->prefix('espace')-
     Route::get('/notifications', [Adherent\EspaceController::class, 'notifications'])->name('notifications');
     Route::post('/notifications/tout-lu', [Adherent\EspaceController::class, 'toutLu'])->name('notifications.lues');
     Route::get('/recus/{paiement}', [Adherent\EspaceController::class, 'recu'])->name('recu');
+    Route::get('/documents/{document}', [Adherent\EspaceController::class, 'document'])->name('documents.telecharger');
     Route::get('/compte', [Adherent\CompteController::class, 'index'])->name('compte');
     Route::post('/compte/code-pin', [Adherent\CompteController::class, 'changerPin'])->name('compte.pin');
 });
@@ -133,6 +136,12 @@ Route::middleware(['auth', 'role:gestion', 'pin.definitif', 'totp'])->prefix('ge
         Route::post('/parametres/textes/{texte}', [Gestion\ParametreController::class, 'contenu'])->name('parametres.textes');
         Route::post('/parametres/bureau', [Gestion\ParametreController::class, 'ajouterMembreBureau'])->name('parametres.bureau.store');
         Route::post('/parametres/bureau/{membre}', [Gestion\ParametreController::class, 'basculerMembreBureau'])->name('parametres.bureau.basculer');
+        // Documents à télécharger (statuts, règlement intérieur…) : site public ou espace adhérent.
+        Route::get('/documents', [Gestion\DocumentController::class, 'index'])->name('documents.index');
+        Route::post('/documents', [Gestion\DocumentController::class, 'store'])->name('documents.store');
+        Route::get('/documents/{document}/modifier', [Gestion\DocumentController::class, 'edit'])->name('documents.edit');
+        Route::put('/documents/{document}', [Gestion\DocumentController::class, 'update'])->name('documents.update');
+        Route::get('/documents/{document}/fichier', [Gestion\DocumentController::class, 'telecharger'])->name('documents.fichier');
         Route::post('/sauvegardes', [Gestion\SauvegardeController::class, 'store'])->name('sauvegardes.store');
         Route::get('/sauvegardes/{nom}', [Gestion\SauvegardeController::class, 'telecharger'])->name('sauvegardes.telecharger');
     });

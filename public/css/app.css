@@ -203,6 +203,12 @@ dl.infos dd { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
 .check-list li { display: flex; gap: 8px; align-items: flex-start; }
 .check-list .ok { color: var(--vert); font-weight: 700; }
 .check-list .ko { color: var(--alerte); font-weight: 700; }
+/* Documents à télécharger (espace adhérent) : un lien par ligne, zone à toucher de 44 px au moins. */
+.docs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.docs li + li { border-top: 1px solid var(--bord-2); }
+.docs a { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 44px; padding: 8px 0; text-decoration: none; }
+.docs .doc-titre { font-weight: 600; text-decoration: underline; }
+.docs .doc-info { font-size: 13px; color: var(--texte-2); }
 
 /* ---------- Formulaires ---------- */
 form { margin: 0; }
