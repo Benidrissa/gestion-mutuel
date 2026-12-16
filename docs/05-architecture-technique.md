@@ -48,7 +48,7 @@ Les règles de gestion vivent dans `app/Domain`, sans dépendre des contrôleurs
 
 ## 5.4 Déploiement sur un hébergement mutualisé
 
-1. Vérifier PHP 8.2+, les extensions (`pdo_mysql`, `mbstring`, `openssl`, `intl`, `gd`, `sodium` si possible), MySQL/MariaDB, l'accès SSH ou le gestionnaire de fichiers, le cron.
+1. Vérifier PHP 8.2+, les extensions (`pdo_mysql`, `mbstring`, `openssl`, `zip` pour la reprise des données, `intl`, `gd`, `sodium` si possible), MySQL/MariaDB, l'accès SSH ou le gestionnaire de fichiers, le cron.
 2. Faire pointer le domaine (ou sous-domaine) vers le dossier `public/` de l'application ; si impossible, appliquer la méthode documentée pour un dossier racine imposé.
 3. Activer HTTPS avec le certificat gratuit proposé par l'hébergeur (Let's Encrypt ou AutoSSL).
 4. Créer la base et l'utilisateur, renseigner `.env` (jamais versionné), générer la clé de l'application.

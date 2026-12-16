@@ -5,7 +5,11 @@
 # Contexte de construction : l'archive de scripts/paquet, extraite (code + vendor, sans tests).
 FROM php:8.3-apache-bookworm
 
-RUN docker-php-ext-install pdo_mysql opcache \
+# zip : modèle Excel et classeur de la reprise des données (ZipArchive).
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libzip-dev \
+    && docker-php-ext-install pdo_mysql opcache zip \
+    && rm -rf /var/lib/apt/lists/* \
     && a2enmod rewrite headers \
     && sed -ri 's/^Listen 80$/Listen 8080/' /etc/apache2/ports.conf \
     && chown -R www-data:www-data /var/run/apache2 /var/lock/apache2 /var/log/apache2
