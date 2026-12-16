@@ -189,6 +189,17 @@ Fiche d'adhésion en 6 sections, remplie avec l'adhérent ou reprise d'une deman
 - **Sécurité des accès** : longueur minimale du code PIN (4), codes interdits, essais avant blocage (5, puis 15 minutes), déblocage par l'administrateur après 3 blocages, durée du lien (30 minutes) et du code provisoire (48 heures), double vérification obligatoire pour la gestion, envoi des e-mails par la messagerie de l'hébergement, limite des demandes en ligne (3 par numéro et par jour), confirmation des numéros tous les 12 mois.
 - Contenu du site public : historique, objectifs, bureau, coordonnées.
 
+### 5.10 Reprise des données (`GestionReprise`) — gestionnaire
+Écran ajouté après la maquette (P22), dans le même style ; accès par le menu et par le bouton « Importer (Excel) » de la liste des adhérents.
+1. **Remplir le modèle Excel** : bouton de téléchargement. Le classeur a trois feuilles : « Lisez-moi » (marche à suivre, chaque colonne expliquée avec un exemple), « Adhérents » (une ligne par adhérent principal) et « Personnes » (une ligne par personne déclarée, rattachée par le matricule). En-tête figé, colonnes au format texte (le 0 des numéros est gardé), listes déroulantes (sexe, statut, lien) et aide à la saisie sur chaque colonne ; colonnes obligatoires marquées *.
+2. **Vérifier le fichier** : dépôt du classeur (.xlsx, 5 Mo et 2 000 lignes par feuille au plus). Rien n'est enregistré à cette étape.
+3. **Vérifier le résumé, puis importer** :
+   - s'il y a des erreurs : leur nombre, puis un tableau « Problème · Feuille · Ligne » (toutes les erreurs d'une ligne à la fois) ; pas de bouton d'import ;
+   - sinon : adhérents à créer par statut, matricules repris ou attribués, personnes déclarées, nombre et total des dettes et des avances d'ouverture, à comparer avec les registres ;
+   - « À vérifier » : doublons possibles (téléphone déjà enregistré ou répété, personne déjà déclarée), colonnes ignorées ; ils n'empêchent pas l'import ;
+   - boutons « Importer … » (avec confirmation) et « Retirer ce fichier ».
+L'import se fait en une fois : tout ou rien, journalisé, impossible à lancer deux fois avec le même fichier. Si les données ont changé depuis la vérification (un matricule saisi entre-temps), rien n'est importé et les erreurs s'affichent.
+
 ## 6. Points à trancher
 
 1. **Rôles de gestion** : le cahier parle d'« administrateur principal » et d'« administrateurs », votre message de « gestionnaire ». La maquette propose : l'administrateur principal gère les paramètres et les comptes de gestion ; le gestionnaire saisit tout le reste. Faut-il un rôle « consultation » (trésorier, commissaire aux comptes) ?

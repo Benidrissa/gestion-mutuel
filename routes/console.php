@@ -38,8 +38,8 @@ Artisan::command('mcsd:messages-programmes', function (MessageService $messages)
 
 Artisan::command('mcsd:taches-quotidiennes', function (TachesQuotidiennes $taches) {
     $r = $taches->executer();
-    $this->info("Passés actifs : {$r['actifs']} · messages : {$r['messages']} · demandes archivées : {$r['demandes_archivees']} · suspendus : {$r['suspendus']}");
-})->purpose('Fin de carence, rappels et retards, archivage des demandes');
+    $this->info("Passés actifs : {$r['actifs']} · messages : {$r['messages']} · demandes archivées : {$r['demandes_archivees']} · suspendus : {$r['suspendus']} · fichiers de reprise supprimés : {$r['fichiers_reprise']}");
+})->purpose('Fin de carence, rappels et retards, archivage des demandes, fichiers de reprise abandonnés');
 
 Artisan::command('mcsd:create-admin', function (Parametres $parametres) {
     $this->info("Création d'un compte administrateur principal. La double vérification sera demandée à la première connexion.");
@@ -106,25 +106,39 @@ Artisan::command('mcsd:restaurer {fichier} {--force : vide d\'abord les tables (
     return 0;
 })->purpose('Restaure une sauvegarde sur une base vide (après php artisan migrate)');
 
-Artisan::command('mcsd:importer {type : adherents ou personnes} {fichier} {--essai : vérifier le fichier sans rien enregistrer}', function (App\Services\ImportService $import, string $type, string $fichier) {
-    if (! in_array($type, ['adherents', 'personnes'], true)) {
-        $this->error('Type inconnu : adherents ou personnes.');
+Artisan::command('mcsd:importer {type : classeur (modèle Excel .xlsx), adherents ou personnes (fichiers CSV)} {fichier} {--essai : vérifier le fichier sans rien enregistrer}', function (App\Services\ImportService $import, string $type, string $fichier) {
+    $essai = (bool) $this->option('essai');
+    $rapport = match ($type) {
+        'classeur' => $import->classeur($fichier, $essai),
+        'adherents' => $import->adherents($fichier, $essai),
+        'personnes' => $import->personnes($fichier, $essai),
+        default => null,
+    };
+    if ($rapport === null) {
+        $this->error('Type inconnu : classeur, adherents ou personnes.');
 
         return 1;
     }
-    $r = $type === 'adherents' ? $import->adherents($fichier, (bool) $this->option('essai')) : $import->personnes($fichier, (bool) $this->option('essai'));
-    foreach ($r['erreurs'] as $e) {
-        $this->error($e);
+    foreach ($rapport->avertissements as $a) {
+        $this->warn('À vérifier — '.App\Services\RapportImport::texte($a));
     }
-    if ($r['erreurs'] !== []) {
+    foreach ($rapport->erreurs as $e) {
+        $this->error(App\Services\RapportImport::texte($e));
+    }
+    if ($rapport->erreurs !== []) {
         $this->warn('Rien n\'a été enregistré. Corrigez le fichier puis relancez.');
 
         return 1;
     }
-    $this->info($this->option('essai') ? "Fichier correct : {$r['valides']} ligne(s) prête(s) à importer." : "{$r['importes']} ligne(s) importée(s).");
+    $this->info($essai ? "Fichier correct : {$rapport->resume()} prêts à importer." : "Import terminé : {$rapport->resume()}.");
 
     return 0;
-})->purpose('Reprise des données (P22) : importe des adhérents ou des personnes depuis un fichier CSV');
+})->purpose('Reprise des données (P22) : importe le classeur Excel du modèle, ou des adhérents ou personnes depuis un fichier CSV');
+
+Artisan::command('mcsd:modele-reprise {fichier=docs/modele-reprise-mcsd.xlsx}', function (App\Services\ModeleImport $modele, string $fichier) {
+    file_put_contents($fichier, $modele->contenu());
+    $this->info("Modèle de reprise des données écrit dans {$fichier}.");
+})->purpose('Écrit le modèle Excel de la reprise des données (le même que sur l\'écran Reprise des données)');
 
 Artisan::command('mcsd:acces-demo', function () {
     if (app()->isProduction()) {

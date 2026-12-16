@@ -191,32 +191,40 @@ Le fichier doit se trouver dans `storage/app/private/sauvegardes/` (ou indiquez 
 - [ ] Copie de `APP_KEY` rangée en lieu sûr.
 - [ ] Aucune donnée fictive en production (la base est créée par `migrate`, jamais par `db:seed`).
 
-## Annexe B — Reprise des registres existants (fichiers CSV)
+## Annexe B — Reprise des registres existants
 
-Les adhérents déjà inscrits sur papier ou dans Excel peuvent être importés. Enregistrez le tableau Excel en **CSV (séparateur point-virgule), UTF-8**. Dates au format `jj/mm/aaaa`.
+Les adhérents déjà inscrits sur papier ou dans Excel s'importent en une fois, avec leurs personnes déclarées et leur solde d'ouverture.
 
-**adherents.csv** — une ligne par adhérent principal :
+### Par l'écran « Reprise des données » (gestionnaire)
+
+1. Espace de gestion → **Reprise des données** (ou « Importer (Excel) » sur la liste des adhérents) → **Télécharger le modèle Excel**.
+2. Remplir la feuille « Adhérents » (une ligne par adhérent principal) et la feuille « Personnes » (une ligne par personne déclarée, avec le matricule de son adhérent). La feuille « Lisez-moi » explique chaque colonne. Enregistrer au format **Classeur Excel (.xlsx)**.
+3. Déposer le fichier → **Vérifier le fichier**. Chaque erreur est listée avec sa feuille et sa ligne ; tant qu'il en reste une, rien ne peut être importé.
+4. Fichier correct : comparer le résumé (adhérents par statut, personnes, total des dettes et des avances) avec les registres, regarder les points « À vérifier » (doublons possibles), puis **Importer**.
+
+Le même modèle est versionné dans `docs/modele-reprise-mcsd.xlsx`, pour commencer la saisie avant la mise en ligne (`php artisan mcsd:modele-reprise` le régénère). Au-delà de 2 000 lignes par feuille, découper le classeur en plusieurs fichiers (les personnes d'un adhérent peuvent être importées après lui).
+
+### En ligne de commande
+
+Le même classeur :
+
+```bash
+php artisan mcsd:importer classeur reprise.xlsx --essai   # vérifier sans rien enregistrer
+php artisan mcsd:importer classeur reprise.xlsx
+```
+
+Ou deux fichiers **CSV (séparateur point-virgule), UTF-8** dont la ligne d'en-tête reprend les clés ci-dessous (les colonnes facultatives peuvent manquer) :
 
 ```
 matricule;nom;prenoms;date_naissance;sexe;telephone;second_telephone;email;quartier;date_adhesion;statut;ayant_droit_nom;ayant_droit_lien;ayant_droit_telephone;solde_ouverture
 MCSD-0042;KOFFI;Aya Marie;14/03/1970;F;07 00 00 00 42;;;Cocody;10/01/2019;actif;KOFFI Jean;frère;05 00 00 00 11;-3000
 ```
 
-- `matricule` : celui déjà utilisé sur les reçus et cartes ; laissez vide pour en attribuer un nouveau.
-- `statut` : `actif` (par défaut), `suspendu`, `parti` ou `decede`.
-- `solde_ouverture` : négatif si l'adhérent doit de l'argent, positif s'il a une avance, 0 sinon.
-
-**personnes.csv** — une ligne par personne déclarée (hors adhérent principal) :
-
 ```
 matricule;nom;lien;lien_detail;date_naissance;sexe;date_declaration
 MCSD-0042;KOFFI Junior;enfant;;03/09/2012;M;10/01/2019
 MCSD-0042;KOUASSI Awa;autre;Mère;;F;15/06/2021
 ```
-
-- `lien` : `conjoint`, `enfant` ou `autre` (avec `lien_detail`, ex. mère).
-
-Vérifiez d'abord, sans rien enregistrer, puis importez :
 
 ```bash
 php artisan mcsd:importer adherents adherents.csv --essai
@@ -225,4 +233,14 @@ php artisan mcsd:importer personnes personnes.csv --essai
 php artisan mcsd:importer personnes personnes.csv
 ```
 
-Chaque erreur est signalée avec son numéro de ligne ; tant qu'il en reste une, rien n'est enregistré. Les frais initiaux sont considérés comme payés ; la carence est calculée à partir de la date d'adhésion ou de déclaration. Ensuite, les adhérents qui ont une adresse e-mail peuvent recevoir leur lien d'activation (fiche → « Accès en ligne ») ; les autres reçoivent un code provisoire de l'administrateur.
+### Règles de la reprise
+
+- `matricule` : celui déjà utilisé sur les reçus et cartes ; vide, un nouveau est attribué (après les matricules repris). Une personne est rattachée à son adhérent par le matricule : donnez-en un à chaque adhérent qui a des personnes.
+- Dates au format `jj/mm/aaaa` (ou `aaaa-mm-jj`), jamais dans le futur ; une date de déclaration ne précède pas l'adhésion.
+- Téléphones avec le 0 du début ou l'indicatif : un numéro dont Excel a retiré le 0 est refusé plutôt que deviné.
+- `statut` : `actif` (par défaut), `suspendu`, `parti` ou `décédé`. `lien` : `conjoint`, `enfant` ou `autre` (avec `lien_detail`, ex. mère).
+- `solde_ouverture` : négatif si l'adhérent doit de l'argent, positif s'il a une avance, 0 ou vide sinon ; francs entiers, sans décimales.
+- Les frais initiaux sont considérés comme payés ; la carence est calculée à partir de la date d'adhésion ou de déclaration.
+- Tout ou rien : tant qu'il reste une erreur, rien n'est enregistré. Chaque création est inscrite au journal. N'importez un fichier qu'une fois : un second import créerait des doublons pour les adhérents sans matricule (l'écran signale les téléphones déjà enregistrés).
+
+Ensuite, les adhérents qui ont une adresse e-mail peuvent recevoir leur lien d'activation (fiche → « Accès en ligne ») ; les autres reçoivent un code provisoire du gestionnaire ou de l'administrateur.

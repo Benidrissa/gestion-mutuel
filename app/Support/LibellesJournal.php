@@ -23,6 +23,7 @@ class LibellesJournal
         'deces.declare', 'deces.decision', 'appui.verse', 'demande.a_completer', 'demande.refusee', 'message.envoye',
         'message.programme', 'parametre.modifie', 'personne.ajoutee', 'personne.retiree', 'export.adherents',
         'acces.code_provisoire', 'acces.debloque', 'acces.totp_reinitialise', 'compte.cree', 'contenu.modifie',
+        'import.classeur', 'import.adherents', 'import.personnes',
     ];
 
     public static function operation(AuditLog $l): string
@@ -47,6 +48,7 @@ class LibellesJournal
             'personne.ajoutee' => 'Personne ajoutée : '.($n['nom'] ?? ''),
             'personne.retiree' => 'Personne retirée',
             'export.adherents' => 'Export des adhérents',
+            'import.classeur', 'import.adherents', 'import.personnes' => 'Reprise des données : '.self::reprise($n),
             'acces.code_provisoire' => 'Code PIN provisoire généré',
             'acces.debloque' => 'Accès débloqué',
             'acces.totp_reinitialise' => 'Double vérification réinitialisée',
@@ -60,10 +62,24 @@ class LibellesJournal
         };
     }
 
+    /** « 12 adhérents et 30 personnes » ; « 12 lignes » pour un import fait avant le classeur Excel. */
+    private static function reprise(array $n): string
+    {
+        if (isset($n['lignes'])) {
+            return pluriel((int) $n['lignes'], 'ligne');
+        }
+        $parties = array_filter([
+            ($n['adherents'] ?? 0) > 0 ? pluriel((int) $n['adherents'], 'adhérent') : null,
+            ($n['personnes'] ?? 0) > 0 ? pluriel((int) $n['personnes'], 'personne') : null,
+        ]);
+
+        return $parties === [] ? 'aucune ligne' : implode(' et ', $parties);
+    }
+
     public static function concerne(AuditLog $l): string
     {
         if (! $l->subject_type || ! $l->subject_id) {
-            return $l->action === 'message.envoye' ? 'Plusieurs adhérents' : '—';
+            return in_array($l->action, ['message.envoye', 'import.classeur', 'import.adherents', 'import.personnes'], true) ? 'Plusieurs adhérents' : '—';
         }
 
         return match ($l->subject_type) {
