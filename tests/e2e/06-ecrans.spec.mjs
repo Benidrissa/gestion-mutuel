@@ -5,7 +5,7 @@ import { fichierEtat, sansDebordement } from './lib/outils.mjs';
 const ECRANS = {
   public: ['/', '/adhesion', '/connexion', '/code-pin-oublie', '/donnees-personnelles'],
   gestionnaire: ['/gestion', '/gestion/adherents', '/gestion/adherents/1', '/gestion/demandes', '/gestion/adhesions/nouvelle',
-    '/gestion/paiements?adherent=2', '/gestion/deces', '/gestion/communications'],
+    '/gestion/paiements?adherent=2', '/gestion/deces', '/gestion/communications', '/gestion/reprise'],
   administrateur: ['/gestion/adherents', '/gestion/adherents/1', '/gestion/parametres', '/gestion/journal'],
   adherent: ['/espace', '/espace/personnes', '/espace/cotisations', '/espace/notifications', '/espace/compte'],
 };

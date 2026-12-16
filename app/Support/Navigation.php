@@ -37,6 +37,7 @@ class Navigation
             ['route' => 'gestion.adhesions.create', 'libelle' => 'Nouvelle adhésion', 'court' => 'Adhésion', 'icone' => 'ajout', 'actif' => 'gestion.adhesions.*', 'droit' => 'operations.saisir'],
             ['route' => 'gestion.deces.index', 'libelle' => 'Décès et appels', 'court' => 'Décès', 'icone' => 'liste', 'actif' => 'gestion.deces.*', 'droit' => 'operations.lire'],
             ['route' => 'gestion.communications.index', 'libelle' => 'Communications', 'court' => 'Messages', 'icone' => 'message', 'actif' => 'gestion.communications.*', 'droit' => 'operations.lire'],
+            ['route' => 'gestion.reprise.index', 'libelle' => 'Reprise des données', 'court' => 'Reprise', 'icone' => 'import', 'actif' => 'gestion.reprise.*', 'droit' => 'operations.saisir'],
             ['route' => 'gestion.parametres.index', 'libelle' => 'Paramètres', 'court' => 'Paramètres', 'icone' => 'reglages', 'actif' => 'gestion.parametres.*', 'droit' => 'admin'],
             ['route' => 'gestion.journal', 'libelle' => 'Journal des saisies', 'court' => 'Journal', 'icone' => 'liste', 'actif' => 'gestion.journal', 'droit' => 'admin'],
         ], fn (array $e) => Route::has($e['route']) && $user->can($e['droit'])));
