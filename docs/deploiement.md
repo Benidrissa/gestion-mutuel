@@ -144,6 +144,7 @@ Elle envoie les e-mails par lots, passe les adhérents à « actif » à la fin 
 - **Automatique** : chaque nuit à 2 h, dans `mcsd/storage/app/private/sauvegardes` (dossier non public), gardée 30 jours.
 - **Copie hors du serveur** : chaque semaine, Paramètres → Sauvegardes → « Télécharger », et rangez le fichier sur un support sûr (il contient des données personnelles).
 - Activez aussi les sauvegardes proposées par l'hébergeur si elles existent.
+- **Fichiers déposés** : la sauvegarde de la base ne contient pas les fichiers rangés dans `mcsd/storage/app/private/justificatifs` et `mcsd/storage/app/private/documents` (justificatifs de décès, documents à télécharger). Ils sont couverts par la sauvegarde des fichiers de l'hébergeur ; sinon, copiez ces deux dossiers de temps en temps. Après une restauration sans eux, un document dont le fichier manque répond « introuvable » : déposez-le à nouveau (Documents → Modifier → Remplacer le fichier).
 
 ### Restaurer une sauvegarde
 

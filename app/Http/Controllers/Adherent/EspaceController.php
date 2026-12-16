@@ -4,18 +4,22 @@ namespace App\Http\Controllers\Adherent;
 
 use App\Enums\StatutPersonne;
 use App\Enums\TypeMouvement;
+use App\Enums\VisibiliteDocument;
 use App\Http\Controllers\Controller;
 use App\Models\Allocation;
+use App\Models\Document;
 use App\Models\LedgerEntry;
 use App\Models\MessageRecipient;
 use App\Models\Payment;
 use App\Services\CompteService;
+use App\Services\DocumentService;
 use App\Services\StatutService;
 use App\Support\ContenuSite;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
  * Espace adhérent, en consultation seule. Aucune adresse ne contient l'identifiant d'un adhérent :
@@ -52,7 +56,16 @@ class EspaceController extends Controller
             'actifDepuis' => $statuts->actifDepuis($adherent),
             'notifications' => MessageRecipient::where('adherent_id', $adherent->id)->orderByDesc('created_at')->orderByDesc('id')->limit(3)->get(),
             'commentPayer' => ContenuSite::texte('comment_payer'),
+            'documents' => Document::visiblesPour(VisibiliteDocument::pourAdherents())->get(),
         ]);
+    }
+
+    /** Documents de la mutuelle : ceux du site public et ceux réservés aux adhérents. */
+    public function document(Document $document, DocumentService $documents): StreamedResponse
+    {
+        abort_unless(in_array($document->visibility->value, VisibiliteDocument::pourAdherents(), true), 404);
+
+        return $documents->telecharger($document);
     }
 
     public function personnes(Request $request, CompteService $comptes): View

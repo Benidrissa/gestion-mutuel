@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Public;
 
 use App\Domain\Parametres\Parametre;
 use App\Domain\Parametres\Parametres;
+use App\Enums\VisibiliteDocument;
 use App\Http\Controllers\Controller;
 use App\Models\BoardMember;
+use App\Models\Document;
 use App\Services\ChiffresCles;
 use App\Support\ContenuSite;
 use Illuminate\View\View;
@@ -34,6 +36,7 @@ class AccueilController extends Controller
                 'Permanence' => ContenuSite::texte('contact_permanence'),
             ],
             'bureau' => $bureau,
+            'documents' => Document::visiblesPour([VisibiliteDocument::Public->value])->get(),
         ]);
     }
 
