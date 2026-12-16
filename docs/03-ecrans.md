@@ -194,8 +194,8 @@ Fiche d'adhésion en 6 sections, remplie avec l'adhérent ou reprise d'une deman
 - Contenu du site public : historique, objectifs, bureau, coordonnées.
 - Chiffres clés « Nos actions en chiffres » (dans Contenu du site public) : pour chacun des quatre chiffres, une liste « Valeur affichée » (« Calcul automatique : *valeur calculée* » ou « Valeur saisie ») et un champ « Nombre à afficher » (« Montant à afficher (F) » pour le montant), lu seulement si « Valeur saisie » est choisi ; un seul bouton « Enregistrer les chiffres clés ». Chaque changement passe au journal (`chiffres.modifies`, avant et après).
 
-### 5.10 Reprise des données (`GestionReprise`) — gestionnaire
-Écran ajouté après la maquette (P22), dans le même style ; accès par le menu et par le bouton « Importer (Excel) » de la liste des adhérents.
+### 5.10 Reprise des données (`GestionReprise`) — gestionnaire et administrateur principal
+Écran ajouté après la maquette (P22), dans le même style ; accès par le menu et par le bouton « Importer (Excel) » de la liste des adhérents. Ouvert aussi à l'administrateur le 16/12/2026 (demande du porteur du projet) ; pour lui, l'entrée du menu est sous « Plus » sur téléphone. La consultation n'y a pas accès.
 1. **Remplir le modèle Excel** : bouton de téléchargement. Le classeur a trois feuilles : « Lisez-moi » (marche à suivre, chaque colonne expliquée avec un exemple), « Adhérents » (une ligne par adhérent principal) et « Personnes » (une ligne par personne déclarée, rattachée par le matricule). En-tête figé, colonnes au format texte (le 0 des numéros est gardé), listes déroulantes (sexe, statut, lien) et aide à la saisie sur chaque colonne ; colonnes obligatoires marquées *.
 2. **Vérifier le fichier** : dépôt du classeur (.xlsx, 5 Mo et 2 000 lignes par feuille au plus). Rien n'est enregistré à cette étape.
 3. **Vérifier le résumé, puis importer** :

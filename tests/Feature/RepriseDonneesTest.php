@@ -30,20 +30,23 @@ class RepriseDonneesTest extends TestCase
         $this->le('2026-12-14');
     }
 
-    public function test_seul_le_gestionnaire_accede_a_la_reprise(): void
+    /** Gestionnaire et administrateur (décision du porteur du projet, 16/12/2026) ; pas la consultation. */
+    public function test_le_gestionnaire_et_l_administrateur_accedent_a_la_reprise(): void
     {
-        $this->enGestion($this->gestionnaire());
-        $this->get(route('gestion.reprise.index'))->assertOk()->assertSee('Télécharger le modèle Excel');
-        $this->get(route('gestion.adherents.index'))->assertSee('Reprise des données</a>', false)->assertSee('Importer (Excel)');
-
-        foreach ([Role::Admin, Role::Consultation] as $role) {
+        foreach ([Role::Gestionnaire, Role::Admin] as $role) {
             $this->enGestion($this->compteGestion($role));
-            $this->get(route('gestion.reprise.index'))->assertForbidden();
-            $this->get(route('gestion.reprise.modele'))->assertForbidden();
-            $this->post(route('gestion.reprise.verifier'), ['fichier' => $this->upload()])->assertForbidden();
-            $this->post(route('gestion.reprise.importer'), ['empreinte' => 'x'])->assertForbidden();
-            $this->get(route('gestion.adherents.index'))->assertDontSee('Reprise des données</a>', false)->assertDontSee('Importer (Excel)');
+            $this->get(route('gestion.reprise.index'))->assertOk()->assertSee('Télécharger le modèle Excel');
+            $this->get(route('gestion.reprise.modele'))->assertOk();
+            $this->get(route('gestion.adherents.index'))->assertSee('Reprise des données</a>', false)->assertSee('Importer (Excel)');
         }
+
+        $this->enGestion($this->compteGestion(Role::Consultation));
+        $this->get(route('gestion.reprise.index'))->assertForbidden();
+        $this->get(route('gestion.reprise.modele'))->assertForbidden();
+        $this->post(route('gestion.reprise.verifier'), ['fichier' => $this->upload()])->assertForbidden();
+        $this->post(route('gestion.reprise.importer'), ['empreinte' => 'x'])->assertForbidden();
+        $this->post(route('gestion.reprise.annuler'))->assertForbidden();
+        $this->get(route('gestion.adherents.index'))->assertDontSee('Reprise des données</a>', false)->assertDontSee('Importer (Excel)');
         $this->assertSame([], Storage::disk('local')->allFiles(), 'aucun fichier déposé');
 
         $adherent = $this->adherentActif();
@@ -148,6 +151,25 @@ class RepriseDonneesTest extends TestCase
         $this->post(route('gestion.reprise.importer'), ['empreinte' => $m[1]])
             ->assertRedirect(route('gestion.reprise.index'))->assertSessionHas('erreur');
         $this->assertSame(3, Adherent::count(), 'un second envoi n’importe rien');
+    }
+
+    public function test_l_administrateur_importe_le_classeur(): void
+    {
+        $admin = $this->enGestion($this->admin());
+
+        $this->post(route('gestion.reprise.verifier'), ['fichier' => $this->upload()])
+            ->assertRedirect(route('gestion.reprise.index').'#verification');
+        $page = $this->get(route('gestion.reprise.index'))->assertOk()->assertSee('Importer 3 adhérents et 3 personnes déclarées');
+        preg_match('/name="empreinte" value="([0-9a-f]{64})"/', $page->getContent(), $m);
+
+        $this->post(route('gestion.reprise.importer'), ['empreinte' => $m[1]])
+            ->assertRedirect(route('gestion.adherents.index'))
+            ->assertSessionHas('ok', fn ($t) => str_starts_with($t, 'Import terminé : 3 adhérents et 3 personnes déclarées.'));
+
+        $this->assertSame(3, Adherent::count());
+        $this->assertSame($admin->id, AuditLog::where('action', 'import.classeur')->sole()->user_id);
+        $this->get(route('gestion.adherents.index'))->assertOk()->assertSee('MCSD-0042');
+        $this->assertSame([], Storage::disk('local')->allFiles(), 'fichier supprimé après l’import');
     }
 
     public function test_un_classeur_avec_des_erreurs_n_importe_rien(): void
