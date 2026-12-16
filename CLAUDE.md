@@ -28,6 +28,7 @@ scripts/dev php artisan test                        # tous les tests (SQLite en 
 scripts/dev php artisan test --filter=R04AppelTest  # un fichier ; --filter=cas_e pour un test
 scripts/dev composer audit
 scripts/paquet                                      # archive de déploiement dans build/
+deploy/o2switch/publier                             # mise en ligne sur o2switch (accord écrit du porteur du projet)
 ```
 
 - Tests nommés d'après les règles : `tests/Unit/Domain/R01…R13`, cas A à Q ; parcours et droits par lot : `tests/Feature/LotN…`.
@@ -35,7 +36,7 @@ scripts/paquet                                      # archive de déploiement da
 - Accès de démonstration après `--seed` : `admin`, `gestionnaire`, `tresorier` / `258036` (double vérification à activer), adhérent `MCSD-0001` / `2580`.
 - Une seule tâche cron en production : `php artisan schedule:run` (e-mails par lots, messages programmés, `mcsd:taches-quotidiennes`, `mcsd:sauvegarder`). Autres commandes : `mcsd:create-admin`, `mcsd:reset-2fa`, `mcsd:restaurer`, `mcsd:importer`.
 - Pas de serveur de développement lancé en tâche de fond : pour voir un écran, un test qui rend la page suffit.
-- Déploiement pas à pas : `docs/deploiement.md` ; revue de sécurité : `docs/revue-securite.md`.
+- Déploiement pas à pas : `docs/deploiement.md` ; hébergement réel (o2switch, `mutuellemcsd.org`) : `deploy/o2switch/README.md` ; revue de sécurité : `docs/revue-securite.md`.
 
 ### Où est le code
 
