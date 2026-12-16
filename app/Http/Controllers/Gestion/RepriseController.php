@@ -15,7 +15,7 @@ use Illuminate\View\View;
 use Throwable;
 
 /**
- * Reprise des données (P22), gestionnaire seul : télécharger le modèle Excel, déposer le classeur
+ * Reprise des données (P22), gestionnaire et administrateur : télécharger le modèle Excel, déposer le classeur
  * rempli (vérifié sans rien enregistrer), puis confirmer l'import. Le fichier déposé reste sur le
  * disque local (non public) jusqu'à l'import, l'abandon ou la tâche quotidienne du lendemain.
  */

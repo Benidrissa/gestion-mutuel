@@ -59,6 +59,8 @@ Schéma de départ pour MySQL 8 ou MariaDB 10.6 et plus (`utf8mb4`). L'agent peu
 
 **site_contents** — `key` (histoire, objectifs, contact…), `title`, `body`, `updated_by`, `updated_at`.
 
+**key_figures** — `id, key (personnes | adherents | cas_assistes | montant_decaisse), manual_value nullable, updated_by, created_at, updated_at`. Valeur saisie par l'administrateur pour un chiffre clé du site public ; `manual_value` vide (ou ligne absente) = calcul automatique (ajout du 16/12/2026).
+
 **board_members** — `id, name, role_title, photo_path, position, is_visible` (section bureau, actuellement retirée de la maquette, à garder en option).
 
 **documents** — `id, title, description, visibility (public | adherents | retire), file_path, file_extension, file_size, original_name, position, created_by, updated_by, created_at, updated_at`. Documents à télécharger déposés par l'administrateur (ajout du 16/12/2026). Le fichier est rangé dans `storage/app/private/documents` sous un nom aléatoire et servi par l'application selon `visibility` ; un document ne se supprime pas, il se retire.
@@ -177,7 +179,7 @@ Index sur `number` pour retrouver un adhérent par un ancien numéro.
 - Positions actives d'un adhérent : `COUNT(persons WHERE status='active')`.
 - Solde : `SUM(credit) − SUM(debit)` sur `ledger_entries`.
 - Reste à payer d'une somme due : `debit − SUM(allocations.amount)`.
-- Chiffres clés publics : adhérents principaux non partis ni décédés, personnes actives, décès avec appui versé, somme des appuis versés.
+- Chiffres clés publics : adhérents principaux non partis ni décédés, personnes actives, décès avec appui versé, somme des appuis versés. Une valeur saisie dans `key_figures` remplace le calcul pour ce chiffre.
 
 ## 4.4 Écarts de mise en œuvre (lot 0 à 9)
 

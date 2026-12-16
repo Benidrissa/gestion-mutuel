@@ -1,5 +1,5 @@
 {{-- Gabarit commun aux espaces adhérent et gestion : en-tête, menu latéral (ordinateur), onglets en bas (téléphone). --}}
-@props(['titre' => null, 'sousTitre', 'menu', 'note' => null])
+@props(['titre' => null, 'sousTitre', 'menu', 'note' => null, 'fil' => []])
 @php
     $user = auth()->user();
     $onglets = array_values(array_filter($menu, fn ($e) => $e['onglet']));
@@ -25,6 +25,21 @@
             @if($note)<p class="side-note">{{ $note }}</p>@endif
         </nav>
         <main id="contenu" class="shell-main">
+            @if($fil !== [])
+                <nav aria-label="Fil d’Ariane" class="fil no-print">
+                    <ol>
+                        @foreach($fil as $etape)
+                            <li>
+                                @if($etape['url'])
+                                    <a href="{{ $etape['url'] }}">@if($loop->first)@include('partials.icone', ['nom' => 'maison'])@endif{{ $etape['libelle'] }}</a>
+                                @else
+                                    <span aria-current="page">{{ $etape['libelle'] }}</span>
+                                @endif
+                            </li>
+                        @endforeach
+                    </ol>
+                </nav>
+            @endif
             @if(session('ok'))<div class="flash" role="status">{{ session('ok') }}</div>@endif
             @if(session('erreur'))<div class="flash flash--erreur" role="alert">{{ session('erreur') }}</div>@endif
             {{ $slot }}

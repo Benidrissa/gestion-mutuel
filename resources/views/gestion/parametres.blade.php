@@ -98,7 +98,28 @@
     </section>
 
     <section class="card">
-        <div><h2>Contenu du site public</h2><p class="muted small">Les chiffres clés se calculent seuls ; ces textes se saisissent ici. Pour l’histoire : une ligne par étape « Année | Titre | Texte » ; pour les objectifs : « Titre | Texte ». Champs possibles : {appui}, {frais_par_personne}, {forfait_famille}, {carence}, {delai}.</p></div>
+        <div><h2>Contenu du site public</h2><p class="muted small">Les chiffres clés se calculent seuls, sauf si vous choisissez d’en saisir la valeur ; les textes se saisissent ici. Pour l’histoire : une ligne par étape « Année | Titre | Texte » ; pour les objectifs : « Titre | Texte ». Champs possibles : {appui}, {frais_par_personne}, {forfait_famille}, {carence}, {delai}.</p></div>
+        @php
+            $saisis = count(array_filter($chiffres, fn ($c) => $c['saisie'] !== null));
+            $erreursChiffres = collect(array_keys($chiffres))->contains(fn ($cle) => $errors->has('valeur_'.$cle) || $errors->has('mode_'.$cle));
+        @endphp
+        <details class="depliant" @if($erreursChiffres) open @endif>
+            <summary><span>Chiffres clés « Nos actions en chiffres » <span class="muted small">— {{ $saisis === 0 ? 'calcul automatique' : pluriel($saisis, 'valeur saisie', 'valeurs saisies') }}</span></span></summary>
+            <form method="post" action="{{ route('gestion.parametres.chiffres') }}" class="form">
+                @csrf
+                <p class="muted small">Pour chaque chiffre, gardez le calcul automatique à partir de la base de données, ou choisissez « Valeur saisie » et indiquez le nombre à afficher (par exemple pour compter les années d’avant le site). Vous pouvez revenir au calcul automatique à tout moment.</p>
+                @foreach($chiffres as $cle => $c)
+                    <fieldset class="chiffre-cle">
+                        <legend>{{ $c['libelle'] }}</legend>
+                        <div class="fields fields--2">
+                            <x-liste :name="'mode_'.$cle" :id="'mode-'.$cle" label="Valeur affichée" :options="['auto' => 'Calcul automatique : '.\App\Services\ChiffresCles::formater($cle, $c['calcule']), 'saisie' => 'Valeur saisie']" :value="$c['saisie'] === null ? 'auto' : 'saisie'" />
+                            <x-champ :name="'valeur_'.$cle" :id="'valeur-'.$cle" :label="$cle === 'montant_decaisse' ? 'Montant à afficher (F)' : 'Nombre à afficher'" inputmode="numeric" :value="$c['saisie'] === null ? '' : (string) $c['saisie']" />
+                        </div>
+                    </fieldset>
+                @endforeach
+                <button type="submit" class="btn btn--petit">Enregistrer les chiffres clés</button>
+            </form>
+        </details>
         @foreach($textes as $t)
             <details class="depliant">
                 <summary>{{ $t->title }} <span class="muted small">— modifié le {{ date_fr($t->updated_at) }}</span></summary>

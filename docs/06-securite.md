@@ -31,7 +31,7 @@
 - Contrôle côté serveur pour chaque action (politiques Laravel par rôle), pas seulement dans l'interface.
 - Un adhérent ne voit que ses propres données ; tester qu'il ne peut pas lire celles d'un autre en changeant un identifiant dans l'adresse.
 - Le rôle `consultation` ne peut rien modifier.
-- Opérations (demandes, adhésions, paiements et annulations, décès, décision d'appui hors règle, appels, messages, reprise des données) : gestionnaire seul ; l'administrateur n'y a pas accès. Fiche adhérent, code provisoire et déblocage d'un adhérent : gestionnaire et administrateur. Paramètres, comptes de gestion, journal, export, sauvegardes et documents à télécharger : administrateur principal seul (décision du porteur du projet, 15/12/2026 ; documents : 16/12/2026).
+- Opérations (demandes, adhésions, paiements et annulations, décès, décision d'appui hors règle, appels, messages) : gestionnaire seul ; l'administrateur n'y a pas accès. Fiche adhérent, code provisoire, déblocage d'un adhérent et reprise des données (import du classeur Excel, 16/12/2026) : gestionnaire et administrateur. Paramètres, comptes de gestion, journal, export, sauvegardes et documents à télécharger : administrateur principal seul (décision du porteur du projet, 15/12/2026 ; documents : 16/12/2026).
 - Une annulation de paiement et une décision d'appui hors règle exigent un motif et sont inscrites au journal, que l'administrateur peut relire.
 
 ## 6.5 Formulaires publics

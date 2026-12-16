@@ -11,7 +11,8 @@ use Tests\TestCase;
 /**
  * Répartition des rôles (docs/01, 1.3 ; décision du porteur du projet, 15/12/2026) :
  * opérations au gestionnaire seul, fiche adhérent et code provisoire au gestionnaire et à
- * l'administrateur, réglages à l'administrateur seul.
+ * l'administrateur, réglages à l'administrateur seul. Reprise des données : gestionnaire et
+ * administrateur (16/12/2026).
  */
 class RepartitionDesRolesTest extends TestCase
 {
@@ -32,7 +33,7 @@ class RepartitionDesRolesTest extends TestCase
         $this->post('/gestion/communications', ['audience' => 'actifs', 'channel' => 'espace', 'subject' => 'x', 'body' => 'y', 'action' => 'envoyer'])->assertForbidden();
 
         $menu = $this->get('/gestion/adherents')->assertOk()->getContent();
-        foreach (['Paramètres', 'Journal des saisies', 'Adhérents'] as $present) {
+        foreach (['Paramètres', 'Journal des saisies', 'Adhérents', 'Reprise des données'] as $present) {
             $this->assertStringContainsString($present.'</a>', $menu);
         }
         foreach (['Tableau de bord</a>', 'Paiements</a>', 'Demandes en ligne', 'Décès et appels</a>', 'Communications</a>', 'Nouvelle adhésion</a>'] as $absent) {

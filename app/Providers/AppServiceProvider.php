@@ -41,11 +41,14 @@ class AppServiceProvider extends ServiceProvider
         //   le gestionnaire seul saisit, la consultation lit, l'administrateur n'y a pas accès ;
         // - fiche adhérent (téléphones, personnes, statut, ayant droit, code provisoire, déblocage) :
         //   gestionnaire et administrateur ;
+        // - reprise des données (import du classeur Excel) : gestionnaire et administrateur
+        //   (décision du porteur du projet, 16/12/2026) ;
         // - paramètres, comptes de gestion, journal, export, sauvegardes, documents : administrateur seul.
         Gate::define('gestion.lire', fn (User $user) => $user->estGestion());
         Gate::define('operations.lire', fn (User $user) => $user->estGestion() && ! $user->estAdmin());
         Gate::define('operations.saisir', fn (User $user) => $user->estGestionnaire());
         Gate::define('fiche.saisir', fn (User $user) => $user->peutSaisir());
+        Gate::define('donnees.importer', fn (User $user) => $user->peutSaisir());
         Gate::define('admin', fn (User $user) => $user->estAdmin());
 
         // Limites de débit, en plus des règles métier (06-securite.md, 6.1 et 6.5). Les opérateurs

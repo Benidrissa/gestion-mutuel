@@ -100,7 +100,11 @@ Route::middleware(['auth', 'role:gestion', 'pin.definitif', 'totp'])->prefix('ge
         Route::post('/appels/{appel}/cloturer', [Gestion\DecesController::class, 'cloturer'])->name('appels.cloturer');
         Route::post('/communications', [Gestion\CommunicationController::class, 'store'])->name('communications.store');
         Route::post('/communications/automatiques', [Gestion\CommunicationController::class, 'automatiques'])->name('communications.automatiques');
-        // Reprise des données (P22) : modèle Excel, vérification du classeur, import confirmé.
+    });
+
+    // Reprise des données (P22) : modèle Excel, vérification du classeur, import confirmé.
+    // Gestionnaire et administrateur (décision du porteur du projet, 16/12/2026).
+    Route::middleware('can:donnees.importer')->group(function () {
         Route::get('/reprise', [Gestion\RepriseController::class, 'index'])->name('reprise.index');
         Route::get('/reprise/modele', [Gestion\RepriseController::class, 'modele'])->name('reprise.modele');
         Route::post('/reprise', [Gestion\RepriseController::class, 'verifier'])->name('reprise.verifier');
@@ -134,6 +138,7 @@ Route::middleware(['auth', 'role:gestion', 'pin.definitif', 'totp'])->prefix('ge
         Route::post('/parametres/comptes/{compte}/debloquer', [Gestion\ParametreController::class, 'debloquer'])->name('parametres.comptes.debloquer');
         Route::post('/parametres/comptes/{compte}/actif', [Gestion\ParametreController::class, 'basculerActif'])->name('parametres.comptes.actif');
         Route::post('/parametres/textes/{texte}', [Gestion\ParametreController::class, 'contenu'])->name('parametres.textes');
+        Route::post('/parametres/chiffres', [Gestion\ParametreController::class, 'chiffres'])->name('parametres.chiffres');
         Route::post('/parametres/bureau', [Gestion\ParametreController::class, 'ajouterMembreBureau'])->name('parametres.bureau.store');
         Route::post('/parametres/bureau/{membre}', [Gestion\ParametreController::class, 'basculerMembreBureau'])->name('parametres.bureau.basculer');
         // Documents à télécharger (statuts, règlement intérieur…) : site public ou espace adhérent.

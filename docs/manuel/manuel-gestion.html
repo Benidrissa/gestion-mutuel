@@ -145,7 +145,7 @@ body.mode-corps .couverture { display: none; }
 <h2 id="s1-1"><span class="num">1.1</span>Le site en trois espaces</h2>
 <table>
   <tr><th>Espace</th><th>Pour qui</th><th>Ce qu’on y fait</th></tr>
-  <tr><td><strong>Site public</strong><br><span class="lecture">mutuellemcsd.org</span></td><td>Tout le monde, sans compte</td><td>Présentation de la mutuelle, chiffres clés calculés automatiquement, contact, documents à télécharger, <strong>demande d’adhésion en ligne</strong>.</td></tr>
+  <tr><td><strong>Site public</strong><br><span class="lecture">mutuellemcsd.org</span></td><td>Tout le monde, sans compte</td><td>Présentation de la mutuelle, chiffres clés (calculés automatiquement ou saisis par l’administrateur), contact, documents à télécharger, <strong>demande d’adhésion en ligne</strong>.</td></tr>
   <tr><td><strong>Espace adhérent</strong></td><td>Chaque adhérent principal</td><td>Consultation seule : personnes déclarées, cotisations, solde, messages, documents de la mutuelle. L’adhérent peut seulement changer son code PIN.</td></tr>
   <tr><td><strong>Espace de gestion</strong></td><td>Administrateur principal, gestionnaires, consultation (trésorier)</td><td>Tout ce qui se saisit ou se règle : adhésions, paiements, décès, appels, messages, paramètres.</td></tr>
 </table>
@@ -161,7 +161,7 @@ body.mode-corps .couverture { display: none; }
   <tr><td>Paiements, reçus, annulations</td><td class="c non">—</td><td class="c oui">oui</td><td class="c lecture">lecture</td></tr>
   <tr><td>Décès, appui, appels de contribution</td><td class="c non">—</td><td class="c oui">oui</td><td class="c lecture">lecture</td></tr>
   <tr><td>Messages aux adhérents</td><td class="c non">—</td><td class="c oui">oui</td><td class="c lecture">lecture</td></tr>
-  <tr><td>Reprise des registres existants (Excel)</td><td class="c non">—</td><td class="c oui">oui</td><td class="c non">—</td></tr>
+  <tr><td>Reprise des registres existants (Excel)</td><td class="c oui">oui</td><td class="c oui">oui</td><td class="c non">—</td></tr>
   <tr><td>Fiche adhérent : téléphones, personnes, statut, ayant droit</td><td class="c oui">oui</td><td class="c oui">oui</td><td class="c lecture">lecture</td></tr>
   <tr><td>Code provisoire et déblocage d’un adhérent</td><td class="c oui">oui</td><td class="c oui">oui</td><td class="c non">—</td></tr>
   <tr><td>Paramètres : montants, délais, sécurité, e-mails</td><td class="c oui">oui</td><td class="c non">—</td><td class="c non">—</td></tr>
@@ -224,6 +224,7 @@ body.mode-corps .couverture { display: none; }
 <div class="cote">
   <div class="texte">
     <p>Le site s’utilise aussi bien sur téléphone que sur ordinateur. Sur téléphone, le menu passe <strong>en bas de l’écran</strong> (pour le gestionnaire : Accueil, Adhérents, Demandes, Paiements), avec <span class="bouton">Plus</span> pour les autres rubriques.</p>
+    <p>Sur téléphone comme sur ordinateur, le <strong>fil d’Ariane</strong>, en haut de chaque page, indique où vous êtes, par exemple <span class="chemin">Accueil › Adhérents › <em>nom de l’adhérent</em></span> : cliquez sur <strong>Accueil</strong> pour revenir à la page d’accueil, ou sur une étape pour remonter d’un niveau.</p>
     <p>Les tableaux deviennent des cartes, une par ligne, avec le nom de chaque information. Les formulaires tiennent sur une seule colonne.</p>
     <p>Pour les longues saisies (nouvelle adhésion, reprise des registres), un ordinateur reste plus confortable.</p>
   </div>
@@ -243,7 +244,7 @@ body.mode-corps .couverture { display: none; }
 
 <!-- ====================================================================== 3 -->
 <h1 id="ch3"><span class="num">3</span>Administrateur principal</h1>
-<p class="chapeau">Votre menu : <strong>Adhérents</strong>, <strong>Paramètres</strong>, <strong>Documents</strong> et <strong>Journal des saisies</strong>. Vous réglez le fonctionnement du site, vous gérez les comptes et vous contrôlez ; les opérations (adhésions, paiements, décès, messages) sont faites par le gestionnaire.</p>
+<p class="chapeau">Votre menu : <strong>Adhérents</strong>, <strong>Paramètres</strong>, <strong>Documents</strong>, <strong>Journal des saisies</strong> et <strong>Reprise des données</strong> (sous <span class="bouton">Plus</span> sur téléphone). Vous réglez le fonctionnement du site, vous gérez les comptes et vous contrôlez ; vous pouvez aussi importer les registres existants, comme le gestionnaire (4.7). Les opérations (adhésions, paiements, décès, messages) sont faites par le gestionnaire.</p>
 <figure><img src="captures/a-adherents.jpg" alt=""><figcaption>L’administrateur arrive sur la liste des adhérents.</figcaption></figure>
 
 <h2 id="s3-1"><span class="num">3.1</span>La liste de la première semaine</h2>
@@ -307,7 +308,7 @@ body.mode-corps .couverture { display: none; }
 <div class="encadre attention"><span class="titre">Votre propre compte</span>Vous ne pouvez pas réinitialiser votre propre double vérification : gardez précieusement vos codes de secours.</div>
 
 <h2 id="s3-4"><span class="num">3.4</span>Les textes du site public</h2>
-<p>Les chiffres clés du site public (adhérents, personnes déclarées, cas de deuil assistés, montant versé) se calculent seuls. Les textes, eux, se saisissent dans <span class="chemin">Paramètres → Contenu du site public</span>. Cliquez sur le titre d’un texte pour l’ouvrir, modifiez-le, puis <span class="bouton">Enregistrer</span> : le site public est mis à jour aussitôt.</p>
+<p>Les textes du site public se saisissent dans <span class="chemin">Paramètres → Contenu du site public</span>. Cliquez sur le titre d’un texte pour l’ouvrir, modifiez-le, puis <span class="bouton">Enregistrer</span> : le site public est mis à jour aussitôt.</p>
 <figure><img src="captures/a-textes.jpg" alt=""><figcaption>Les textes du site public.</figcaption></figure>
 <table>
   <tr><th style="width:28%">Texte</th><th>Contenu et forme</th></tr>
@@ -320,6 +321,14 @@ body.mode-corps .couverture { display: none; }
 </table>
 <figure><img src="captures/a-texte-histoire.jpg" alt=""><figcaption>« Notre histoire » : une ligne par étape.</figcaption></figure>
 <div class="encadre astuce"><span class="titre">Des montants toujours justes</span>Dans les textes, écrivez <code>{appui}</code>, <code>{frais_par_personne}</code>, <code>{forfait_famille}</code>, <code>{carence}</code> ou <code>{delai}</code> plutôt que le chiffre : le site les remplace par la valeur en vigueur, et le texte reste juste si un paramètre change.</div>
+<h3>Les chiffres clés</h3>
+<p>Les quatre chiffres de « Nos actions en chiffres » (personnes déclarées, adhérents principaux, cas de deuil assistés, montant total décaissé) se calculent seuls à partir de la base. Si un chiffre ne reflète pas la réalité, par exemple parce que les deuils assistés avant l’ouverture du site n’ont pas été saisis, ouvrez <span class="bouton">Chiffres clés « Nos actions en chiffres »</span> dans <span class="chemin">Paramètres → Contenu du site public</span> :</p>
+<ol>
+  <li>pour ce chiffre, choisissez <strong>Valeur saisie</strong> dans « Valeur affichée » et tapez le nombre à afficher (sans virgule ; pour le montant, en francs) ;</li>
+  <li>laissez les autres sur <strong>Calcul automatique</strong> : la liste rappelle la valeur calculée ;</li>
+  <li>cliquez sur <span class="bouton">Enregistrer les chiffres clés</span>.</li>
+</ol>
+<p>Une valeur saisie ne bouge plus : pensez à la mettre à jour. Pour revenir au calcul, choisissez de nouveau <strong>Calcul automatique</strong> et enregistrez. Chaque changement est inscrit au journal.</p>
 <h3>Les membres du bureau</h3>
 <p>Dans <span class="bouton">Membres du bureau</span>, ajoutez chaque membre (nom et fonction) ou masquez-le. La section n’apparaît sur le site public que si le paramètre « Afficher les membres du bureau sur le site public » vaut « Oui ».</p>
 <figure><img src="captures/a-bureau.jpg" alt=""><figcaption>Membres du bureau (noms fictifs).</figcaption></figure>
@@ -526,7 +535,7 @@ body.mode-corps .couverture { display: none; }
 </div>
 
 <h2 id="s4-7"><span class="num">4.7</span>Reprendre les registres existants (Excel)</h2>
-<p>Pour importer en une fois les adhérents déjà inscrits sur les registres papier ou dans un fichier Excel : <span class="chemin">Reprise des données</span>.</p>
+<p>Pour importer en une fois les adhérents déjà inscrits sur les registres papier ou dans un fichier Excel : <span class="chemin">Reprise des données</span>. L’administrateur principal peut faire la même reprise, depuis son menu ou le bouton <span class="bouton">Importer (Excel)</span> de la liste des adhérents.</p>
 <ol class="etapes">
   <li><span class="bouton">Télécharger le modèle Excel</span> et remplissez-le en suivant sa feuille « Lisez-moi » : une ligne par adhérent principal dans « Adhérents », une ligne par personne déclarée dans « Personnes », reliées par le matricule. Dates au format jj/mm/aaaa, téléphones avec le 0 du début, solde d’ouverture négatif pour une dette (-3000), positif pour une avance.</li>
   <li><span class="bouton">Vérifier le fichier</span> : rien n’est enregistré à cette étape. S’il y a des erreurs, elles s’affichent avec la feuille et le numéro de ligne : corrigez le classeur et recommencez.</li>
