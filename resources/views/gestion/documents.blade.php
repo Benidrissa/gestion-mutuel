@@ -16,11 +16,12 @@
                 <table class="t">
                     <thead><tr><th scope="col">Document</th><th scope="col">Qui peut le télécharger</th><th scope="col">Fichier</th><th scope="col">Mis à jour le</th><th scope="col">Actions</th></tr></thead>
                     <tbody>
+                        {{-- Un seul élément par case : sur téléphone, la case est en flex et mettrait le détail à côté du titre. --}}
                         @foreach($documents as $d)
                             <tr>
-                                <td>{{ $d->title }}@if($d->description)<br><span class="muted small">{{ $d->description }}</span>@endif</td>
+                                <td><span>{{ $d->title }}@if($d->description)<br><span class="muted small">{{ $d->description }}</span>@endif</span></td>
                                 <td data-label="Qui peut le télécharger"><x-badge :type="$d->visibility->badge()">{{ $d->visibility->court() }}</x-badge></td>
-                                <td data-label="Fichier">{{ $d->type() }} · {{ $d->taille() }}@if($d->original_name)<br><span class="muted small">{{ $d->original_name }}</span>@endif</td>
+                                <td data-label="Fichier"><span>{{ $d->type() }} · {{ $d->taille() }}@if($d->original_name)<br><span class="muted small">{{ $d->original_name }}</span>@endif</span></td>
                                 <td data-label="Mis à jour le">{{ date_fr($d->updated_at) }}</td>
                                 <td data-label="Actions">
                                     <div class="actions">
