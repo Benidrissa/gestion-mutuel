@@ -100,5 +100,5 @@ journal "En service : $(basename "$ARCHIVE" .tar.gz)"
 if [ "$MISE_A_JOUR" = 0 ]; then
     echo
     echo "Premier déploiement. Créez maintenant l'administrateur principal :"
-    echo "  ssh mcsd-o2switch, puis : cd ~/mcsd && php artisan mcsd:create-admin"
+    echo "  ssh mcsd-o2switch, puis : cd ~/mcsd && php artisan mcsd:create-admin --code-provisoire"
 fi

@@ -101,7 +101,7 @@ Dans « Terminal » (ou en SSH), placez-vous dans le dossier :
 cd ~/mcsd
 php artisan key:generate --force       # une seule fois : crée la clé APP_KEY
 php artisan migrate --force            # crée les tables et les paramètres initiaux
-php artisan mcsd:create-admin          # crée le compte de l'administrateur principal
+php artisan mcsd:create-admin --code-provisoire   # crée l'administrateur principal (code provisoire à lui remettre)
 php artisan config:cache && php artisan route:cache && php artisan view:cache
 ```
 

@@ -62,7 +62,9 @@ Si une étape échoue avant la bascule, l'ancienne version est remise en service
 
 Le premier passage du script remplace la page d'attente (gardée dans `~/mcsd-attente`, à supprimer ensuite) et crée les tables. Ensuite :
 
-1. Créez l'administrateur principal : `ssh mcsd-o2switch`, puis `cd ~/mcsd && php artisan mcsd:create-admin`.
+1. Créez l'administrateur principal avec un code provisoire (personne d'autre que lui ne connaîtra son code PIN) : `ssh mcsd-o2switch`, puis
+   `cd ~/mcsd && php artisan mcsd:create-admin --nom="Prénom Nom" --identifiant=… --email=… --code-provisoire`.
+   Remettez-lui en main propre l'identifiant et le code affiché (valable 48 heures) : à la première connexion, il choisit son code PIN puis active la double vérification.
 2. Suivez `docs/deploiement.md`, étapes 10 et 11 (double vérification, paramètres, comptes, textes du site, sauvegardes), puis la liste de contrôle de l'annexe A.
 
 ## Retour arrière
