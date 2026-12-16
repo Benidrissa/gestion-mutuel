@@ -17,7 +17,8 @@ use Carbon\CarbonImmutable;
  * - passage à « actif » le jour de fin de carence (R3) ;
  * - rappels avant la date limite et messages de retard ;
  * - archivage des demandes sans action (P18) ;
- * - suspension après N appels impayés, si le paramètre est activé (P6, désactivé par défaut).
+ * - suspension après N appels impayés, si le paramètre est activé (P6, désactivé par défaut) ;
+ * - suppression des fichiers de reprise des données déposés et jamais importés (plus d'un jour).
  */
 class TachesQuotidiennes
 {
@@ -26,6 +27,7 @@ class TachesQuotidiennes
         private StatutService $statuts,
         private MessageService $messages,
         private DemandeService $demandes,
+        private ImportService $import,
     ) {}
 
     /** @return array<string, int> */
@@ -45,6 +47,7 @@ class TachesQuotidiennes
             'messages' => $this->messages->rappelsEtRetards($aujourdhui),
             'demandes_archivees' => $this->demandes->archiverAnciennes($aujourdhui),
             'suspendus' => $this->suspendreSiImpayes($aujourdhui),
+            'fichiers_reprise' => $this->import->purger(),
         ];
     }
 

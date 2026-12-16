@@ -97,6 +97,12 @@ Route::middleware(['auth', 'role:gestion', 'pin.definitif', 'totp'])->prefix('ge
         Route::post('/appels/{appel}/cloturer', [Gestion\DecesController::class, 'cloturer'])->name('appels.cloturer');
         Route::post('/communications', [Gestion\CommunicationController::class, 'store'])->name('communications.store');
         Route::post('/communications/automatiques', [Gestion\CommunicationController::class, 'automatiques'])->name('communications.automatiques');
+        // Reprise des données (P22) : modèle Excel, vérification du classeur, import confirmé.
+        Route::get('/reprise', [Gestion\RepriseController::class, 'index'])->name('reprise.index');
+        Route::get('/reprise/modele', [Gestion\RepriseController::class, 'modele'])->name('reprise.modele');
+        Route::post('/reprise', [Gestion\RepriseController::class, 'verifier'])->name('reprise.verifier');
+        Route::post('/reprise/importer', [Gestion\RepriseController::class, 'importer'])->name('reprise.importer');
+        Route::post('/reprise/annuler', [Gestion\RepriseController::class, 'annuler'])->name('reprise.annuler');
     });
 
     // Fiche adhérent et accès en ligne : gestionnaire et administrateur.
