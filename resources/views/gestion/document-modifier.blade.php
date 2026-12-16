@@ -10,7 +10,7 @@
             </div>
             <x-champ name="description" type="textarea" label="Courte description (facultative)" maxlength="500" rows="2" :value="$document->description" />
             <x-champ name="fichier" type="file" label="Remplacer le fichier (facultatif)" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
-                hint="Fichier actuel : {{ $document->original_name ?? $document->nomTelechargement() }} ({{ $document->type() }}, {{ $document->taille() }}). Laissez vide pour le garder. PDF, JPG ou PNG, 5 Mo au plus." />
+                hint="Fichier actuel : {{ $document->original_name ?? $document->nomTelechargement() }} ({{ $document->type() }}, {{ $document->taille() }}). Laissez vide pour le garder. PDF, JPG ou PNG, {{ \App\Services\DocumentService::TAILLE_MAX_MO }} Mo au plus." />
             <div class="actions">
                 <button type="submit" class="btn">Enregistrer</button>
                 <a href="{{ route('gestion.documents.fichier', $document) }}">Télécharger le fichier actuel</a>

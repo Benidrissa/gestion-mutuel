@@ -208,7 +208,7 @@ L'import se fait en une fois : tout ou rien, journalisé, impossible à lancer d
 ### 5.11 Documents (`GestionDocuments`) — administrateur principal
 Écran ajouté après la maquette (demande du porteur du projet, 16/12/2026), dans le même style ; entrée « Documents » du menu de l'administrateur.
 - **Documents déposés** : titre et description, « Qui peut le télécharger » (Site public, Adhérents, Retiré), type et taille du fichier avec son nom d'origine, date de mise à jour, liens « Télécharger » et « Modifier ». Les documents retirés sont en bas de la liste.
-- **Ajouter un document** : fichier (PDF, JPG ou PNG, 5 Mo au plus), titre affiché, qui peut le télécharger (tout le monde sur le site public, les adhérents connectés, personne), courte description facultative. Rappel : pas de données personnelles dans un document public.
+- **Ajouter un document** : fichier (PDF, JPG ou PNG, 16 Mo au plus), titre affiché, qui peut le télécharger (tout le monde sur le site public, les adhérents connectés, personne), courte description facultative. Rappel : pas de données personnelles dans un document public.
 - **Modifier** (page à part) : mêmes champs ; « Remplacer le fichier » est facultatif. Retirer un document, c'est choisir « Personne » : il n'est plus téléchargeable mais reste dans la liste. Rien n'est supprimé : un fichier remplacé reste sur le serveur et le journal garde son chemin.
 - Ajouts et modifications sont inscrits au journal (« Document mis en ligne », « Document modifié »).
 

@@ -54,15 +54,19 @@ class DocumentController extends Controller
 
     private function valider(Request $request, bool $fichierObligatoire): array
     {
+        $max = DocumentService::TAILLE_MAX_MO;
+
         return $request->validate([
             'title' => ['required', 'string', 'max:150'],
             'description' => ['nullable', 'string', 'max:500'],
             'visibility' => ['required', Rule::enum(VisibiliteDocument::class)],
-            'fichier' => [$fichierObligatoire ? 'required' : 'nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
+            'fichier' => [$fichierObligatoire ? 'required' : 'nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:'.($max * 1024)],
         ], [
             'fichier.required' => 'Choisissez le fichier à mettre en ligne.',
             'fichier.mimes' => 'Le document doit être un PDF ou une image (JPG, PNG). Depuis Word : Fichier → Enregistrer sous → PDF.',
-            'fichier.max' => 'Le document ne doit pas dépasser 5 Mo : enregistrez-le en PDF compressé, ou scannez-le en noir et blanc.',
+            'fichier.max' => "Le document ne doit pas dépasser {$max} Mo : enregistrez-le en PDF compressé, ou scannez-le en noir et blanc.",
+            // Fichier refusé par PHP avant l'application (limite du serveur) : le plus souvent, il est trop lourd.
+            'fichier.uploaded' => "Le document n'a pas pu être envoyé : il dépasse sans doute {$max} Mo. Enregistrez-le en PDF compressé, puis réessayez.",
         ], ['title' => 'titre', 'visibility' => 'qui peut le télécharger', 'fichier' => 'document']);
     }
 
