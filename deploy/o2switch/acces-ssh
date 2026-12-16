@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+# Ouvre ou ferme l'accès SSH à o2switch pour l'adresse IP actuelle de ce poste.
+# o2switch n'accepte SSH que depuis des adresses autorisées ; celle d'une box ou d'un téléphone change.
+#   deploy/o2switch/acces-ssh ouvrir    autorise l'adresse actuelle (retire celles ouvertes avant par ce script)
+#   deploy/o2switch/acces-ssh fermer    retire les adresses ouvertes par ce script
+#   deploy/o2switch/acces-ssh liste     adresses autorisées
+# Les adresses ajoutées à la main dans cPanel (« Autorisation SSH ») ne sont jamais retirées.
+#
+# Identifiants cPanel : O2_HOST, O2_USER et O2_PASS dans ~/.config/mcsd/o2switch.env (droits 600, jamais
+# versionné), ou MCSD_CPANEL=/autre/fichier. Ils ne sont ni affichés ni passés en argument.
+set -euo pipefail
+
+CONFIG="${MCSD_CPANEL:-$HOME/.config/mcsd/o2switch.env}"
+OUVERTES="${XDG_STATE_HOME:-$HOME/.local/state}/mcsd/ssh-ouvertes"
+ACTION="${1:-}"
+
+stop() { echo "ERREUR : $*" >&2; exit 1; }
+case "$ACTION" in ouvrir|fermer|liste) ;; *) sed -n '2,8s/^# \{0,1\}//p' "$0"; exit 1 ;; esac
+
+[ -r "$CONFIG" ] || stop "identifiants cPanel introuvables ($CONFIG)."
+[ "$(stat -c %a "$CONFIG")" = 600 ] || stop "$CONFIG doit être en droits 600 (chmod 600)."
+# shellcheck source=/dev/null
+. "$CONFIG"
+: "${O2_HOST:?absent de $CONFIG}" "${O2_USER:?absent de $CONFIG}" "${O2_PASS:?absent de $CONFIG}"
+
+BASE="https://$O2_HOST:2083"
+COOKIES="$(mktemp)"
+JETON=""
+quitter() {
+    if [ -n "$JETON" ]; then curl -sS --max-time 15 -b "$COOKIES" -o /dev/null "$BASE$JETON/logout/" 2>/dev/null || true; fi
+    rm -f "$COOKIES"
+}
+trap quitter EXIT
+
+# cPanel refuse l'authentification directe : il faut une session.
+JETON="$(O2_USER="$O2_USER" O2_PASS="$O2_PASS" python3 -c \
+    'import os, urllib.parse as u; print(u.urlencode({"user": os.environ["O2_USER"], "pass": os.environ["O2_PASS"]}), end="")' \
+    | curl -sS --max-time 30 -c "$COOKIES" --data-binary @- "$BASE/login/?login_only=1" \
+    | python3 -c 'import json, sys; print(json.load(sys.stdin).get("security_token") or "")' 2>/dev/null)" || true
+[ -n "$JETON" ] || stop "connexion à cPanel refusée ou impossible."
+
+appel() {  # appel <fonction> [paramètres] : réponse JSON, ou arrêt avec le message de cPanel
+    curl -sS --max-time 60 -b "$COOKIES" "$BASE$JETON/execute/SshWhitelist/$1${2:+?$2}" | python3 -c '
+import json, sys
+r = json.load(sys.stdin)
+if r.get("status") != 1:
+    sys.exit("ERREUR : cPanel : " + " ; ".join(r.get("errors") or ["réponse inattendue"]))
+print(json.dumps(r.get("data")))'
+}
+
+LISTE="$(appel list)"
+ACTUELLE="$(python3 -c 'import json, sys; print(json.loads(sys.argv[1])["ip"])' "$LISTE")"
+autorisees() { python3 -c 'import json, sys; [print(a) for a in sorted({e["address"] for e in json.loads(sys.argv[1])["list"]})]' "$LISTE"; }
+
+retirer() {  # retirer <ip> : les deux sens ; sans effet si l'adresse n'est plus autorisée
+    autorisees | grep -qxF "$1" || return 0
+    appel remove "address=$1&direction=in&port=22" >/dev/null
+    appel remove "address=$1&direction=out&port=22" >/dev/null
+    echo "SSH fermé pour $1."
+}
+
+retirer_ouvertes() {  # retirer_ouvertes [adresse à garder]
+    [ -f "$OUVERTES" ] || return 0
+    local ip
+    while read -r ip; do
+        if [ -n "$ip" ] && [ "$ip" != "${1:-}" ]; then retirer "$ip"; fi
+    done < "$OUVERTES"
+    if [ -n "${1:-}" ] && grep -qxF "$1" "$OUVERTES"; then echo "$1" > "$OUVERTES"; else rm -f "$OUVERTES"; fi
+}
+
+case "$ACTION" in
+    liste)
+        autorisees | while read -r ip; do
+            note=""
+            if [ "$ip" = "$ACTUELLE" ]; then note=" (ce poste)"; fi
+            if [ -f "$OUVERTES" ] && grep -qxF "$ip" "$OUVERTES"; then note="$note, ouverte par ce script"; fi
+            echo "$ip$note"
+        done
+        autorisees | grep -qxF "$ACTUELLE" || echo "$ACTUELLE : adresse de ce poste, non autorisée" ;;
+    ouvrir)
+        retirer_ouvertes "$ACTUELLE"
+        if autorisees | grep -qxF "$ACTUELLE"; then
+            echo "SSH déjà ouvert pour $ACTUELLE."
+        else
+            # Notée avant l'ajout : si la suite échoue, « fermer » saura la retirer.
+            mkdir -p "$(dirname "$OUVERTES")"; echo "$ACTUELLE" >> "$OUVERTES"
+            appel add "address=$ACTUELLE&port=22" >/dev/null
+            echo "SSH ouvert pour $ACTUELLE."
+        fi ;;
+    fermer)
+        retirer_ouvertes ;;
+esac

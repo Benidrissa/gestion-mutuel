@@ -99,7 +99,7 @@
             <h2 id="t-contact">Nous contacter</h2>
             <div class="steps">
                 @foreach($contact as $libelle => $valeur)
-                    <section class="card card--serre"><span class="muted small strong">{{ $libelle }}</span><span>{{ $valeur }}</span></section>
+                    <section class="card card--serre"><span class="muted small strong">{{ $libelle }}</span><span>{!! str_replace('@', '<wbr>@', e($valeur)) !!}</span></section>
                 @endforeach
             </div>
         </div>
