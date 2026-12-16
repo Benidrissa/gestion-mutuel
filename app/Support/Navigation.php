@@ -49,4 +49,49 @@ class Navigation
 
         return $entrees;
     }
+
+    /**
+     * Fil d'Ariane de l'espace de gestion : « Accueil › rubrique du menu › page ». Accueil mène à
+     * la première entrée du menu (tableau de bord, ou liste des adhérents pour l'administrateur).
+     * Sans $etapes, la rubrique est celle du menu qui correspond à la page, suivie du titre de la
+     * page quand ce n'est pas la page de la rubrique. Une page peut donner ses $etapes (après
+     * Accueil) pour nommer un niveau intermédiaire. Rien sur la page d'accueil elle-même.
+     *
+     * @param  list<array{route: string, libelle: string, actif: string}>  $menu
+     * @param  list<array{0: string, 1?: ?string}>|null  $etapes  [libellé, lien] ; la dernière sans lien
+     * @return list<array{libelle: string, url: ?string}>
+     */
+    public static function fil(array $menu, ?string $titre, ?array $etapes = null): array
+    {
+        $accueil = $menu[0] ?? null;
+        if ($accueil === null || request()->routeIs($accueil['route'])) {
+            return [];
+        }
+        $urlAccueil = route($accueil['route']);
+
+        if ($etapes === null) {
+            $rubrique = collect($menu)->first(fn (array $e) => request()->routeIs($e['actif']));
+            $etapes = [];
+            if ($rubrique === null) {
+                $etapes[] = [$titre ?? ''];
+            } elseif (request()->routeIs($rubrique['route'])) {
+                $etapes[] = [$rubrique['libelle']];
+            } else {
+                $etapes[] = [$rubrique['libelle'], route($rubrique['route'])];
+                $etapes[] = [$titre ?? ''];
+            }
+        }
+
+        $fil = [['libelle' => 'Accueil', 'url' => $urlAccueil]];
+        foreach ($etapes as $i => $etape) {
+            $url = $etape[1] ?? null;
+            $derniere = $i === array_key_last($etapes);
+            if ($etape[0] === '' || (! $derniere && $url === $urlAccueil)) {
+                continue; // pas deux liens vers l'accueil (l'administrateur arrive sur les adhérents)
+            }
+            $fil[] = ['libelle' => $etape[0], 'url' => $derniere ? null : $url];
+        }
+
+        return count($fil) > 1 ? $fil : [];
+    }
 }

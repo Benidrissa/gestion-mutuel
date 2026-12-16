@@ -1,4 +1,4 @@
-<x-layouts.gestion titre="Demandes d’adhésion">
+<x-layouts.gestion titre="Demandes d’adhésion" :fil="$demande ? [['Demandes en ligne', route('gestion.demandes.index')], [$demande->nom_complet.' · '.$demande->reference]] : null">
     <div class="pagehead"><div><h1>Demandes d’adhésion en ligne</h1><p>Une demande reste en attente tant qu’un gestionnaire ne l’a pas validée.</p></div></div>
     <nav class="filtres" aria-label="Filtrer les demandes">
         @foreach($filtres as $cle => $libelle)

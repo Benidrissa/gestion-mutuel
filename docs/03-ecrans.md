@@ -126,6 +126,8 @@ Menu commun : Tableau de bord, Mes personnes déclarées, Mes cotisations, Notif
 
 Menu commun : Tableau de bord, Adhérents, Demandes en ligne (avec le nombre à traiter), Nouvelle adhésion, Décès et appels, Paiements, Communications, Paramètres.
 
+Fil d'Ariane en haut de chaque page, sauf sur la page d'accueil (demande du porteur du projet, 16/12/2026) : « Accueil › rubrique du menu › page », par exemple « Accueil › Adhérents › *nom de l'adhérent* › Modifier la fiche ». « Accueil » mène au tableau de bord, ou à la liste des adhérents pour l'administrateur (qui n'a pas de tableau de bord) ; la page en cours n'est pas un lien. Il remplace les liens « ← Retour » des pages de détail (fiche, modification de la fiche, reçu, document).
+
 ### 5.1 Tableau de bord (`GestionAccueil`)
 - Indicateurs : adhérents principaux (dont actifs), personnes déclarées, cas de deuil assistés et montant versé, arriérés cumulés.
 - Appel en cours : barre de progression (montant collecté / attendu, adhérents à jour / restants, date limite).

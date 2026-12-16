@@ -1,5 +1,4 @@
-<x-layouts.gestion :titre="'Reçu '.$paiement->receipt_number">
-    <a href="{{ route('gestion.paiements.index', ['adherent' => $paiement->adherent_id]) }}" class="retour no-print">← Retour aux paiements</a>
+<x-layouts.gestion :titre="'Reçu '.$paiement->receipt_number" :fil="[['Paiements', route('gestion.paiements.index', ['adherent' => $paiement->adherent_id])], ['Reçu '.$paiement->receipt_number]]">
     @include('partials.recu')
     @can('cancel', $paiement)
         <section class="card no-print">
