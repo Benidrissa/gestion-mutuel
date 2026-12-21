@@ -178,7 +178,7 @@ body.mode-corps .couverture { display: none; }
   <li><strong>Toute saisie est inscrite au journal</strong>, à votre nom, avec la date, l’avant et l’après.</li>
   <li><strong>Un paiement ne se supprime jamais.</strong> En cas d’erreur, on l’annule avec un motif, puis on saisit le bon.</li>
   <li><strong>Un code provisoire se remet en main propre</strong>, ou par téléphone après vérification de l’identité ; jamais dans un groupe de discussion.</li>
-  <li><strong>Déconnectez-vous</strong> (<span class="bouton">Se déconnecter</span>, en haut à droite) avant de quitter un ordinateur partagé. Après 30 minutes sans activité, le site vous déconnecte de lui-même.</li>
+  <li><strong>Ne restez connecté que sur votre propre appareil.</strong> Sur un ordinateur ou un téléphone partagé, décochez « Rester connecté sur cet appareil » à la connexion, et cliquez sur <span class="bouton">Se déconnecter</span> (en haut à droite) avant de partir. Votre appareil personnel, lui, doit se verrouiller (code, schéma ou empreinte) quand vous vous éloignez.</li>
 </ol>
 
 <!-- ====================================================================== 2 -->
@@ -209,6 +209,8 @@ body.mode-corps .couverture { display: none; }
 <div class="encadre attention"><span class="titre">Code provisoire expiré ?</span>Au-delà de 48 heures, le code provisoire ne fonctionne plus. Demandez-en un nouveau à l’administrateur.</div>
 
 <h2 id="s2-2"><span class="num">2.2</span>Les connexions suivantes</h2>
+<p>Vos codes ne sont demandés qu’à la <strong>première connexion sur un appareil</strong>. Tant que la case « Rester connecté sur cet appareil » est cochée à la connexion (elle l’est au départ), le site mémorise l’appareil et s’ouvre ensuite directement, sans code PIN ni double vérification.</p>
+<p>Les codes vous sont redemandés sur un nouvel appareil, après <span class="bouton">Se déconnecter</span>, après 90 jours sans visite, ou si votre code PIN ou votre double vérification a changé :</p>
 <div class="cote">
   <div class="texte">
     <ol class="etapes">
@@ -217,7 +219,7 @@ body.mode-corps .couverture { display: none; }
     </ol>
     <div class="encadre astuce"><span class="titre">Code refusé ?</span>Attendez le code suivant (30 secondes) et recommencez. Vérifiez que l’heure du téléphone est réglée automatiquement : un téléphone qui n’est pas à l’heure donne des codes faux.</div>
   </div>
-  <figure><img src="captures/c-double-verification.jpg" alt=""><figcaption>Le code à 6 chiffres, à chaque connexion.</figcaption></figure>
+  <figure><img src="captures/c-double-verification.jpg" alt=""><figcaption>Le code à 6 chiffres, à la première connexion sur un appareil.</figcaption></figure>
 </div>
 
 <h2 id="s2-3"><span class="num">2.3</span>Sur téléphone</h2>
@@ -239,7 +241,8 @@ body.mode-corps .couverture { display: none; }
   <tr><td>Téléphone perdu, changé ou réinitialisé</td><td>À l’écran de double vérification, ouvrez <span class="bouton">Téléphone perdu ou changé ?</span> et saisissez l’un de vos codes de secours. Demandez ensuite à l’administrateur de réinitialiser votre double vérification (<span class="chemin">Paramètres → Comptes de gestion → Double vérification</span>) : vous l’activerez à nouveau, avec le nouveau téléphone, à la connexion suivante.</td></tr>
   <tr><td>L’administrateur a perdu son téléphone</td><td>Il utilise un code de secours. À défaut, la personne chargée de la maintenance du site réinitialise sa double vérification depuis le serveur (l’administrateur ne peut pas le faire pour lui-même).</td></tr>
   <tr><td>Page « Accès refusé »</td><td>La rubrique ne relève pas de votre rôle (voir 1.2). Ce n’est pas une panne.</td></tr>
-  <tr><td>Déconnecté en pleine saisie</td><td>Plus de 30 minutes sans activité : reconnectez-vous. Ce qui n’avait pas été enregistré est perdu : enregistrez au fur et à mesure.</td></tr>
+  <tr><td>Appareil perdu, volé ou prêté, sur lequel vous étiez resté connecté</td><td>Prévenez tout de suite l’administrateur : il vous donne un nouveau code provisoire (<span class="chemin">Paramètres → Comptes de gestion → Code PIN</span>), ce qui déconnecte tous vos appareils. Si l’application d’authentification était sur cet appareil, il réinitialise aussi votre double vérification.</td></tr>
+  <tr><td>« Page expirée » en pleine saisie</td><td>Le formulaire est resté ouvert plus de 30 minutes sans activité : revenez en arrière et recommencez la saisie (sur un appareil mémorisé, sans vous reconnecter). Ce qui n’avait pas été enregistré est perdu : enregistrez au fur et à mesure.</td></tr>
 </table>
 
 <!-- ====================================================================== 3 -->
@@ -279,7 +282,7 @@ body.mode-corps .couverture { display: none; }
 </table>
 <h3>Les autres groupes de paramètres</h3>
 <ul>
-  <li><strong>Sécurité des accès</strong> : longueur des codes PIN, blocage après erreurs, durée du code provisoire… Les valeurs de départ conviennent : ne les changez qu’en cas de besoin précis.</li>
+  <li><strong>Sécurité des accès</strong> : longueur des codes PIN, blocage après erreurs, durée du code provisoire, délai au bout duquel un appareil mémorisé resté sans visite est oublié (90 jours)… Les valeurs de départ conviennent : ne les changez qu’en cas de besoin précis.</li>
   <li><strong>Envoi des e-mails</strong> : <em>E-mails par lot</em> × <em>Lots par heure</em> donne le nombre d’e-mails envoyés par heure (25 × 4 = 100). L’hébergement autorise <strong>180 e-mails par heure pour tout le compte</strong>, webmail compris : ne dépassez pas 150 par heure.</li>
   <li><strong>Site public</strong> : afficher ou non les membres du bureau (voir 3.4).</li>
 </ul>
@@ -299,10 +302,10 @@ body.mode-corps .couverture { display: none; }
 <h3>Les actions sur un compte</h3>
 <table>
   <tr><th style="width:30%">Action</th><th>Quand l’utiliser</th></tr>
-  <tr><td><span class="bouton">Code PIN</span></td><td>La personne a oublié son code PIN : un nouveau code provisoire s’affiche, à lui remettre.</td></tr>
-  <tr><td><span class="bouton">Double vérification</span></td><td>La personne a perdu ou changé de téléphone : elle réactivera la double vérification à sa prochaine connexion.</td></tr>
+  <tr><td><span class="bouton">Code PIN</span></td><td>La personne a oublié son code PIN, ou a perdu un appareil sur lequel elle était restée connectée : un nouveau code provisoire s’affiche, à lui remettre. Tous ses appareils sont déconnectés.</td></tr>
+  <tr><td><span class="bouton">Double vérification</span></td><td>La personne a perdu ou changé de téléphone : elle réactivera la double vérification à sa prochaine connexion. Tous ses appareils sont déconnectés.</td></tr>
   <tr><td><span class="bouton">Débloquer</span></td><td>N’apparaît que pour un compte bloqué après plusieurs erreurs de code PIN.</td></tr>
-  <tr><td><span class="bouton">Désactiver</span></td><td>La personne quitte sa fonction : elle ne peut plus se connecter. Rien n’est effacé, son nom reste au journal.</td></tr>
+  <tr><td><span class="bouton">Désactiver</span></td><td>La personne quitte sa fonction : elle ne peut plus se connecter et tous ses appareils sont déconnectés. Rien n’est effacé, son nom reste au journal.</td></tr>
 </table>
 <div class="encadre info"><span class="titre">Le rôle « Consultation »</span>Pour le trésorier ou un commissaire aux comptes : il lit les opérations et les fiches sans rien pouvoir modifier. La double vérification lui est aussi demandée.</div>
 <div class="encadre attention"><span class="titre">Votre propre compte</span>Vous ne pouvez pas réinitialiser votre propre double vérification : gardez précieusement vos codes de secours.</div>
@@ -589,7 +592,7 @@ body.mode-corps .couverture { display: none; }
     <p>L’identifiant de l’adhérent est son <strong>matricule</strong>. Vous ne voyez ni ne choisissez jamais son code PIN.</p>
     <ul>
       <li><strong>Code PIN oublié, avec e-mail</strong> : l’adhérent utilise lui-même le lien « Code PIN oublié ? » de la page de connexion.</li>
-      <li><strong>Sans e-mail</strong> (ou première connexion sans e-mail) : vérifiez son identité, en personne ou en le rappelant à un numéro de la fiche, avec sa date de naissance et le nom de son ayant droit. Cochez « J’ai vérifié l’identité de l’adhérent », puis <span class="bouton">Réinitialiser le code PIN</span>. Remettez-lui le code provisoire (48 heures) en main propre ; il choisira son code à la connexion suivante.</li>
+      <li><strong>Sans e-mail</strong> (ou première connexion sans e-mail) : vérifiez son identité, en personne ou en le rappelant à un numéro de la fiche, avec sa date de naissance et le nom de son ayant droit. Cochez « J’ai vérifié l’identité de l’adhérent », puis <span class="bouton">Réinitialiser le code PIN</span>. Remettez-lui le code provisoire (48 heures) en main propre ; il choisira son code à la connexion suivante. Faites de même s’il a perdu un téléphone sur lequel il était resté connecté : le code provisoire déconnecte tous ses appareils.</li>
       <li><span class="bouton">Débloquer l’accès</span> : après trois blocages pour erreurs de code PIN.</li>
       <li><span class="bouton">Renvoyer l’e-mail d’activation</span> : si l’adhérent n’a pas reçu ou a perdu le premier.</li>
     </ul>
@@ -627,6 +630,7 @@ body.mode-corps .couverture { display: none; }
   <tr><th style="width:38%">Question</th><th>Réponse</th></tr>
   <tr><td>Un adhérent a changé de numéro.</td><td>Fiche → Téléphones → <span class="bouton">Mettre à jour un numéro</span> (5.3). Son identifiant ne change pas.</td></tr>
   <tr><td>Un adhérent a oublié son code PIN.</td><td>Avec e-mail : lien « Code PIN oublié ? ». Sans e-mail : code provisoire depuis la fiche, après vérification de l’identité (5.4).</td></tr>
+  <tr><td>Un adhérent a perdu le téléphone sur lequel il restait connecté.</td><td>Donnez-lui un code provisoire depuis la fiche, après vérification de l’identité (5.4) : tous ses appareils sont déconnectés.</td></tr>
   <tr><td>J’ai saisi un paiement par erreur.</td><td>Ouvrez le reçu et annulez-le avec un motif, puis saisissez le bon (4.4).</td></tr>
   <tr><td>Un adhérent paie plus que ce qu’il doit.</td><td>Le surplus devient une avance, déduite automatiquement du prochain appel.</td></tr>
   <tr><td>Un adhérent paie en plusieurs fois.</td><td>Enregistrez chaque versement : le solde se met à jour à chaque fois.</td></tr>
