@@ -112,7 +112,6 @@
                 <p class="muted">Remplissez la demande en ligne, ou passez voir un gestionnaire. Le gestionnaire vous appelle, vérifie les informations et le frais initial, puis valide votre adhésion. Vous recevez alors votre matricule, qui sert d'identifiant de connexion.</p>
                 <div class="actions">
                     <a href="{{ route('adhesion.create') }}" class="btn">Demander mon adhésion</a>
-                    <a href="#contact" class="btn btn--secondaire">Voir les coordonnées</a>
                 </div>
             </section>
         </div>
