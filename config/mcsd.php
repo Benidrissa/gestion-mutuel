@@ -13,9 +13,6 @@ return [
     // Indicatif ajouté aux numéros saisis sans indicatif international.
     'indicatif' => env('MCSD_INDICATIF', '+225'),
 
-    // Adhérent qui coche « Rester connecté sur cet appareil » : 7 jours.
-    'duree_rester_connecte_minutes' => 7 * 24 * 60,
-
     // Sauvegardes : dossier non public, conservation en jours.
     'sauvegardes' => [
         'dossier' => 'sauvegardes',

@@ -18,7 +18,8 @@ use Carbon\CarbonImmutable;
  * - rappels avant la date limite et messages de retard ;
  * - archivage des demandes sans action (P18) ;
  * - suspension après N appels impayés, si le paramètre est activé (P6, désactivé par défaut) ;
- * - suppression des fichiers de reprise des données déposés et jamais importés (plus d'un jour).
+ * - suppression des fichiers de reprise des données déposés et jamais importés (plus d'un jour) ;
+ * - oubli des appareils mémorisés restés sans visite plus longtemps que le délai (06-securite.md, 6.1).
  */
 class TachesQuotidiennes
 {
@@ -28,6 +29,7 @@ class TachesQuotidiennes
         private MessageService $messages,
         private DemandeService $demandes,
         private ImportService $import,
+        private AppareilService $appareils,
     ) {}
 
     /** @return array<string, int> */
@@ -48,6 +50,7 @@ class TachesQuotidiennes
             'demandes_archivees' => $this->demandes->archiverAnciennes($aujourdhui),
             'suspendus' => $this->suspendreSiImpayes($aujourdhui),
             'fichiers_reprise' => $this->import->purger(),
+            'appareils_oublies' => $this->appareils->purger(),
         ];
     }
 

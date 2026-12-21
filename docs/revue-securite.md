@@ -13,10 +13,10 @@ Contrôle de `06-securite.md`, section par section, au 15/12/2026. « Test » re
 | Limite par adresse IP (connexion, code oublié) | Limiteurs `connexion`, `lien-pin` (larges : IP partagées des opérateurs mobiles) | — |
 | Messages neutres | Même message que le matricule existe ou non ; blocage aussi pour un identifiant inconnu | `Lot2…::test_message_neutre…`, `test_un_identifiant_inconnu…` |
 | Cookie `Secure`, `HttpOnly`, `SameSite=Lax`, régénéré à la connexion | `config/session.php`, `SESSION_SECURE_COOKIE=true` en production, `session()->regenerate()` | — |
-| 30 min d'inactivité (gestion) ; 7 jours « rester connecté » (adhérent) | `SESSION_LIFETIME=30` ; durée du cookie de rappel 7 jours, adhérents seulement | `Lot2…::test_rester_connecte…` |
+| Session fermée après 30 min d'inactivité ; appareil mémorisé : codes demandés à la première connexion sur l'appareil seulement (21/12/2026) | `SESSION_LIFETIME=30` ; `AppareilService`, middleware `ReconnaitreAppareil`, table `known_devices` (jeton haché), oubli dans `User::booted`, paramètre `duree_appareil_memorise_jours` | `AppareilsMemorisesTest` |
 | **6.2 Double vérification** | | |
 | Obligatoire pour admin, gestionnaire, consultation | Middleware `totp` sur toutes les pages de gestion | `Lot2…::test_gestionnaire_sans_double_verification…` |
-| TOTP 6 chiffres, 30 s, tolérance d'une période ; protection contre le rejeu | `pragmarx/google2fa`, `totp_last_step` | `Lot2…::test_code_totp…pas_de_rejeu` |
+| TOTP 6 chiffres, 30 s, tolérance d'une période ; protection contre le rejeu | `pragmarx/google2fa`, `totp_last_step` | `Lot2…::test_code_totp…pas_de_rejeu`, `AppareilsMemorisesTest::test_gestion…` |
 | QR code généré sur le serveur ; 8 codes de secours hachés, affichés une fois | `bacon/bacon-qr-code` (SVG), `AccesService::nouveauxCodesSecours` | `Lot2…::test_code_de_secours…` |
 | Secret chiffré avec la clé de l'application | Cast `encrypted` sur `users.totp_secret` | `JournalTest` |
 | Réinitialisation par l'administrateur seulement, pas la sienne ; commande de secours | `AccesService::reinitialiserTotp`, `mcsd:reset-2fa` | `Lot8…::test_reinitialiser_la_double_verification…` |

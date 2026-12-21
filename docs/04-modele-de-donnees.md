@@ -188,7 +188,8 @@ Le schéma réel est dans `database/migrations`. Écarts par rapport à la propo
 | Table | Écart | Pourquoi |
 |---|---|---|
 | `audit_log` | `before` / `after` s'appellent `old_values` / `new_values` ; `subject_id` est un texte | `BEFORE` est un mot réservé de MySQL ; certaines clés ne sont pas des nombres |
-| `users` | + `name`, `pin_changed_at`, `totp_last_step`, `activated_at`, `provisional_requested_at`, `remember_token`, `created_by`/`updated_by` | Affichage, protection contre le rejeu du code TOTP, suivi de l'activation, « rester connecté » |
+| `users` | + `name`, `pin_changed_at`, `totp_last_step`, `activated_at`, `provisional_requested_at`, `remember_token`, `created_by`/`updated_by` | Affichage, protection contre le rejeu du code TOTP, suivi de l'activation (`remember_token` ne sert plus depuis les appareils mémorisés) |
+| `known_devices` | Table ajoutée (21/12/2026) : `id, user_id, token_hash, last_used_at` | Appareils mémorisés (`06-securite.md`, 6.1) : empreinte SHA-256 du jeton du cookie, date de la dernière visite ; ligne supprimée quand l'appareil est oublié |
 | `persons` | + `at_adhesion`, `fee_entry_id` | Distinguer les personnes de l'adhésion (carence commune) de celles ajoutées plus tard (carence propre, P10) ; relier chaque personne à la somme due qui couvre son frais (le forfait famille couvre plusieurs personnes) |
 | `adherents` | + `status_since`, `initial_fee_paid_on`, `created_by`/`updated_by` | Affichage du statut et de la date de paiement complet |
 | `phones` | + `owner_label` | Second numéro « celui d'un proche » : à qui il appartient |

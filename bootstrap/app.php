@@ -5,10 +5,12 @@ use App\Http\Middleware\ExigerCodePinDefinitif;
 use App\Http\Middleware\ExigerDoubleVerification;
 use App\Http\Middleware\ExigerRole;
 use App\Http\Middleware\ForcerHttps;
+use App\Http\Middleware\ReconnaitreAppareil;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -23,7 +25,10 @@ return Application::configure(basePath: dirname(__DIR__))
         if ($proxies = env('TRUSTED_PROXIES')) {
             $middleware->trustProxies(at: $proxies === '*' ? '*' : array_map('trim', explode(',', $proxies)));
         }
-        $middleware->web(prepend: [ForcerHttps::class], append: [EntetesSecurite::class]);
+        $middleware->web(prepend: [ForcerHttps::class], append: [ReconnaitreAppareil::class, EntetesSecurite::class]);
+        // Un appareil mémorisé rouvre la session : ReconnaitreAppareil doit passer après la session et
+        // avant « auth », que Laravel remonte sinon devant les middlewares ajoutés au groupe web.
+        $middleware->appendToPriorityList(ShareErrorsFromSession::class, ReconnaitreAppareil::class);
         $middleware->alias([
             'role' => ExigerRole::class,
             'totp' => ExigerDoubleVerification::class,

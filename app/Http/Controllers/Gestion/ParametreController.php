@@ -72,7 +72,7 @@ class ParametreController extends Controller
         $minimum = match ($parametre) {
             Parametre::PinLongueurMin, Parametre::PinLongueurMinGestion => 4,
             Parametre::EssaisAvantBlocage, Parametre::BlocagesAvantAdmin, Parametre::DureeBlocageMinutes, Parametre::DureeLienMinutes,
-            Parametre::DureeCodeProvisoireHeures, Parametre::DemandesMaxParJour, Parametre::EmailsParLot, Parametre::LotsParHeure,
+            Parametre::DureeCodeProvisoireHeures, Parametre::DureeAppareilMemoriseJours, Parametre::DemandesMaxParJour, Parametre::EmailsParLot, Parametre::LotsParHeure,
             Parametre::DureeCarenceMois, Parametre::DelaiPaiementJours, Parametre::MontantParPosition, Parametre::DelaiArchivageDemandesJours,
             Parametre::ConfirmationNumerosMois => 1,
             default => 0,
