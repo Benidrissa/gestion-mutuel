@@ -22,6 +22,8 @@
   --logo-turquoise: #0B6F7B; --logo-turquoise-clair: #DDF4F6;
   --logo-rouge: #B3203F; --logo-rouge-clair: #FCE7EC;
   --logo-orange: #9A5200; --logo-orange-clair: #FDEFD8;
+  /* Teintes de l'emblème lui-même : pour la lumière du projecteur de l'accueil, trop claires pour un texte. */
+  --logo-rouge-vif: #C9384F; --logo-orange-vif: #DF9330; --logo-bleu-vif: #23729F; --logo-turquoise-vif: #339EAD;
   --texte: #1B1F1D; --texte-2: #5A625E; --texte-3: #3D4341;
   --fond: #F6F5F1; --fond-2: #FAF9F6; --carte: #FFFFFF;
   --bord: #E2E0D8; --bord-2: #ECEAE4; --bord-champ: #CFCCC2;
@@ -126,6 +128,51 @@ p { margin: 0; }
 .hero .slogan { font-size: clamp(20px, 5vw, 26px); line-height: 1.3; }
 .hero h1 { font-size: clamp(30px, 8vw, 48px); line-height: 1.1; }
 .hero .lead { font-size: 19px; line-height: 1.6; color: var(--texte-2); }
+/* Projecteur de l'accueil : à l'arrivée sur la page, un rond de lumière descend en balayant les textes et prend
+   tour à tour les couleurs du logo (rouge, orange, bleu, turquoise). Une seule fois, en moins de cinq secondes.
+   Deux couches suivent le même trajet : ::before, le halo derrière les textes, aux teintes de l'emblème ; ::after,
+   posée sur le nom et le texte d'accroche, qui donne sa couleur aux lettres éclairées (lighten : le blanc reste
+   blanc, l'encre noire ou grise prend la couleur). Le surtitre et le slogan gardent leur couleur : avec le logo,
+   les boutons et l'encadré, ils restent au-dessus. --rond : diamètre du rond.
+   Rien ne bouge si l'appareil demande moins d'animations. */
+@supports (mix-blend-mode: lighten) and (translate: none) and ((mask-image: none) or (-webkit-mask-image: none)) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .hero { isolation: isolate; overflow: hidden; overflow: clip; }
+    .hero-text { position: relative; --rond: clamp(170px, 50vw, 300px); }
+    .hero-marque, .hero .slogan, .hero .actions, .hero-side { position: relative; z-index: 1; }
+    .hero-text::before, .hero-text::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      animation: 4.8s linear .6s both; animation-name: projecteur-balayage, projecteur-descente, projecteur-eclat, projecteur-halo; }
+    .hero-text::before { z-index: -1; background-color: var(--logo-rouge-vif);
+      -webkit-mask: radial-gradient(closest-side, rgba(0, 0, 0, .26), rgba(0, 0, 0, .2) 60%, transparent) center / calc(var(--rond) * 1.4) calc(var(--rond) * 1.4) no-repeat;
+      mask: radial-gradient(closest-side, rgba(0, 0, 0, .26), rgba(0, 0, 0, .2) 60%, transparent) center / calc(var(--rond) * 1.4) calc(var(--rond) * 1.4) no-repeat; }
+    .hero-text::after { background-color: var(--logo-rouge); mix-blend-mode: lighten; animation-name: projecteur-balayage, projecteur-descente, projecteur-eclat, projecteur-teinte;
+      -webkit-mask: radial-gradient(closest-side, #000 50%, transparent) center / var(--rond) var(--rond) no-repeat;
+      mask: radial-gradient(closest-side, #000 50%, transparent) center / var(--rond) var(--rond) no-repeat; }
+  }
+}
+/* Le rond va et vient d'un bord à l'autre (quatre passages) pendant qu'il descend du surtitre au texte d'accroche,
+   puis s'éteint sur place : le trajet occupe les neuf premiers dixièmes de la durée. Deux propriétés de
+   transformation, une par axe (aucun décalage de mise en page) : le va-et-vient ralentit à chaque bord, la
+   descente est régulière. */
+@keyframes projecteur-balayage {
+  0%, 45%, 90%, 100% { translate: -26% 0; animation-timing-function: cubic-bezier(.37, 0, .63, 1); }
+  22.5%, 67.5% { translate: 26% 0; animation-timing-function: cubic-bezier(.37, 0, .63, 1); }
+}
+@keyframes projecteur-descente { from { transform: translateY(-40%); } 90%, to { transform: translateY(30%); } }
+@keyframes projecteur-eclat { 0%, 100% { opacity: 0; } 6%, 90% { opacity: 1; } }
+/* Une couleur par passage ; elle change pendant le demi-tour. */
+@keyframes projecteur-halo {
+  0%, 18% { background-color: var(--logo-rouge-vif); }
+  27%, 40% { background-color: var(--logo-orange-vif); }
+  50%, 63% { background-color: var(--logo-bleu-vif); }
+  72%, 100% { background-color: var(--logo-turquoise-vif); }
+}
+@keyframes projecteur-teinte {
+  0%, 18% { background-color: var(--logo-rouge); }
+  27%, 40% { background-color: var(--logo-orange); }
+  50%, 63% { background-color: var(--logo-bleu); }
+  72%, 100% { background-color: var(--logo-turquoise); }
+}
 /* Haut et bas seulement : sur un élément qui est aussi .container, la marge latérale reste. */
 .pubsection { padding-top: clamp(32px, 6vw, 56px); padding-bottom: clamp(32px, 6vw, 56px); }
 .pubsection + .pubsection { border-top: 1px solid var(--bord); }
