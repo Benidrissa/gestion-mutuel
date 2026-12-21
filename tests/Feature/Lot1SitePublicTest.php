@@ -48,13 +48,26 @@ class Lot1SitePublicTest extends TestCase
             ->assertSee('Ensemble, allons plus loin.');
 
         // Chaque chiffre clé a son icône et sa couleur.
-        $this->assertSame(4, substr_count($page->getContent(), '<span class="ico"><svg'));
+        $this->assertSame(4, preg_match_all('/class="stat stat--icone stat--\w+">\s*<span class="ico"><svg/', $page->getContent()));
         foreach (['bleu', 'turquoise', 'rouge', 'orange'] as $couleur) {
             $page->assertSee('class="stat stat--icone stat--'.$couleur.'"', false);
         }
 
         foreach (['img/logo.png', 'img/logo-petit.png', 'img/icone-180.png', 'favicon.ico'] as $fichier) {
             $this->assertGreaterThan(0, filesize(public_path($fichier)), $fichier);
+        }
+    }
+
+    public function test_chaque_coordonnee_a_son_icone_et_sa_couleur(): void
+    {
+        $page = $this->get('/')->assertOk();
+
+        $this->assertSame(4, preg_match_all('/class="card card--serre coord coord--\w+">\s*<span class="coord-tete"><span class="ico"><svg/', $page->getContent()));
+        foreach (['Adresse' => 'bleu', 'Téléphone' => 'turquoise', 'E-mail' => 'rouge', 'Permanence' => 'orange'] as $libelle => $couleur) {
+            $this->assertMatchesRegularExpression(
+                '/coord coord--'.$couleur.'">\s*<span class="coord-tete"><span class="ico"><svg.*?<\/svg><\/span><span class="lib">'.$libelle.'<\/span>/s',
+                $page->getContent(),
+            );
         }
     }
 
