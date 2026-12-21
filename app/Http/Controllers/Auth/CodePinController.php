@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\ActivationToken;
 use App\Models\PinResetToken;
 use App\Services\AccesService;
+use App\Services\AppareilService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -53,6 +54,8 @@ class CodePinController extends Controller
         $user = $acces->utiliserJeton($ligne, $request->input('pin'));
         Auth::login($user);
         $request->session()->regenerate();
+        // Le nouveau code a fait oublier tous les appareils du compte : la session ne dépend plus d'aucun.
+        $request->session()->forget([AppareilService::CLE_SESSION, AppareilService::CLE_DEMANDE]);
 
         return ConnexionController::destination($user)->with('ok', 'Votre code PIN est enregistré.');
     }

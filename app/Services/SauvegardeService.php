@@ -77,6 +77,9 @@ class SauvegardeService
         Schema::disableForeignKeyConstraints();
         try {
             DB::transaction(function () use ($gz, $forcer, &$comptes) {
+                // Les appareils mémorisés ne sont pas sauvegardés et ne survivent pas à une restauration :
+                // chacun se reconnecte avec ses codes.
+                DB::table('known_devices')->delete();
                 if ($forcer) {
                     foreach (array_reverse(self::TABLES) as $table) {
                         DB::table($table)->delete();

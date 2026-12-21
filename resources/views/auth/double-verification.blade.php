@@ -23,6 +23,9 @@
             </form>
         </details>
         <p class="note">Le code change toutes les 30 secondes. Aucun SMS n’est envoyé : le code est calculé par l’application, gratuitement et sans connexion.</p>
+        @if(session(\App\Services\AppareilService::CLE_DEMANDE))
+            <p class="note">Vous avez choisi de rester connecté : après ce code, cet appareil sera mémorisé et vos codes ne lui seront plus demandés, jusqu’à ce que vous vous déconnectiez.</p>
+        @endif
         <form method="post" action="{{ route('deconnexion') }}">@csrf<button type="submit" class="linkbtn">Annuler et se déconnecter</button></form>
     </section>
 </x-layouts.simple>

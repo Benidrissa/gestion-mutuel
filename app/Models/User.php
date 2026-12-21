@@ -41,6 +41,17 @@ class User extends Authenticatable
         ];
     }
 
+    protected static function booted(): void
+    {
+        // Appareils mémorisés : tous oubliés dès que le code PIN ou la double vérification change,
+        // ou que le compte est fermé, quel que soit l'écran ou la commande qui fait le changement.
+        static::updated(function (User $user) {
+            if ($user->wasChanged(['pin_hash', 'totp_secret']) || ($user->wasChanged('is_active') && ! $user->is_active)) {
+                $user->knownDevices()->delete();
+            }
+        });
+    }
+
     public function getAuthPassword(): string
     {
         return (string) $this->pin_hash;
@@ -59,6 +70,11 @@ class User extends Authenticatable
     public function recoveryCodes(): HasMany
     {
         return $this->hasMany(RecoveryCode::class);
+    }
+
+    public function knownDevices(): HasMany
+    {
+        return $this->hasMany(KnownDevice::class);
     }
 
     public function estGestion(): bool

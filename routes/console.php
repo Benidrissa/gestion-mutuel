@@ -38,8 +38,8 @@ Artisan::command('mcsd:messages-programmes', function (MessageService $messages)
 
 Artisan::command('mcsd:taches-quotidiennes', function (TachesQuotidiennes $taches) {
     $r = $taches->executer();
-    $this->info("Passés actifs : {$r['actifs']} · messages : {$r['messages']} · demandes archivées : {$r['demandes_archivees']} · suspendus : {$r['suspendus']} · fichiers de reprise supprimés : {$r['fichiers_reprise']}");
-})->purpose('Fin de carence, rappels et retards, archivage des demandes, fichiers de reprise abandonnés');
+    $this->info("Passés actifs : {$r['actifs']} · messages : {$r['messages']} · demandes archivées : {$r['demandes_archivees']} · suspendus : {$r['suspendus']} · fichiers de reprise supprimés : {$r['fichiers_reprise']} · appareils oubliés : {$r['appareils_oublies']}");
+})->purpose('Fin de carence, rappels et retards, archivage des demandes, fichiers de reprise abandonnés, appareils mémorisés sans visite');
 
 Artisan::command('mcsd:create-admin
     {--nom= : nom affiché}

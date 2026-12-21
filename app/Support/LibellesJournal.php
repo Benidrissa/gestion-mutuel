@@ -56,6 +56,7 @@ class LibellesJournal
             'acces.totp_reinitialise' => 'Double vérification réinitialisée',
             'acces.bloque' => 'Accès bloqué (essais erronés)',
             'acces.pin_modifie' => 'Code PIN modifié',
+            'acces.appareil_memorise' => 'Appareil mémorisé (reste connecté)',
             'acces.totp_active' => 'Double vérification activée',
             'adherent.consulte' => 'Fiche consultée',
             'compte.cree' => 'Compte de gestion créé',

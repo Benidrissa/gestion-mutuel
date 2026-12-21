@@ -72,14 +72,15 @@ Règle d'affectation proposée pour un paiement : il règle d'abord les arriér�
 
 ### 3.3 Connexion (`Connexion`)
 - **Rôle** : adhérents et comptes de gestion.
-- **Champs** : matricule ou e-mail (le matricule ne change pas avec le numéro), code PIN (clavier numérique, au moins 4 chiffres), case « Rester connecté sur cet appareil ».
+- **Champs** : matricule ou e-mail (le matricule ne change pas avec le numéro), code PIN (clavier numérique, au moins 4 chiffres), case « Rester connecté sur cet appareil », cochée par défaut, à décocher sur un appareil partagé.
+- **Appareil mémorisé** (21/12/2026) : case cochée, le code PIN (et le code de double vérification pour la gestion) n'est demandé qu'à la première connexion sur l'appareil ; « Se déconnecter » fait oublier l'appareil. Détail dans `06-securite.md`, 6.1.
 - **Actions** : se connecter ; lien « Code PIN oublié ? » ; rappel pour une première connexion (e-mail d'activation ou code provisoire).
 - **Sécurité** : après 5 essais erronés, accès bloqué 15 minutes.
 - Un compte de gestion passe ensuite par l'écran de double vérification.
 - L'encadré « Accès de démonstration » existe seulement dans la maquette.
 
 ### 3.4 Double vérification (`ConnexionOTP`) — administrateur et gestionnaires
-- **Connexion courante** : saisir le code à 6 chiffres de l'application d'authentification ; en cas de téléphone perdu, un code de secours, ou une réinitialisation par l'administrateur.
+- **Connexion sur un appareil qui n'est pas mémorisé** : saisir le code à 6 chiffres de l'application d'authentification ; en cas de téléphone perdu, un code de secours, ou une réinitialisation par l'administrateur.
 - **Première connexion (activation obligatoire)** : installer une application d'authentification gratuite compatible TOTP, scanner le QR code (ou saisir la clé), confirmer avec un code, noter les 8 codes de secours.
 - Aucun SMS : le code est calculé par l'application, sans frais.
 
@@ -191,7 +192,7 @@ Fiche d'adhésion en 6 sections, remplie avec l'adhérent ou reprise d'une deman
 ### 5.9 Paramètres (`GestionParametres`) — administrateur principal
 - Règles de la mutuelle : les 6 paramètres du tableau de la partie 2, chacun avec sa valeur, sa date d'effet et un bouton Modifier. Un changement ne touche que les adhésions et appels créés après sa date d'effet.
 - Comptes de gestion et rôles : administrateur principal, gestionnaire, consultation (proposition) ; état de la double vérification de chacun ; réinitialisation du code PIN et de la double vérification par l'administrateur.
-- **Sécurité des accès** : longueur minimale du code PIN (4), codes interdits, essais avant blocage (5, puis 15 minutes), déblocage par l'administrateur après 3 blocages, durée du lien (30 minutes) et du code provisoire (48 heures), double vérification obligatoire pour la gestion, envoi des e-mails par la messagerie de l'hébergement, limite des demandes en ligne (3 par numéro et par jour), confirmation des numéros tous les 12 mois.
+- **Sécurité des accès** : longueur minimale du code PIN (4), codes interdits, essais avant blocage (5, puis 15 minutes), déblocage par l'administrateur après 3 blocages, durée du lien (30 minutes) et du code provisoire (48 heures), oubli d'un appareil mémorisé après 90 jours sans visite, double vérification obligatoire pour la gestion, envoi des e-mails par la messagerie de l'hébergement, limite des demandes en ligne (3 par numéro et par jour), confirmation des numéros tous les 12 mois.
 - Contenu du site public : historique, objectifs, bureau, coordonnées.
 - Chiffres clés « Nos actions en chiffres » (dans Contenu du site public) : pour chacun des quatre chiffres, une liste « Valeur affichée » (« Calcul automatique : *valeur calculée* » ou « Valeur saisie ») et un champ « Nombre à afficher » (« Montant à afficher (F) » pour le montant), lu seulement si « Valeur saisie » est choisi ; un seul bouton « Enregistrer les chiffres clés ». Chaque changement passe au journal (`chiffres.modifies`, avant et après).
 

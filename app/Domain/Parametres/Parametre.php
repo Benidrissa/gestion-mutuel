@@ -31,6 +31,7 @@ enum Parametre: string
     case BlocagesAvantAdmin = 'blocages_avant_admin';
     case DureeLienMinutes = 'duree_lien_minutes';
     case DureeCodeProvisoireHeures = 'duree_code_provisoire_heures';
+    case DureeAppareilMemoriseJours = 'duree_appareil_memorise_jours';
     case DemandesMaxParJour = 'demandes_max_par_jour';
     case ConfirmationNumerosMois = 'confirmation_numeros_mois';
 
@@ -63,6 +64,7 @@ enum Parametre: string
             self::BlocagesAvantAdmin => "Blocages avant déblocage par l'administrateur",
             self::DureeLienMinutes => 'Validité du lien « code PIN oublié »',
             self::DureeCodeProvisoireHeures => 'Validité du code PIN provisoire',
+            self::DureeAppareilMemoriseJours => "Durée de mémorisation d'un appareil sans nouvelle visite",
             self::DemandesMaxParJour => 'Demandes en ligne au plus, par numéro et par jour',
             self::ConfirmationNumerosMois => 'Confirmation des numéros de téléphone',
             self::EmailsParLot => 'E-mails par lot',
@@ -77,7 +79,7 @@ enum Parametre: string
         return match ($this) {
             self::FraisParPersonne, self::ForfaitFamille, self::MontantAppui, self::MontantParPosition => 'montant',
             self::DureeCarenceMois, self::ConfirmationNumerosMois => 'mois',
-            self::DelaiPaiementJours, self::DelaiArchivageDemandesJours => 'jours',
+            self::DelaiPaiementJours, self::DelaiArchivageDemandesJours, self::DureeAppareilMemoriseJours => 'jours',
             self::DureeBlocageMinutes, self::DureeLienMinutes => 'minutes',
             self::DureeCodeProvisoireHeures => 'heures',
             self::AdherentInclusForfaitFamille, self::UnePositionParMembreFamille, self::ExempterAdherentEndeuille,
@@ -90,7 +92,7 @@ enum Parametre: string
     {
         return match ($this) {
             self::PinLongueurMin, self::PinLongueurMinGestion, self::EssaisAvantBlocage, self::DureeBlocageMinutes,
-            self::BlocagesAvantAdmin, self::DureeLienMinutes, self::DureeCodeProvisoireHeures,
+            self::BlocagesAvantAdmin, self::DureeLienMinutes, self::DureeCodeProvisoireHeures, self::DureeAppareilMemoriseJours,
             self::DemandesMaxParJour, self::ConfirmationNumerosMois => 'securite',
             self::EmailsParLot, self::LotsParHeure => 'communications',
             self::AfficherBureau => 'site',
@@ -120,6 +122,7 @@ enum Parametre: string
             self::BlocagesAvantAdmin => 3,
             self::DureeLienMinutes => 30,
             self::DureeCodeProvisoireHeures => 48,
+            self::DureeAppareilMemoriseJours => 90,
             self::DemandesMaxParJour => 3,
             self::ConfirmationNumerosMois => 12,
             self::EmailsParLot => 25,
