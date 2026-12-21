@@ -51,7 +51,7 @@
                 <div class="frise-rail" data-frise-rail hidden>
                     <ol class="frise-piste">
                         @foreach($histoire as $etape)
-                            <li><button type="button" class="frise-arret" data-frise-arret><span class="frise-date">{{ $etape[0] }}</span><span class="sr-only"> : {{ $etape[1] ?? '' }}</span><span class="frise-point"></span></button></li>
+                            <li><button type="button" class="frise-arret" data-frise-arret><span class="frise-date">{{ $etape[0] }}</span>@if(($etape[1] ?? '') !== '')<span class="sr-only"> : {{ $etape[1] }}</span>@endif<span class="frise-point"></span></button></li>
                         @endforeach
                     </ol>
                     <svg class="frise-anneau" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="18"></circle><circle cx="20" cy="20" r="18" pathLength="100" data-frise-attente></circle></svg>

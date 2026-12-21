@@ -81,7 +81,7 @@ class Lot1SitePublicTest extends TestCase
 
     public function test_notre_histoire_liste_entiere_et_frise_animee_en_reserve(): void
     {
-        SiteContent::where('key', 'histoire')->update(['body' => "2021 | Démarrage | Cinq adhérents fictifs.\n2024 | Déclaration <officielle> | Dossier déposé.\n2026 | Site en ligne"]);
+        SiteContent::where('key', 'histoire')->update(['body' => "2021 | Démarrage | Cinq adhérents fictifs.\n2024 | Déclaration <officielle> | Dossier déposé.\n2026 | Site en ligne\n2027"]);
 
         $page = $this->get('/')->assertOk()
             ->assertSeeInOrder(['<h3>Démarrage</h3>', '<h3>Déclaration &lt;officielle&gt;</h3>', '<h3>Site en ligne</h3>'], false);
@@ -89,11 +89,12 @@ class Lot1SitePublicTest extends TestCase
 
         // Sans JavaScript, la liste des étapes est entière ; le rail et les commandes de l'animation
         // (un point par étape, précédent, lecture, suivant) attendent masqués que app.js les montre.
-        $this->assertSame(3, substr_count($html, '<span class="annee">'));
-        $this->assertSame(3, substr_count($html, 'data-frise-arret'));
+        $this->assertSame(4, substr_count($html, '<span class="annee">'));
+        $this->assertSame(4, substr_count($html, 'data-frise-arret'));
         $page->assertSee('<div class="frise-rail" data-frise-rail hidden>', false)
             ->assertSee('<div class="frise-commandes" data-frise-commandes hidden>', false)
             ->assertSee('<span class="frise-date">2024</span><span class="sr-only"> : Déclaration &lt;officielle&gt;</span>', false)
+            ->assertSee('<span class="frise-date">2027</span><span class="frise-point">', false) // étape sans titre : la date seule
             ->assertSee('aria-label="Étape précédente"', false)
             ->assertSee('aria-label="Étape suivante"', false);
     }
