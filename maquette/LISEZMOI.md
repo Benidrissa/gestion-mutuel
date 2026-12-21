@@ -20,6 +20,7 @@ Correspondance écran → fichier : voir `docs/03-ecrans.md` (le nom entre paren
 | Couleur principale (vert) | `#1F5D4C` (survol `#143F34`, fond clair `#E5EFEA`) |
 | Alerte | `#9E3324` |
 | Couleurs du logo (slogan, chiffres clés ; ajoutées le 16/12/2026) | marine `#002060`, bleu `#1B669F`, turquoise `#0B6F7B`, rouge `#B3203F`, orange `#9A5200` |
+| Lumière du projecteur de l'accueil (teintes de l'emblème, trop claires pour un texte ; ajoutées le 21/12/2026) | rouge `#C9384F`, orange `#DF9330`, bleu `#23729F`, turquoise `#339EAD` |
 | Texte | `#1B1F1D` ; texte secondaire `#5A625E` |
 | Fond de page | `#F6F5F1` ; cartes blanches, bordures `#E2E0D8`, bordure des champs `#CFCCC2` |
 | Polices | Manrope (titres), Inter (texte) |
