@@ -22,6 +22,34 @@ test('accueil : fonctionnement, chiffres clés, sections, liens', async () => {
   await expect(page.getByRole('heading', { name: 'Demande d’adhésion' })).toBeVisible();
 });
 
+test('accueil : « Notre histoire » défile une étape à la fois (boutons, flèches, points de la ligne)', async () => {
+  await page.goto('/');
+  const frise = page.locator('[data-frise]');
+  const etapes = frise.locator('[data-frise-etapes] > li');
+  const total = await etapes.count();
+  test.skip(total < 2, 'moins de deux étapes : la liste reste telle quelle');
+  const compteur = frise.locator('[data-frise-compteur]');
+  await frise.scrollIntoViewIfNeeded();
+  await expect(compteur).toHaveText(`Étape 1 sur ${total}`);
+  await expect(etapes.nth(0)).toBeVisible();
+  await expect(etapes.nth(1)).toBeHidden();
+
+  // Dès que le visiteur prend la main, la lecture automatique s'arrête.
+  await frise.getByRole('button', { name: 'Étape suivante' }).click();
+  await expect(compteur).toHaveText(`Étape 2 sur ${total}`);
+  await expect(etapes.nth(1)).toBeVisible();
+  await expect(etapes.nth(0)).toBeHidden();
+  await expect(frise.getByRole('button', { name: /Lancer la lecture|Rejouer depuis le début/ })).toBeVisible();
+
+  await page.keyboard.press('ArrowLeft');
+  await expect(compteur).toHaveText(`Étape 1 sur ${total}`);
+  await page.keyboard.press('ArrowRight');
+  await expect(compteur).toHaveText(`Étape 2 sur ${total}`);
+  await frise.locator('[data-frise-arret]').first().click();
+  await expect(compteur).toHaveText(`Étape 1 sur ${total}`);
+  await expect(frise.locator('[data-frise-arret]').first()).toHaveAttribute('aria-current', 'step');
+});
+
 test('demande en ligne : personnes ajoutées, estimation, anti-robot, référence', async () => {
   const tel = '07' + String(Date.now()).slice(-8);
   await page.fill('[name="adherent[last_name]"]', 'E2E');

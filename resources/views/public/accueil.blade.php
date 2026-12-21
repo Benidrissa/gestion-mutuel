@@ -45,11 +45,29 @@
     <section class="pubsection" id="histoire" aria-labelledby="t-histoire">
         <div class="container">
             <h2 id="t-histoire">Notre histoire</h2>
-            <ol class="timeline">
-                @foreach($histoire as $etape)
-                    <li><span class="annee">{{ $etape[0] }}</span><h3>{{ $etape[1] ?? '' }}</h3><p class="muted">{{ $etape[2] ?? '' }}</p></li>
-                @endforeach
-            </ol>
+            {{-- Sans JavaScript : la liste entière. Avec ([data-frise] dans app.js) : une étape à la fois,
+                 la ligne défile et s'arrête à chaque étape ; le rail et les commandes sortent de « hidden ». --}}
+            <div class="frise" data-frise>
+                <div class="frise-rail" data-frise-rail hidden>
+                    <ol class="frise-piste">
+                        @foreach($histoire as $etape)
+                            <li><button type="button" class="frise-arret" data-frise-arret><span class="frise-date">{{ $etape[0] }}</span><span class="sr-only"> : {{ $etape[1] ?? '' }}</span><span class="frise-point"></span></button></li>
+                        @endforeach
+                    </ol>
+                    <svg class="frise-anneau" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="18"></circle><circle cx="20" cy="20" r="18" pathLength="100" data-frise-attente></circle></svg>
+                </div>
+                <ol class="timeline" data-frise-etapes>
+                    @foreach($histoire as $etape)
+                        <li><span class="annee">{{ $etape[0] }}</span><h3>{{ $etape[1] ?? '' }}</h3><p class="muted">{{ $etape[2] ?? '' }}</p></li>
+                    @endforeach
+                </ol>
+                <div class="frise-commandes" data-frise-commandes hidden>
+                    <button type="button" class="frise-bouton" data-frise-precedent aria-label="Étape précédente">@include('partials.icone', ['nom' => 'precedent'])</button>
+                    <button type="button" class="frise-bouton" data-frise-lecture aria-label="Lancer la lecture">@include('partials.icone', ['nom' => 'pause'])@include('partials.icone', ['nom' => 'lecture'])</button>
+                    <button type="button" class="frise-bouton" data-frise-suivant aria-label="Étape suivante">@include('partials.icone', ['nom' => 'suivant'])</button>
+                    <span class="frise-compteur muted small" data-frise-compteur></span>
+                </div>
+            </div>
         </div>
     </section>
 

@@ -137,6 +137,58 @@ p { margin: 0; }
 .timeline li { padding-left: 20px; position: relative; }
 .timeline li::before { content: ""; position: absolute; left: -9px; top: 4px; width: 15px; height: 15px; border-radius: 50%; background: var(--vert); border: 3px solid var(--carte); }
 .timeline .annee { font-size: 13px; font-weight: 700; color: var(--vert); }
+/* Frise animée (app.js, [data-frise]) : une étape à la fois. La ligne défile sous un repère fixe, au centre,
+   et s'arrête à chaque étape. --i : étape en cours ; --max : dernière étape ; --pas : écart entre deux étapes ;
+   --duree : durée du trajet ; --glisse : déplacement du doigt. Sans JavaScript, la liste ci-dessus reste entière. */
+.frise { --i: 0; --max: 1; --pas: 150px; --duree: .8s; --ligne: 48px; }
+.frise.est-animee { touch-action: pan-y; }
+.frise-rail { position: relative; overflow: hidden; overflow: clip; padding: 6px 0 2px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+.frise-piste { list-style: none; display: flex; width: max-content; margin: 0 0 0 50%; padding: 0; position: relative; z-index: 1;
+  transform: translateX(calc((var(--i) + .5) * var(--pas) * -1 + var(--glisse, 0px))); transition: transform var(--duree) cubic-bezier(.65, 0, .35, 1); }
+.frise-piste::before, .frise-piste::after { content: ""; position: absolute; top: calc(var(--ligne) - 1.5px); left: calc(var(--pas) / 2); right: calc(var(--pas) / 2); height: 3px; border-radius: 2px; background: var(--bord-champ); }
+.frise-piste::after { background: var(--vert); transform-origin: 0 50%; transform: scaleX(calc(var(--i) / var(--max))); transition: transform var(--duree) cubic-bezier(.65, 0, .35, 1); }
+/* Largeur explicite : Firefox ne compte pas flex-basis dans la largeur max-content de la piste. */
+.frise-piste li { flex: none; width: var(--pas); position: relative; }
+/* Après la dernière étape, la ligne continue en pointillé : l'histoire n'est pas finie. */
+.frise-piste li:last-child::after { content: ""; position: absolute; top: calc(var(--ligne) - 1.5px); left: 50%; width: 100vw; height: 3px; background: repeating-linear-gradient(90deg, var(--bord-champ) 0 6px, transparent 6px 14px); }
+.frise-arret { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 26px 44px; justify-items: center; align-items: center; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: var(--texte-2); cursor: pointer; outline-offset: -3px; border-radius: 8px; }
+.frise-date { max-width: calc(var(--pas) - 28px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 700; transform-origin: 50% 100%; transition: color .3s ease, transform .3s ease; }
+.frise-point { position: relative; z-index: 1; width: 14px; height: 14px; border-radius: 50%; background: var(--carte); border: 3px solid var(--bord-champ); transition: background-color .3s ease, border-color .3s ease, transform .3s ease; }
+.frise-arret:hover .frise-date { color: var(--vert-fonce); }
+.frise-arret:hover .frise-point { border-color: var(--vert); }
+.frise-arret.passe .frise-point, .frise-arret.actif .frise-point { background: var(--vert); border-color: var(--vert); }
+.frise-arret.actif .frise-date { max-width: none; overflow: visible; color: var(--vert); transform: scale(1.2); transition-delay: calc(var(--duree) * .55); }
+.frise-arret.actif .frise-point { transform: scale(1.35); transition-delay: calc(var(--duree) * .55); }
+.frise-arret.actif .frise-point::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--vert); opacity: 0; animation: frise-onde .8s ease-out var(--duree) 1; }
+@keyframes frise-onde { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(2.8); } }
+/* Repère fixe au centre : la pastille où chaque étape s'arrête ; son tour se remplit pendant le temps de lecture. */
+.frise-anneau { position: absolute; z-index: 0; left: 50%; top: calc(6px + var(--ligne)); margin: -20px 0 0 -20px; max-width: none; transform: rotate(-90deg); pointer-events: none; }
+.frise-anneau circle { fill: var(--carte); stroke: var(--bord); stroke-width: 1; }
+.frise-anneau circle:last-child { fill: none; stroke: var(--vert); stroke-width: 2.5; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.frise.est-animee .timeline { display: grid; gap: 0; border-left: 0; margin-top: 14px; justify-items: center; text-align: center; overflow: hidden; }
+.frise.est-animee .timeline li { grid-area: 1 / 1; max-width: 62ch; padding: 0; opacity: 0; visibility: hidden; transform: translateX(32px); transition: opacity .25s ease, transform .25s ease, visibility 0s .25s; }
+.frise.est-animee .timeline li::before { content: none; }
+.frise.est-animee .timeline li.passe { transform: translateX(-32px); }
+.frise.est-animee .timeline li.actif { opacity: 1; visibility: visible; transform: translateX(calc(var(--glisse, 0px) * .3));
+  transition: opacity .45s ease calc(var(--duree) * .5), transform .45s cubic-bezier(.2, .7, .2, 1) calc(var(--duree) * .5), visibility 0s; }
+/* La date est déjà sur la ligne : ici, elle ne reste que pour les lecteurs d'écran. */
+.frise.est-animee .timeline .annee { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.frise.est-animee .timeline h3 { font-size: clamp(19px, 4.6vw, 24px); line-height: 1.25; margin-bottom: 8px; }
+.frise.est-animee .timeline p { font-size: 16px; line-height: 1.6; }
+.frise.glisse .frise-piste, .frise.glisse .frise-piste::after, .frise.glisse .timeline li { transition: none; }
+.frise-commandes { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 20px; }
+.frise-bouton { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid var(--bord-champ); background: var(--carte); color: var(--vert); cursor: pointer; }
+.frise-bouton:hover { background: var(--vert-clair); color: var(--vert-fonce); }
+.frise-bouton[aria-disabled="true"] { background: var(--carte); color: var(--bord-champ); border-color: var(--bord); cursor: default; }
+.frise-bouton .ico-pause, .frise-bouton.en-lecture .ico-lecture { display: none; }
+.frise-bouton.en-lecture .ico-pause { display: block; }
+.frise-compteur { margin-left: 8px; min-width: 10ch; font-variant-numeric: tabular-nums; }
+@media (min-width: 760px) { .frise { --pas: 230px; } }
+@media (prefers-reduced-motion: reduce) {
+  .frise-piste, .frise-piste::after, .frise-date, .frise-point, .frise.est-animee .timeline li, .frise.est-animee .timeline li.actif { transition: none; }
+  .frise-arret.actif .frise-point::after { animation: none; }
+}
 .footer { padding: 24px 0 32px; border-top: 1px solid var(--bord); background: var(--carte); font-size: 13px; color: var(--texte-2); }
 .footer .container { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
 .footer a { font-weight: 600; }
@@ -366,6 +418,10 @@ details.depliant > summary { cursor: pointer; font-weight: 600; color: var(--ver
   .topbar, .tabbar, .shell-side, .no-print, .footer { display: none !important; }
   .shell-main { padding: 0; }
   .recu { border: 0; margin: 0; padding: 0; }
+  /* Frise : toutes les étapes sur le papier. */
+  .frise-rail, .frise-commandes { display: none !important; }
+  .frise.est-animee .timeline { gap: 18px; overflow: visible; }
+  .frise.est-animee .timeline li { grid-area: auto; opacity: 1; visibility: visible; transform: none; }
 }
 
 /* Titre d'une notification (h2 pour la structure, taille de texte courant) */

@@ -7,6 +7,8 @@
  * - [data-estimation] : aperçu du frais initial pendant la saisie.
  * - [data-apercu-appel] : aperçu du total d'un appel quand on change le montant par position.
  * - [data-confirmer] : demande une confirmation avant d'envoyer le formulaire.
+ * - [data-frise] : « Notre histoire » défile le long de sa ligne et s'arrête à chaque étape ; sans
+ *   JavaScript, la liste des étapes reste entière.
  */
 (function () {
   'use strict';
@@ -111,6 +113,169 @@
     form.addEventListener('submit', function (ev) {
       if (!window.confirm(form.getAttribute('data-confirmer'))) ev.preventDefault();
     });
+  });
+
+  // Frise « Notre histoire » : une étape à la fois. La lecture avance seule tant que la frise est à
+  // l'écran (une fois, jusqu'à la dernière étape) et s'arrête dès que le visiteur prend la main :
+  // flèches du clavier, glissement du doigt, points de la ligne ou boutons.
+  document.querySelectorAll('[data-frise]').forEach(function (frise) {
+    var un = function (sel) { return frise.querySelector(sel); };
+    var scene = un('[data-frise-etapes]'), rail = un('[data-frise-rail]'), commandes = un('[data-frise-commandes]');
+    var precedent = un('[data-frise-precedent]'), suivant = un('[data-frise-suivant]'), bouton = un('[data-frise-lecture]');
+    var compteur = un('[data-frise-compteur]'), tour = un('[data-frise-attente]');
+    var arrets = Array.prototype.slice.call(frise.querySelectorAll('[data-frise-arret]'));
+    var etapes = scene ? Array.prototype.slice.call(scene.children) : [];
+    if (etapes.length < 2 || arrets.length !== etapes.length || !rail || !commandes || !tour) return;
+
+    var dernier = etapes.length - 1;
+    var calme = !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var i = 0;
+    var lecture = !calme && !!tour.animate; // la lecture automatique est-elle en cours ?
+    var aLEcran = !('IntersectionObserver' in window);
+    var attente = null;                     // le temps d'arrêt sur l'étape : une animation du tour du repère
+    var doigt = null;
+    var finGlisse = 0;
+
+    function afficher() {
+      etapes.forEach(function (li, k) { li.classList.toggle('actif', k === i); li.classList.toggle('passe', k < i); });
+      arrets.forEach(function (b, k) {
+        b.classList.toggle('actif', k === i);
+        b.classList.toggle('passe', k < i);
+        b.tabIndex = k === i ? 0 : -1;
+        if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      });
+      // aria-disabled plutôt que disabled : le bouton garde le focus du clavier en bout de ligne.
+      precedent.setAttribute('aria-disabled', i === 0 ? 'true' : 'false');
+      suivant.setAttribute('aria-disabled', i === dernier ? 'true' : 'false');
+      compteur.textContent = 'Étape ' + (i + 1) + ' sur ' + etapes.length;
+      frise.style.setProperty('--i', i);
+    }
+
+    function etat() {
+      bouton.classList.toggle('en-lecture', lecture);
+      bouton.setAttribute('aria-label', lecture ? 'Mettre en pause' : (i === dernier ? 'Rejouer depuis le début' : 'Lancer la lecture'));
+      scene.setAttribute('aria-live', lecture ? 'off' : 'polite');
+    }
+
+    // Le temps de lire l'étape : plus le texte est long, plus l'arrêt dure (4 à 12 secondes).
+    function tempsDeLecture() {
+      return Math.max(4000, Math.min(12000, 2000 + 40 * etapes[i].textContent.trim().length));
+    }
+
+    function rythme() {
+      if (!attente) return;
+      if (aLEcran && !document.hidden) attente.play(); else attente.pause();
+    }
+
+    function attendre(trajet) {
+      if (attente) { attente.onfinish = null; attente.cancel(); attente = null; }
+      if (lecture && i === dernier) lecture = false;
+      etat();
+      if (!lecture) return;
+      attente = tour.animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], { duration: tempsDeLecture(), delay: trajet, fill: 'backwards' });
+      attente.onfinish = function () { attente = null; aller(i + 1); };
+      rythme();
+    }
+
+    function aller(k) {
+      k = Math.max(0, Math.min(dernier, k));
+      // Un trajet plus long (retour au début, saut de plusieurs étapes) prend un peu plus de temps.
+      var trajet = calme ? 0 : Math.min(1500, 600 + 180 * Math.abs(k - i));
+      var surLeRail = arrets.indexOf(document.activeElement) !== -1;
+      frise.style.setProperty('--duree', trajet + 'ms');
+      i = k;
+      afficher();
+      if (surLeRail) arrets[i].focus({ preventScroll: true });
+      attendre(trajet);
+    }
+
+    function parLaMain(k) { lecture = false; aller(k); }
+    function arreter() { if (lecture) { lecture = false; attendre(0); } }
+
+    arrets.forEach(function (b, k) { b.addEventListener('click', function () { parLaMain(k); }); });
+    precedent.addEventListener('click', function () { parLaMain(i - 1); });
+    suivant.addEventListener('click', function () { parLaMain(i + 1); });
+    bouton.addEventListener('click', function () {
+      lecture = !lecture;
+      if (lecture) aller(i === dernier ? 0 : i + 1); else attendre(0);
+    });
+
+    // Flèches gauche et droite dès que la frise est à l'écran ; Début et Fin quand on est dedans.
+    document.addEventListener('keydown', function (ev) {
+      if (ev.defaultPrevented || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+      var dedans = frise.contains(ev.target);
+      if (!dedans && (!aLEcran || ev.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName || ''))) return;
+      var k = null;
+      if (ev.key === 'ArrowLeft') k = i - 1;
+      else if (ev.key === 'ArrowRight') k = i + 1;
+      else if (dedans && ev.key === 'Home') k = 0;
+      else if (dedans && ev.key === 'End') k = dernier;
+      if (k === null) return;
+      ev.preventDefault();
+      parLaMain(k);
+    });
+
+    // Doigt (ou stylet) : la ligne suit le geste ; un glissement avance ou recule d'une étape.
+    frise.addEventListener('pointerdown', function (ev) {
+      if (ev.pointerType === 'mouse' || !ev.isPrimary) return;
+      var pas = arrets[1].getBoundingClientRect().left - arrets[0].getBoundingClientRect().left;
+      doigt = { x: ev.clientX, y: ev.clientY, dx: 0, pas: pas, glisse: false };
+    });
+    frise.addEventListener('pointermove', function (ev) {
+      if (!doigt || !ev.isPrimary) return;
+      var dx = ev.clientX - doigt.x;
+      if (!doigt.glisse) {
+        if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(ev.clientY - doigt.y)) return;
+        doigt.glisse = true;
+        frise.classList.add('glisse');
+        try { frise.setPointerCapture(ev.pointerId); } catch (e) { /* le geste continue sans capture */ }
+      }
+      dx = Math.max(-doigt.pas, Math.min(doigt.pas, dx));
+      if ((i === 0 && dx > 0) || (i === dernier && dx < 0)) dx *= 0.3; // butée : la ligne résiste
+      doigt.dx = dx;
+      frise.style.setProperty('--glisse', dx + 'px');
+    });
+    function lacher(ev) {
+      var geste = doigt;
+      doigt = null;
+      if (!geste || !geste.glisse) return;
+      finGlisse = Date.now();
+      frise.classList.remove('glisse');
+      frise.style.setProperty('--glisse', '0px');
+      if (ev.type === 'pointercancel') return;
+      if (Math.abs(geste.dx) > 40) parLaMain(i + (geste.dx < 0 ? 1 : -1));
+    }
+    frise.addEventListener('pointerup', lacher);
+    frise.addEventListener('pointercancel', lacher);
+    // Le toucher qui termine un glissement n'est pas un clic sur un point de la ligne.
+    frise.addEventListener('click', function (ev) {
+      if (Date.now() - finGlisse < 350) { ev.stopPropagation(); ev.preventDefault(); }
+    }, true);
+
+    // La lecture s'arrête quand on touche le texte ou qu'on arrive dans la frise au clavier ;
+    // elle attend tant que la frise est hors de l'écran ou l'onglet masqué.
+    scene.addEventListener('click', arreter);
+    frise.addEventListener('focusin', function (ev) {
+      var auClavier = false;
+      try { auClavier = ev.target.matches(':focus-visible'); } catch (e) { /* navigateur ancien */ }
+      if (auClavier && !frise.contains(ev.relatedTarget)) arreter();
+    });
+    document.addEventListener('visibilitychange', rythme);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (vues) {
+        aLEcran = vues[vues.length - 1].intersectionRatio >= 0.5;
+        rythme();
+      }, { threshold: 0.5 }).observe(frise);
+    }
+
+    // Mise en place sans transition : la liste devient une scène d'un seul coup.
+    rail.hidden = false;
+    commandes.hidden = false;
+    frise.style.setProperty('--max', dernier);
+    frise.classList.add('est-animee', 'glisse');
+    aller(0);
+    void frise.offsetWidth;
+    frise.classList.remove('glisse');
   });
 
   // Empêche le double envoi d'un formulaire (double clic) : le serveur protège aussi.
