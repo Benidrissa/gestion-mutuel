@@ -4,7 +4,7 @@ Parcours réels dans Chromium, contre un site en marche (par défaut la démonst
 
 | Fichier | Parcours |
 |---|---|
-| `01-visiteur` | Accueil, demande d'adhésion (lignes ajoutées en JavaScript, estimation, anti-robot), refus d'une mauvaise réponse |
+| `01-visiteur` | Accueil, frise « Notre histoire » (boutons, flèches, points), demande d'adhésion (lignes ajoutées en JavaScript, estimation, anti-robot), refus d'une mauvaise réponse |
 | `02-gestionnaire` | Gestionnaire (seul pour les opérations) : double vérification ; tableau de bord ; demande validée en adhésion ; paiement, reçu, annulation ; décès, justificatif, appel au montant ajusté ; appui hors règle accordé et versé ; message ; fiche ; code provisoire ; paramètres et journal refusés |
 | `03-administrateur` | Administrateur : arrive sur les adhérents, opérations refusées ; fiche (téléphone, personne, suspension) ; code provisoire ; paramètre futur, texte de l'accueil, compte de gestion ; export, journal (auteurs), sauvegarde |
 | `04-consultation` | Consultation (trésorier) : lecture seule |
