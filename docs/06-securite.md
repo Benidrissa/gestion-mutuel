@@ -9,12 +9,21 @@
 - **Blocage** : après [5] essais erronés, accès bloqué [15] minutes ; après [3] blocages successifs, déblocage par le gestionnaire ou l'administrateur seulement. Le compteur est remis à zéro après une connexion réussie.
 - Limite de débit supplémentaire par adresse IP sur la page de connexion et sur « code PIN oublié ».
 - Messages d'erreur neutres : ne pas dire si le matricule existe.
-- Session : cookie sécurisé (`Secure`, `HttpOnly`, `SameSite=Lax`), régénéré à la connexion ; déconnexion après 30 minutes d'inactivité pour la gestion, 7 jours avec « rester connecté » pour l'adhérent.
+- Session : cookie sécurisé (`Secure`, `HttpOnly`, `SameSite=Lax`), régénéré à la connexion, fermée après 30 minutes d'inactivité.
+- **Appareil mémorisé** (demande du porteur du projet, 21/12/2026 ; remplace « 7 jours avec rester connecté pour l'adhérent ») : le code PIN, et le code de double vérification pour la gestion, ne sont demandés qu'à la **première connexion sur un appareil**. La case « Rester connecté sur cet appareil », cochée par défaut, mémorise l'appareil une fois la connexion complète (code PIN définitif, double vérification faite) ; ensuite la session se rouvre sans rien demander, pour l'adhérent comme pour la gestion. Case décochée (appareil partagé) : rien n'est mémorisé et la session se ferme après 30 minutes d'inactivité.
+  - Cookie propre à l'appareil (`Secure`, `HttpOnly`, `SameSite=Lax`, chiffré) qui porte un jeton tiré au hasard ; la base n'en garde que l'empreinte SHA-256 (table `known_devices`).
+  - L'appareil est oublié, et les codes redemandés : à la déconnexion, pour cet appareil ; après [90] jours sans visite (paramètre ; chaque visite repousse le délai) ; pour tous les appareils du compte, dès que le code PIN change (nouveau code choisi, code provisoire, lien « code PIN oublié »), que la double vérification est activée ou réinitialisée, ou que le compte est fermé. Une session ouverte depuis un appareil oublié se ferme à la page suivante.
+  - Celui qui change son propre code PIN reste connecté sur l'appareil qu'il utilise (nouveau jeton) ; ses autres appareils sont oubliés.
+  - Appareil perdu ou volé : l'adhérent change son code PIN ou demande un code provisoire ; pour un compte de gestion, l'administrateur donne un code provisoire, et réinitialise la double vérification si l'application d'authentification était sur l'appareil.
+  - Le blocage après des essais erronés porte sur la saisie du code PIN : il ne ferme pas un appareil déjà mémorisé (sinon n'importe qui pourrait déconnecter un gestionnaire en se trompant exprès de code).
+  - Chaque appareil mémorisé est inscrit au journal (`acces.appareil_memorise`), sans le jeton. Les appareils mémorisés ne sont pas dans les sauvegardes ; une restauration les fait tous oublier.
+  - Un formulaire resté ouvert plus de 30 minutes affiche « Page expirée » à l'envoi : revenir en arrière et recommencer, sans avoir à se reconnecter.
 
 ## 6.2 Double vérification (gestion)
 
 - Obligatoire pour `admin`, `gestionnaire` et `consultation` : impossible d'utiliser l'espace de gestion sans l'avoir activée.
 - TOTP à 6 chiffres (RFC 6238, 30 secondes, tolérance d'une période), application gratuite au choix de l'utilisateur.
+- Le code est demandé à chaque connexion sur un appareil qui n'est pas mémorisé (6.1) ; un appareil n'est mémorisé qu'après une double vérification réussie.
 - Activation : QR code généré sur le serveur, confirmation par un code, **8 codes de secours** affichés une seule fois et stockés hachés.
 - Secret TOTP chiffré en base avec la clé de l'application.
 - Réinitialisation par l'administrateur seulement, journalisée ; l'administrateur ne peut pas réinitialiser sa propre double vérification (prévoir une commande serveur de secours, documentée).

@@ -115,7 +115,7 @@ class Lot2AuthentificationTest extends TestCase
         $this->assertSame(8, $gestionnaire->recoveryCodes()->count());
     }
 
-    public function test_code_totp_a_chaque_connexion_et_pas_de_rejeu(): void
+    public function test_code_totp_a_la_connexion_sans_appareil_memorise_et_pas_de_rejeu(): void
     {
         $gestionnaire = $this->compteGestion();
         $this->connecter($gestionnaire->login, '258036');
@@ -223,20 +223,6 @@ class Lot2AuthentificationTest extends TestCase
 
         $gestionnaire = $this->compteGestion();
         $this->actingAs($gestionnaire)->get('/espace')->assertForbidden();
-    }
-
-    public function test_rester_connecte_seulement_pour_l_adherent(): void
-    {
-        $user = $this->adherentAvecPin();
-        $reponse = $this->connecter($user->login, '2580', ['rester_connecte' => '1']);
-        $cookie = collect($reponse->headers->getCookies())->first(fn ($c) => str_starts_with($c->getName(), 'remember_web_'));
-        $this->assertNotNull($cookie);
-        $this->assertEqualsWithDelta(now()->addDays(7)->timestamp, $cookie->getExpiresTime(), 120);
-
-        $this->post('/deconnexion');
-        $gestion = $this->compteGestion();
-        $reponse = $this->connecter($gestion->login, '258036', ['rester_connecte' => '1']);
-        $this->assertNull(collect($reponse->headers->getCookies())->first(fn ($c) => str_starts_with($c->getName(), 'remember_web_') && $c->getExpiresTime() > time()));
     }
 
     public function test_aucun_jeton_ni_code_en_clair_en_base(): void

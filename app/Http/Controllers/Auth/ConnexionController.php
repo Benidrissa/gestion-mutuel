@@ -7,9 +7,11 @@ use App\Domain\Parametres\Parametres;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Services\AccesService;
+use App\Services\AppareilService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -17,6 +19,8 @@ use Illuminate\View\View;
 /**
  * Une seule page de connexion : matricule (ou e-mail) et code PIN. Les comptes de gestion passent
  * ensuite par la double vérification ; un code provisoire doit être changé tout de suite.
+ * Avec « Rester connecté sur cet appareil », l'appareil est mémorisé une fois la connexion
+ * complète (middleware ReconnaitreAppareil) : les codes ne lui sont plus demandés.
  */
 class ConnexionController extends Controller
 {
@@ -50,19 +54,22 @@ class ConnexionController extends Controller
         }
         RateLimiter::clear($cle);
 
-        $rester = $user->estAdherent() && (bool) ($donnees['rester_connecte'] ?? false);
-        if ($rester) {
-            Auth::guard()->setRememberDuration((int) config('mcsd.duree_rester_connecte_minutes'));
-        }
-        Auth::login($user, $rester);
+        Auth::login($user);
         $request->session()->regenerate();
-        $request->session()->forget('totp_verifie');
+        $request->session()->forget(['totp_verifie', AppareilService::CLE_SESSION, AppareilService::CLE_DEMANDE]);
+        if ($donnees['rester_connecte'] ?? false) {
+            $request->session()->put(AppareilService::CLE_DEMANDE, true);
+        }
 
         return $this->destination($user);
     }
 
-    public function destroy(Request $request): RedirectResponse
+    /** Se déconnecter fait oublier l'appareil : les codes seront redemandés à la prochaine connexion. */
+    public function destroy(Request $request, AppareilService $appareils): RedirectResponse
     {
+        $appareils->oublierCourant($request->user(), $request->session()->get(AppareilService::CLE_SESSION), $request->cookie(AppareilService::COOKIE));
+        Cookie::queue($appareils->cookieEfface());
+
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();

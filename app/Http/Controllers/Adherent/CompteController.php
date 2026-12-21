@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Adherent;
 
 use App\Http\Controllers\Controller;
 use App\Services\AccesService;
+use App\Services\AppareilService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -35,6 +36,11 @@ class CompteController extends Controller
             throw ValidationException::withMessages(['pin_actuel' => 'Le code PIN actuel est incorrect.']);
         }
         $acces->definirPin($user, $request->input('pin'), 'espace_adherent');
+        // Le changement de code fait oublier tous les appareils ; celui-ci, où le code actuel vient
+        // d'être saisi, est mémorisé de nouveau (nouveau jeton) s'il l'était.
+        if ($request->session()->pull(AppareilService::CLE_SESSION) !== null) {
+            $request->session()->put(AppareilService::CLE_DEMANDE, true);
+        }
 
         return back()->with('ok', 'Votre code PIN est modifié. Un message de confirmation vous a été envoyé.');
     }

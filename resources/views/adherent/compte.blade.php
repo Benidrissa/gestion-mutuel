@@ -26,6 +26,7 @@
                 <button type="submit" class="btn">Enregistrer</button>
             </form>
             <p class="muted small">Code PIN actuel oublié ? Déconnectez-vous puis utilisez « Code PIN oublié ? » sur la page de connexion.</p>
+            <p class="note">Téléphone perdu, volé ou prêté ? Changez votre code PIN : vos autres appareils restés connectés sont déconnectés et devront saisir le nouveau code.</p>
         </section>
     </div>
 </x-layouts.adherent>
