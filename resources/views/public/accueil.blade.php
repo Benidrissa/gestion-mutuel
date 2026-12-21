@@ -97,9 +97,14 @@
     <section class="pubsection" id="contact" aria-labelledby="t-contact">
         <div class="container">
             <h2 id="t-contact">Nous contacter</h2>
+            {{-- Une icône et une couleur du logo par coordonnée, comme pour les chiffres clés. --}}
+            @php($reperesContact = ['Adresse' => ['lieu', 'bleu'], 'Téléphone' => ['telephone', 'turquoise'], 'E-mail' => ['enveloppe', 'rouge'], 'Permanence' => ['horloge', 'orange']])
             <div class="steps">
                 @foreach($contact as $libelle => $valeur)
-                    <section class="card card--serre"><span class="muted small strong">{{ $libelle }}</span><span>{!! str_replace('@', '<wbr>@', e($valeur)) !!}</span></section>
+                    <section class="card card--serre coord coord--{{ $reperesContact[$libelle][1] }}">
+                        <span class="coord-tete"><span class="ico">@include('partials.icone', ['nom' => $reperesContact[$libelle][0]])</span><span class="lib">{{ $libelle }}</span></span>
+                        <span class="val">{!! str_replace('@', '<wbr>@', e($valeur)) !!}</span>
+                    </section>
                 @endforeach
             </div>
         </div>
