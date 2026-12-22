@@ -76,9 +76,14 @@
     <section class="pubsection" id="objectifs" aria-labelledby="t-objectifs">
         <div class="container">
             <h2 id="t-objectifs">Nos objectifs</h2>
+            {{-- Une illustration par objectif, choisie d'après ses mots (IllustrationObjectif) : décorative, donc sans texte de remplacement. --}}
             <div class="steps">
                 @foreach($objectifs as $objectif)
-                    <section class="card card--serre"><h3>{{ $objectif[0] }}</h3><p class="muted">{{ $objectif[1] ?? '' }}</p></section>
+                    @php($illustration = \App\Support\IllustrationObjectif::pour($objectif[0], $objectif[1] ?? ''))
+                    <section class="card card--serre objectif objectif--{{ $illustration['couleur'] }}">
+                        <span class="objectif-illu"><img src="{{ asset_v('img/objectifs/'.$illustration['nom'].'.svg') }}" width="240" height="140" alt="" loading="lazy" decoding="async"></span>
+                        <h3>{{ $objectif[0] }}</h3><p class="muted">{{ $objectif[1] ?? '' }}</p>
+                    </section>
                 @endforeach
             </div>
         </div>

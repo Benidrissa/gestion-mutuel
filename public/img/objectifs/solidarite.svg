@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="140" viewBox="0 0 240 140">
+  <defs><clipPath id="disque"><circle cx="120" cy="70" r="62"/></clipPath></defs>
+  <circle cx="120" cy="70" r="62" fill="#fff" opacity=".7"/>
+  <!-- Cinq membres côte à côte, aux couleurs du logo -->
+  <g clip-path="url(#disque)" stroke="#fff" stroke-width="3">
+    <g fill="#C9384F"><path d="M58 140V79a18 18 0 0 1 36 0v61z"/><circle cx="74" cy="46" r="10.5"/></g>
+    <g fill="#339EAD"><path d="M146 140V79a18 18 0 0 1 36 0v61z"/><circle cx="166" cy="46" r="10.5"/></g>
+    <g fill="#DF9330"><path d="M74 140V75a21 21 0 0 1 42 0v65z"/><circle cx="94" cy="36" r="12.5"/></g>
+    <g fill="#23729F"><path d="M124 140V75a21 21 0 0 1 42 0v65z"/><circle cx="146" cy="36" r="12.5"/></g>
+    <g fill="#002060"><path d="M94 140V99a26 26 0 0 1 52 0v41z"/><circle cx="120" cy="54" r="15.5"/></g>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="140" viewBox="0 0 240 140">
+  <defs><clipPath id="disque"><circle cx="120" cy="70" r="62"/></clipPath></defs>
+  <circle cx="120" cy="70" r="62" fill="#fff" opacity=".7"/>
+  <g clip-path="url(#disque)" stroke="#fff" stroke-width="3">
+    <!-- La personne en deuil, la tête penchée vers celle qui la soutient -->
+    <path d="M64 140v-38a26 26 0 0 1 52 0v38z" fill="#C9384F"/>
+    <circle cx="99" cy="58" r="14" fill="#C9384F"/>
+    <!-- La personne qui la soutient, un bras autour de ses épaules -->
+    <path d="M81 101c10-13 28-19 45-15" fill="none" stroke-width="18" stroke-linecap="round"/>
+    <path d="M112 140V92a28 28 0 0 1 56 0v48z" fill="#23729F"/>
+    <circle cx="140" cy="44" r="16" fill="#23729F"/>
+    <path d="M81 101c10-13 28-19 45-15" fill="none" stroke="#23729F" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <path transform="translate(103 28) scale(.8)" d="M0 13C-5 9-14 3-14-5c0-5 4-8 7.5-8 3 0 5.5 2 6.5 4.5 1-2.5 3.5-4.5 6.5-4.5 3.5 0 7.5 3 7.5 8 0 8-9 14-14 18z" fill="#DF9330"/>
+</svg>

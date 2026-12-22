@@ -281,10 +281,14 @@ p { margin: 0; }
 .coord .ico svg { width: 24px; height: 24px; }
 .coord .lib { font-family: var(--titre); font-size: 15px; font-weight: 800; color: var(--ton); }
 .coord .val { font-size: 16px; line-height: 1.5; }
+/* Objectifs (accueil public) : l'illustration sur un fond de la couleur de la carte, au-dessus du titre. */
+.objectif { --ton-clair: var(--logo-bleu-clair); }
+.objectif-illu { display: flex; justify-content: center; height: clamp(124px, 36vw, 148px); margin-bottom: 8px; border-radius: 10px; background: var(--ton-clair); }
+.objectif-illu img { width: auto; height: 100%; object-fit: contain; }
 /* Les variantes de couleur après les règles de base, qui fixent le bleu par défaut. */
-.stat--turquoise, .coord--turquoise { --ton: var(--logo-turquoise); --ton-clair: var(--logo-turquoise-clair); }
-.stat--rouge, .coord--rouge { --ton: var(--logo-rouge); --ton-clair: var(--logo-rouge-clair); }
-.stat--orange, .coord--orange { --ton: var(--logo-orange); --ton-clair: var(--logo-orange-clair); }
+.stat--turquoise, .coord--turquoise, .objectif--turquoise { --ton: var(--logo-turquoise); --ton-clair: var(--logo-turquoise-clair); }
+.stat--rouge, .coord--rouge, .objectif--rouge { --ton: var(--logo-rouge); --ton-clair: var(--logo-rouge-clair); }
+.stat--orange, .coord--orange, .objectif--orange { --ton: var(--logo-orange); --ton-clair: var(--logo-orange-clair); }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 8px; font: inherit; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; background: var(--vert); color: #fff; border: 1px solid var(--vert); text-align: center; }
 .btn:hover { background: var(--vert-fonce); border-color: var(--vert-fonce); color: #fff; }

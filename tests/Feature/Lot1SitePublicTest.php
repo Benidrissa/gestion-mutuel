@@ -71,6 +71,34 @@ class Lot1SitePublicTest extends TestCase
         }
     }
 
+    public function test_chaque_objectif_a_son_illustration(): void
+    {
+        $carte = fn (string $couleur, string $fichier, string $titre) => '/class="card card--serre objectif objectif--'.$couleur.'">\s*'
+            .'<span class="objectif-illu"><img src="[^"]*\/img\/objectifs\/'.$fichier.'\.svg\?v=\d+" width="240" height="140" alt="" [^>]*><\/span>\s*'
+            .'<h3>'.preg_quote($titre, '/').'<\/h3>/';
+
+        // Textes de départ : le deuil, la solidarité, le développement.
+        $html = $this->get('/')->assertOk()->getContent();
+        $this->assertSame(3, substr_count($html, 'class="objectif-illu"'));
+        $this->assertMatchesRegularExpression($carte('rouge', 'soutien', 'Soutenir dans le deuil'), $html);
+        $this->assertMatchesRegularExpression($carte('bleu', 'solidarite', 'Vivre la solidarité'), $html);
+        $this->assertMatchesRegularExpression($carte('turquoise', 'developpement', 'Agir pour le développement'), $html);
+
+        // L'administrateur réécrit les objectifs : l'illustration suit les mots, la cible va à l'objectif hors thème.
+        SiteContent::where('key', 'objectifs')->update(['body' => "Bâtir un patrimoine commun | Pour demain.\nFormer les jeunes"]);
+        $html = $this->get('/')->assertOk()->getContent();
+        $this->assertSame(2, substr_count($html, 'class="objectif-illu"'));
+        $this->assertMatchesRegularExpression($carte('turquoise', 'developpement', 'Bâtir un patrimoine commun'), $html);
+        $this->assertMatchesRegularExpression($carte('orange', 'cap', 'Former les jeunes'), $html);
+
+        // Les quatre dessins sont servis par le site : des images simples, sans script ni style (CSP).
+        foreach (['soutien', 'solidarite', 'developpement', 'cap'] as $fichier) {
+            $svg = file_get_contents(public_path('img/objectifs/'.$fichier.'.svg'));
+            $this->assertStringStartsWith('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="140" viewBox="0 0 240 140">', $svg, $fichier);
+            $this->assertDoesNotMatchRegularExpression('/<script|<style|style=|href=/', $svg, $fichier);
+        }
+    }
+
     public function test_une_longue_adresse_e_mail_peut_passer_a_la_ligne_dans_le_contact(): void
     {
         SiteContent::where('key', 'contact_email')->update(['body' => 'une-tres-longue-adresse-fictive@exemple.com <b>']);
