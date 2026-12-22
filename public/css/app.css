@@ -133,7 +133,9 @@ p { margin: 0; }
 .hero-marque { display: flex; align-items: center; gap: 16px; }
 .hero-marque img { flex: none; width: clamp(72px, 18vw, 96px); height: auto; }
 .hero .slogan { font-size: clamp(20px, 5vw, 26px); line-height: 1.3; }
-.hero h1 { font-size: clamp(30px, 8vw, 48px); line-height: 1.1; }
+/* Le nom garde l'encre du texte, presque noire : sous le projecteur, il prend ainsi la couleur exacte de la lumière
+   (sur du marine, le rouge virerait au violet). */
+.hero h1 { font-size: clamp(30px, 8vw, 48px); line-height: 1.1; color: var(--texte); }
 .hero .lead { font-size: 19px; line-height: 1.6; color: var(--texte-2); }
 /* Projecteur de l'accueil : un rond de lumière balaie les textes en descendant, puis en remontant, et prend tour à
    tour les couleurs du logo (rouge, orange, bleu, turquoise).

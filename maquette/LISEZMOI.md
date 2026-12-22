@@ -20,7 +20,7 @@ Depuis le 22/12/2026, la charte graphique du site reprend les couleurs du logo. 
 | Élément | Valeur |
 |---|---|
 | Couleur principale (bleu du logo) : boutons, liens, menu, information | `#0C578B` (fond clair `#E4F0FA`) |
-| Marine : titres, nom de la mutuelle, slogan, survol des boutons et des liens | `#0A3A5E` |
+| Marine : titres, sigle de l'en-tête, slogan, survol des boutons et des liens. Sur l'accueil, le nom de la mutuelle reste à l'encre du texte : sous le projecteur, il prend ainsi la couleur exacte de la lumière | `#0A3A5E` |
 | Turquoise : ce qui est en règle (actif, à jour, payé, somme collectée) | `#0B6F7B` (fond clair `#DDF4F6`, bordure `#B4DEE3`) |
 | Orange : ce qui demande l'attention (en cours, en attente, frais dû) | `#9A5200` (fond clair `#FDEFD8`, bordure `#F0D4A3`) |
 | Rouge : alerte, retard, erreur, compteurs | `#B22436` (fond clair `#FCE7EC`) |
