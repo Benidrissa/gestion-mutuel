@@ -22,6 +22,17 @@ test('accueil : fonctionnement, chiffres clés, sections, liens', async () => {
   await expect(page.getByRole('heading', { name: 'Demande d’adhésion' })).toBeVisible();
 });
 
+test('accueil : le projecteur tourne tant que les textes du haut sont à l’écran, et s’arrête quand ils en sortent', async () => {
+  await page.goto('/');
+  const hero = page.locator('[data-projecteur]');
+  await expect(hero).toHaveClass(/projecteur-continu/);
+  await expect(hero).toHaveClass(/projecteur-allume/);
+  await page.locator('.footer').scrollIntoViewIfNeeded();
+  await expect(hero).not.toHaveClass(/projecteur-allume/);
+  await page.getByRole('heading', { level: 1 }).scrollIntoViewIfNeeded();
+  await expect(hero).toHaveClass(/projecteur-allume/);
+});
+
 test('accueil : « Notre histoire » défile une étape à la fois (boutons, flèches, points de la ligne)', async () => {
   await page.goto('/');
   const frise = page.locator('[data-frise]');

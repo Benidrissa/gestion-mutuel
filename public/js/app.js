@@ -9,6 +9,8 @@
  * - [data-confirmer] : demande une confirmation avant d'envoyer le formulaire.
  * - [data-frise] : « Notre histoire » défile le long de sa ligne et s'arrête à chaque étape ; sans
  *   JavaScript, la liste des étapes reste entière.
+ * - [data-projecteur] : le rond de lumière de l'accueil continue tant que la zone est à l'écran et
+ *   s'arrête quand elle en sort ; sans JavaScript, il passe une seule fois.
  */
 (function () {
   'use strict';
@@ -276,6 +278,24 @@
     aller(0);
     void frise.offsetWidth;
     frise.classList.remove('glisse');
+  });
+
+  // Projecteur de l'accueil : la feuille de style le fait passer une fois. Ici, il continue tant que la zone des
+  // textes est à l'écran, s'éteint dès qu'elle en sort et repart quand elle revient.
+  document.querySelectorAll('[data-projecteur]').forEach(function (hero) {
+    var zone = hero.querySelector('.hero-text');
+    if (!zone || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (vues) {
+      if (!hero.classList.contains('projecteur-continu')) {
+        // Le passage unique a pu commencer avant l'arrivée de ce script. Rond éteint (pas encore parti, ou déjà
+        // arrivé) : un calcul de style le garde éteint, pour qu'il s'allume ensuite en fondu. Rond en route : les
+        // deux classes d'un coup, il continue sans clignoter.
+        var eteint = getComputedStyle(zone, '::before').opacity === '0';
+        hero.classList.add('projecteur-continu');
+        if (eteint) void zone.offsetWidth;
+      }
+      hero.classList.toggle('projecteur-allume', vues[vues.length - 1].isIntersecting);
+    }).observe(zone);
   });
 
   // Empêche le double envoi d'un formulaire (double clic) : le serveur protège aussi.
