@@ -2,7 +2,7 @@
   <circle cx="120" cy="70" r="62" fill="#fff" opacity=".7"/>
   <circle cx="171" cy="37" r="13" fill="#DF9330"/>
   <!-- Un arbre : ce qui dure -->
-  <rect x="73" y="90" width="6" height="28" rx="2" fill="#002060"/>
+  <rect x="73" y="90" width="6" height="28" rx="2" fill="#0A3A5E"/>
   <circle cx="76" cy="74" r="19" fill="#339EAD"/>
   <circle cx="63" cy="86" r="11" fill="#339EAD"/>
   <circle cx="89" cy="86" r="11" fill="#339EAD"/>
@@ -16,6 +16,6 @@
   </g>
   <rect x="151" y="84" width="36" height="34" fill="#DF9330"/>
   <path d="M145 86l24-22 24 22z" fill="#C9384F" stroke="#C9384F" stroke-width="3" stroke-linejoin="round"/>
-  <rect x="164" y="98" width="10" height="20" rx="1.5" fill="#002060"/>
-  <rect x="50" y="117" width="150" height="5" rx="2.5" fill="#002060"/>
+  <rect x="164" y="98" width="10" height="20" rx="1.5" fill="#0A3A5E"/>
+  <rect x="50" y="117" width="150" height="5" rx="2.5" fill="#0A3A5E"/>
 </svg>
