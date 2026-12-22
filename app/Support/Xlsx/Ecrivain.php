@@ -15,11 +15,11 @@ final class Ecrivain
     // Styles de cellule (indices dans styles.xml).
     public const NORMAL = 0;
 
-    public const ENTETE = 1;      // gras, blanc sur vert, à la ligne
+    public const ENTETE = 1;      // gras, blanc sur bleu (couleur principale de la charte), à la ligne
 
     public const TEXTE = 2;       // format « Texte » : Excel garde le 0 du début des numéros
 
-    public const TITRE = 3;       // gras, 14 pt, vert
+    public const TITRE = 3;       // gras, 14 pt, bleu
 
     public const GRAS = 4;
 
@@ -91,11 +91,11 @@ final class Ecrivain
         .'<fonts count="4">'
         .'<font><sz val="11"/><name val="Calibri"/><family val="2"/></font>'
         .'<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/><family val="2"/></font>'
-        .'<font><b/><sz val="14"/><color rgb="FF1F5D4C"/><name val="Calibri"/><family val="2"/></font>'
+        .'<font><b/><sz val="14"/><color rgb="FF0C578B"/><name val="Calibri"/><family val="2"/></font>'
         .'<font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font>'
         .'</fonts>'
         .'<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'
-        .'<fill><patternFill patternType="solid"><fgColor rgb="FF1F5D4C"/><bgColor indexed="64"/></patternFill></fill></fills>'
+        .'<fill><patternFill patternType="solid"><fgColor rgb="FF0C578B"/><bgColor indexed="64"/></patternFill></fill></fills>'
         .'<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>'
         .'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
         .'<cellXfs count="7">'
