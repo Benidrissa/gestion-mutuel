@@ -79,6 +79,15 @@ class Lot1SitePublicTest extends TestCase
             ->assertSee('une-tres-longue-adresse-fictive<wbr>@exemple.com &lt;b&gt;', false);
     }
 
+    public function test_le_projecteur_de_l_accueil_est_signale_au_script(): void
+    {
+        // Sans JavaScript, le rond de lumière passe une seule fois (app.css). app.js ([data-projecteur]) le fait
+        // continuer tant que la zone des textes est à l'écran et l'arrête quand elle en sort.
+        $this->get('/')->assertOk()
+            ->assertSee('<section class="hero" data-projecteur>', false)
+            ->assertSee('<div class="hero-text">', false);
+    }
+
     public function test_notre_histoire_liste_entiere_et_frise_animee_en_reserve(): void
     {
         SiteContent::where('key', 'histoire')->update(['body' => "2021 | Démarrage | Cinq adhérents fictifs.\n2024 | Déclaration <officielle> | Dossier déposé.\n2026 | Site en ligne\n2027"]);

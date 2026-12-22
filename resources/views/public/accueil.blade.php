@@ -1,5 +1,7 @@
 <x-layouts.public titre="Accueil">
-    <section class="hero">
+    {{-- Projecteur : sans JavaScript, le rond de lumière passe une fois (app.css). Avec ([data-projecteur] dans app.js),
+         il continue tant que la zone des textes est à l'écran, s'arrête quand elle en sort et repart à son retour. --}}
+    <section class="hero" data-projecteur>
         <div class="container hero-in">
             <div class="hero-text">
                 <div class="hero-marque">
